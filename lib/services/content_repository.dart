@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import '../models/hadith_models.dart';
 import '../models/library_models.dart';
 import '../models/quran_models.dart';
+import '../models/research_models.dart';
 import 'db_service.dart';
 
 class ContentRepository {
@@ -19,7 +20,22 @@ class ContentRepository {
   List<JuzBoundary> juzs = [];
   List<Map<String, dynamic>> sajdas = [];
   final Map<int, List<Ayah>> _ayahsBySurah = {};
+  final Map<String, Ayah> _ayahByKey = {};
   List<Ayah> allAyahs = [];
+
+  // Canonical 604-page Madinah Mushaf layout metadata (verbatim Tanzil text untouched!)
+  int totalMushafPages = 604;
+  Map<int, List<String>> mushafPageKeys = {};
+  Map<int, int> surahStartPage = {};
+  Map<int, List<int>> juzStarts = {};   // juz -> [surah, ayah, page]
+  Map<int, List<int>> hizbStarts = {};  // hizb -> [surah, ayah, page]
+  Map<String, List<int>> ayahMeta = {}; // "s:a" -> [page, juz, hizbQuarter, ruku]
+
+  // Verified English transliteration (6,236 ayahs)
+  Map<String, String> transliterationMap = {};
+
+  // Curated Islamic Topic Research Dossiers
+  List<ResearchTopic> researchTopics = [];
 
   List<TranslationEditionMeta> translationCatalog = [];
   final Map<String, LoadedTranslation> _loadedTranslations = {};
@@ -67,9 +83,41 @@ class ContentRepository {
       final text = parts.sublist(2).join('|');
       final ayah = Ayah(surah: sNum, number: aNum, textUthmani: text);
       allAyahs.add(ayah);
+      _ayahByKey[ayah.key] = ayah;
       _ayahsBySurah.putIfAbsent(sNum, () => []).add(ayah);
     }
     tanzilCopyrightHeader = headerLines.join('\n');
+
+    // 2b. Load canonical 604-page Madinah Mushaf layout metadata (verbatim Tanzil text untouched)
+    final layoutJson = await _loadGzJson('assets/data/mushaf_layout.json.gz');
+    totalMushafPages = layoutJson['totalPages'] as int? ?? 604;
+    final rawPages = (layoutJson['pageAyahs'] as Map<String, dynamic>?) ?? {};
+    mushafPageKeys = {
+      for (final e in rawPages.entries)
+        int.parse(e.key): (e.value as List).map((x) => x.toString()).toList(),
+    };
+    final rawSp = (layoutJson['surahStartPage'] as Map<String, dynamic>?) ?? {};
+    surahStartPage = {for (final e in rawSp.entries) int.parse(e.key): e.value as int};
+    final rawJs = (layoutJson['juzStarts'] as Map<String, dynamic>?) ?? {};
+    juzStarts = {
+      for (final e in rawJs.entries)
+        int.parse(e.key): (e.value as List).map((x) => x as int).toList(),
+    };
+    final rawHs = (layoutJson['hizbStarts'] as Map<String, dynamic>?) ?? {};
+    hizbStarts = {
+      for (final e in rawHs.entries)
+        int.parse(e.key): (e.value as List).map((x) => x as int).toList(),
+    };
+    final rawAm = (layoutJson['ayahMeta'] as Map<String, dynamic>?) ?? {};
+    ayahMeta = {
+      for (final e in rawAm.entries)
+        e.key: (e.value as List).map((x) => x as int).toList(),
+    };
+
+    // 2c. Load verified English transliteration (study aid only)
+    final translitJson = await _loadGzJson('assets/data/translations/en_transliteration.json.gz');
+    final rawTr = (translitJson['verses'] as Map<String, dynamic>?) ?? {};
+    transliterationMap = {for (final e in rawTr.entries) e.key: e.value.toString()};
 
     // 3. Load Quran structural metadata
     final metaRaw = jsonDecode(await rootBundle.loadString('assets/data/quran_meta.json')) as Map<String, dynamic>;
@@ -112,7 +160,7 @@ class ContentRepository {
       }
     }
 
-    // 6. Load Scholars, Schools, Comparative, Arabic Learning
+    // 6. Load Scholars, Schools, Comparative, Arabic Learning & Research Topics
     final schJson = jsonDecode(await rootBundle.loadString('assets/data/scholars.json')) as Map<String, dynamic>;
     scholars = ((schJson['scholars'] as List?) ?? [])
         .whereType<Map<String, dynamic>>()
@@ -142,9 +190,29 @@ class ContentRepository {
         .map(ArabicLetter.fromJson)
         .toList();
 
+    final rtJson = jsonDecode(await rootBundle.loadString('assets/data/research_topics.json')) as Map<String, dynamic>;
+    researchTopics = ((rtJson['topics'] as List?) ?? [])
+        .whereType<Map<String, dynamic>>()
+        .map(ResearchTopic.fromJson)
+        .toList();
+
     // 7. Preload default English translation for instant startup
     await loadTranslation('eng_pickthall');
     _initialized = true;
+  }
+
+  Ayah? ayahByKey(String key) => _ayahByKey[key];
+
+  List<Ayah> ayahsOnPage(int page) {
+    final keys = mushafPageKeys[page] ?? const [];
+    return keys.map((k) => _ayahByKey[k]).whereType<Ayah>().toList();
+  }
+
+  int pageForAyah(int surah, int ayah) => ayahMeta['$surah:$ayah']?[0] ?? surahStartPage[surah] ?? 1;
+  int juzForAyah(int surah, int ayah) => ayahMeta['$surah:$ayah']?[1] ?? 1;
+  int hizbForAyah(int surah, int ayah) {
+    final hq = ayahMeta['$surah:$ayah']?[2] ?? 1;
+    return ((hq - 1) ~/ 4) + 1;
   }
 
   Future<Map<String, dynamic>> _loadGzJson(String assetPath) async {

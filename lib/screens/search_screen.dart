@@ -8,6 +8,7 @@ import '../widgets/bayt_patterns.dart';
 import 'hadith_detail_screen.dart';
 import 'quran_reader_screen.dart';
 import 'scholars_screen.dart';
+import 'topic_research_screen.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -44,7 +45,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   onChanged: (_) => _run(),
                   onSubmitted: (_) => _run(),
                   decoration: InputDecoration(
-                    hintText: 'Arabic, English, verse ref (e.g. 2:255), Hadith, scholar...',
+                    hintText: 'Battle of Badr, Arabic, verse ref (2:255), Hadith, scholar...',
                     prefixIcon: const Icon(Icons.search_rounded),
                     suffixIcon: _ctrl.text.isNotEmpty
                         ? IconButton(
@@ -61,7 +62,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
-                    children: [null, 'Quran', 'Hadith', 'Scholar', 'Comparative', 'Arabic Root'].map((d) {
+                    children: [null, 'Topics', 'Quran', 'Hadith', 'Scholar', 'Comparative', 'Arabic Root'].map((d) {
                       return Padding(
                         padding: const EdgeInsets.only(right: 6),
                         child: ChoiceChip(
@@ -85,7 +86,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     child: Padding(
                       padding: EdgeInsets.all(24),
                       child: Text(
-                        'Search across 6,236 Quranic ayahs, active translations, 460+ offline Hadith, 16 scholars, comparative scriptures, and Arabic roots.\n\nSupports diacritic-insensitive Arabic search and direct refs like "2:255".',
+                        'Search across 6,236 Quranic ayahs, 12 translations, 460+ offline Hadith, 8 research dossiers (e.g. "Battle of Badr", "غزوة بدر"), 16 scholars, comparative scriptures, and Arabic roots.\n\nSupports diacritic-insensitive Arabic search and direct refs like "2:255".',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: BaytColors.neutralGrey, height: 1.5),
                       ),
@@ -101,7 +102,17 @@ class _SearchScreenState extends State<SearchScreen> {
                           return Card(
                             child: ListTile(
                               onTap: () {
-                                if (h.surah != null) {
+                                if (h.topicId != null) {
+                                  final t = ContentRepository.instance.researchTopics
+                                      .where((x) => x.id == h.topicId)
+                                      .firstOrNull;
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => TopicResearchScreen(initialTopic: t, initialQuery: h.title),
+                                    ),
+                                  );
+                                } else if (h.surah != null) {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(

@@ -10,6 +10,7 @@ import '../services/audio_service.dart';
 import '../services/content_repository.dart';
 import '../theme/bayt_theme.dart';
 import '../widgets/bayt_patterns.dart';
+import 'classic_mushaf_screen.dart';
 
 class QuranReaderScreen extends StatefulWidget {
   final int surahNumber;
@@ -77,6 +78,20 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> with WidgetsBindi
                   subtitle: const Text('Verbatim Tanzil Project v1.1'),
                   value: state.showArabic,
                   onChanged: (v) => state.updateReaderTypography(showAr: v),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Show Transliteration'),
+                  subtitle: const Text('Latin pronunciation aid (not sacred text)'),
+                  value: state.showTransliteration,
+                  onChanged: (v) => state.updateReaderTypography(showTranslit: v),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Show Arabic Root Hints'),
+                  subtitle: const Text('Displays matched classical triliteral roots'),
+                  value: state.showRootHints,
+                  onChanged: (v) => state.updateReaderTypography(showRoots: v),
                 ),
                 const SizedBox(height: 8),
                 const Text('Translation 1', style: TextStyle(fontWeight: FontWeight.w600)),
@@ -370,6 +385,18 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> with WidgetsBindi
         ),
         actions: [
           IconButton(
+            tooltip: 'Switch to Classic Mushaf Mode',
+            icon: const Icon(Icons.menu_book_rounded, color: BaytColors.lightGold),
+            onPressed: () {
+              final pg = repo.pageForAyah(surah.number, state.lastSurah == surah.number ? state.lastAyah : 1);
+              state.setQuranMode('mushaf');
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (_) => ClassicMushafScreen(initialPage: pg)),
+              );
+            },
+          ),
+          IconButton(
             tooltip: 'Mark Read Today',
             icon: const Icon(Icons.check_circle_outline_rounded),
             onPressed: () {
@@ -561,6 +588,44 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> with WidgetsBindi
                               height: state.lineSpacing,
                               fontWeight: FontWeight.w400,
                             ),
+                          ),
+                        ],
+                        if (state.showTransliteration && repo.transliterationMap[ayah.key] != null) ...[
+                          const SizedBox(height: 8),
+                          SelectableText(
+                            repo.transliterationMap[ayah.key]!,
+                            style: TextStyle(
+                              fontSize: state.translationFontSize - 1,
+                              color: BaytColors.antiqueGold,
+                              fontStyle: FontStyle.italic,
+                              height: 1.5,
+                            ),
+                          ),
+                        ],
+                        if (state.showRootHints) ...[
+                          Builder(
+                            builder: (_) {
+                              final matchedRoots = repo.arabicRoots
+                                  .where((r) => r.quranRef.split(',').map((s) => s.trim()).contains(ayah.key))
+                                  .toList();
+                              if (matchedRoots.isEmpty) return const SizedBox.shrink();
+                              return Padding(
+                                padding: const EdgeInsets.only(top: 6),
+                                child: Wrap(
+                                  spacing: 6,
+                                  runSpacing: 4,
+                                  children: matchedRoots
+                                      .map((r) => Chip(
+                                            visualDensity: VisualDensity.compact,
+                                            label: Text(
+                                              'Root ${r.root} (${r.translit}): ${r.coreMeaning}',
+                                              style: const TextStyle(fontSize: 10.5),
+                                            ),
+                                          ))
+                                      .toList(),
+                                ),
+                              );
+                            },
                           ),
                         ],
                         if (tr1Text != null) ...[

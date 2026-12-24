@@ -1,0 +1,430 @@
+{
+  "schemaVersion": "1.0.0",
+  "policy": "Source-grounded Islamic historical and scholarly research dossiers. Every Quranic verse is linked directly to verbatim Tanzil Uthmani v1.1. Established facts are explicitly separated from disputed historical reports and scholarly differences. Zero fabricated quotations, dates, or Hadith grades.",
+  "lastVerified": "2026-12-24",
+  "topics": [
+    {
+      "id": "badr",
+      "title": "Battle of Badr (Ghazwat Badr)",
+      "titleAr": "غزوة بدر الكبرى",
+      "aliases": ["badr", "badar", "battle of badr", "ghazwat badr", "يوم الفرقان", "بدر", "بدر الكبرى", "جنگ بدر", "बद्र", "yawm al-furqan"],
+      "category": "Prophetic History (Seerah)",
+      "verificationStatus": "reviewed",
+      "dateSummary": "17 Ramadan 2 AH (c. March 624 CE)",
+      "quickOverview": "The Battle of Badr was the first major military confrontation between the early Muslim community of Medina and the Quraysh of Mecca, fought near the wells of Badr on 17 Ramadan 2 AH (c. March 624 CE). Despite being heavily outnumbered, the Muslims achieved a decisive victory that the Quran calls Yawm al-Furqan — the Day of the Criterion (8:41).",
+      "overview": "Fought during the second year after the Hijrah, the Battle of Badr marked a decisive turning point in early Islamic history. Originally setting out to intercept a returning Meccan trade caravan led by Abu Sufyan in response to ongoing confiscation of Muslim property and hostility following persecution in Mecca, the Muslim contingent unexpectedly encountered a large Qurayshi relief force dispatched from Mecca. Relying on consultation (shura), strategic positioning near the wells of Badr, and supplication, the outnumbered community prevailed.",
+      "historicalBackground": "For thirteen years in Mecca, early Muslims endured social boycotts, torture, economic pressure, and confiscation of homes before migrating to Medina (Yathrib) in 622 CE. Following the Hijrah, the Quraysh maintained hostile alliances against the nascent polity in Medina and seized properties left behind by the Muhajirun. Several small reconnaissance expeditions occurred during the first 18 months in Medina before the caravan episode at Badr escalated into open battle.",
+      "timeline": [
+        {"date": "Pre-622 CE", "event": "Thirteen years of persecution and confiscation of Muslim property in Mecca; migration to Medina."},
+        {"date": "Ramadan 2 AH (early)", "event": "News arrives of a large Qurayshi trade caravan returning from Syria led by Abu Sufyan ibn Harb."},
+        {"date": "12–16 Ramadan 2 AH", "event": "Prophet Muhammad ﷺ departs Medina with approx. 313–317 Companions. Abu Sufyan diverts the caravan safely along the coastal route; Abu Jahl insists the Meccan army march onward to Badr."},
+        {"date": "Night before 17 Ramadan 2 AH", "event": "Rain falls, firming the sand under Muslim positions; Prophet ﷺ accepts Hubab ibn al-Mundhir's strategic advice to camp at the nearest usable well."},
+        {"date": "17 Ramadan 2 AH", "event": "Single combats followed by general engagement. Muslims gain victory; 14 Muslims martyred, approx. 70 Quraysh killed and 70 captured (classic consensus range)."},
+        {"date": "Post-battle", "event": "Consultation on prisoners of war; many released for ransom, some by teaching literate children of Medina to read and write."}
+      ],
+      "keyFigures": [
+        {"name": "Prophet Muhammad ﷺ", "role": "Leader and commander of the Muslim community; emphasised consultation, discipline, and supplication."},
+        {"name": "Abu Bakr, Umar ibn al-Khattab, Ali ibn Abi Talib", "role": "Senior Companions who played vital roles in counsel and single combat (Ali, Hamzah, and Ubaydah ibn al-Harith)."},
+        {"name": "Sa'd ibn Mu'adh & Miqdad ibn Amr", "role": "Representatives of Ansar and Muhajirun affirming steadfast loyalty prior to engagement."},
+        {"name": "Al-Hubab ibn al-Mundhir", "role": "Companion credited in classical seerah with proposing strategic control of the Badr wells."},
+        {"name": "Abu Jahl ('Amr ibn Hisham)", "role": "Leader of the hostile Meccan contingent who rejected calls to turn back after the caravan escaped; killed at Badr."},
+        {"name": "Abu Sufyan ibn Harb", "role": "Leader of the Qurayshi caravan who successfully rerouted it to Mecca."}
+      ],
+      "causesAndCircumstances": "Primary causes documented in classical sources include: (1) ongoing state of war following Meccan persecution and forced migration; (2) economic pressure through interception of a caravan tied to confiscated Muhajirun assets; and (3) Quraysh's determination — led by Abu Jahl — to march on Badr as a display of dominance even after receiving word that the caravan had reached safety.",
+      "chronologicalEvents": "1. Departure from Medina: The Muslims departed expecting a caravan, not a fully equipped army. Exact numbers vary slightly across narrations (commonly cited as 313, 314, or 317).\n2. Consultation (Shura): Upon learning the Meccan army approached, the Prophet ﷺ consulted both Muhajirun and Ansar to confirm willingness to fight outside Medina.\n3. Control of the Valley: Acting on counsel regarding water access, the Muslims secured the upper well position. Rain that night is referenced in Surah al-Anfal (8:11).\n4. Morning Engagement: Following traditional Arabian single combats (mubaraza) between Hamzah, Ali, and Ubaydah against Utbah, Shaybah, and al-Walid ibn Utbah, the battle became general.\n5. Outcome and Prisoners: By afternoon the Meccan line collapsed. Prisoners were treated with humane guidelines documented in seerah and Hadith; literate captives unable to pay ransom could earn freedom by teaching ten children of Medina to read and write.",
+      "quranRefs": [
+        {"ref": "3:123", "context": "Explicit mention of Allah granting victory at Badr when the Muslims were weak/outnumbered."},
+        {"ref": "8:5", "context": "Context of departing Medina and initial reluctance among some regarding meeting an armed force."},
+        {"ref": "8:9", "context": "Supplication for divine assistance and angelic reinforcement."},
+        {"ref": "8:11", "context": "Tranquillity (slumber) and rain descending before battle."},
+        {"ref": "8:41", "context": "Terming Badr 'Yawm al-Furqan' (Day of the Criterion) and legislation regarding war spoils (ghanimah)."},
+        {"ref": "8:67", "context": "Revelation addressing the taking and ransoming of prisoners of war."}
+      ],
+      "hadithRefs": [
+        {"collection": "Sahih al-Bukhari", "reference": "Book of Military Expeditions (Kitab al-Maghazi), #3951–3957", "grading": "Sahih (Agreed upon status of Sahih al-Bukhari)", "note": "Reports detailing the numbers of fighters (approx. 310+) and Prophet ﷺ's supplication on the eve of Badr."},
+        {"collection": "Sahih Muslim", "reference": "Book of Jihad and Expeditions, #1763", "grading": "Sahih (Sahih Muslim)", "note": "Umar ibn al-Khattab's narration of the Prophet ﷺ's earnest supplication in the shelter ('arish) before battle."},
+        {"collection": "Musnad Ahmad / Ibn Hisham", "reference": "Reports on ransom via teaching literacy", "grading": "Reviewed historical report — chain strength varies across collections", "note": "Widely cited in seerah; scholars carefully distinguish chains in Musnad Ahmad from unverified embellishments."}
+      ],
+      "tafsirRefs": [
+        {"work": "Tafsir Ibn Kathir", "target": "Surah al-Anfal (8:1–48) & Ali 'Imran (3:123–127)", "note": "Connects Quranic verses directly to narrations in al-Bukhari, Muslim, and early seerah reports."},
+        {"work": "Tafsir al-Tabari (Jami' al-Bayan)", "target": "Surah al-Anfal (8:5–19, 8:67)", "note": "Preserves multiple early exegetical opinions from Companions and Tabi'un on spoils and captives."}
+      ],
+      "scholarlyPerspectives": "Classical exegetes and jurists treat Badr as foundational for multiple domains: theology (reliance upon Allah alongside material preparation), ethics of warfare (command discipline, fair distribution of spoils, humane treatment of captives), and statecraft (participatory consultation/shura). Modern historians additionally emphasise Badr's geopolitical impact in establishing Medina as a credible regional power.",
+      "disputedPoints": [
+        {"issue": "Exact number of Muslim combatants", "detail": "Sahih al-Bukhari (#3956–3957) narrations cite 'three hundred and ten and some' (commonly 313, 314, or 317 depending on whether absent Companions assigned shares are counted)."},
+        {"issue": "Specific wording & attribution of the Hubab ibn al-Mundhir water-well dialogue", "detail": "Widely transmitted in Ibn Ishaq/Ibn Hisham's Sirah; some modern Hadith critics scrutinise individual isnads while affirming the broader historical strategy."},
+        {"issue": "Exact day-of-week correspondence in Gregorian calendar", "detail": "17 Ramadan 2 AH is universally established in classical Islamic chronology; exact proleptic Julian/Gregorian conversion varies between 13–17 March 624 CE depending on crescent sighting models."},
+        {"issue": "Prisoners of war opinions (8:67)", "detail": "Exegetes preserve differing reports on whether ransom was initially disapproved or clarified as an exceptional choice; classical sources note Abu Bakr favoured ransom while Umar favoured stricter deterrence."}
+      ],
+      "consequences": "Badr elevated the moral and political standing of Medina across Arabia, weakened Meccan prestige and trade security, consolidated unity between Muhajirun and Ansar, and set the stage for subsequent confrontations including Uhud (3 AH) and the Trench (5 AH).",
+      "lessons": "Recognised classical lessons include combining thorough planning (scouting, terrain, shura) with humble reliance on Allah (tawakkul); prioritising ethics and literacy even during conflict; and guarding against arrogance (cited regarding Quraysh's march despite caravan safety).",
+      "references": [
+        {"title": "Al-Quran al-Karim — Surah al-Anfal (8) & Ali 'Imran (3)", "author": "Tanzil Project Uthmani v1.1", "detail": "Verified primary scripture (CC BY 3.0)", "status": "verified"},
+        {"title": "Sahih al-Bukhari — Kitab al-Maghazi", "author": "Imam Muhammad ibn Ismail al-Bukhari (d. 256 AH)", "detail": "Standard Fath al-Bari numbering", "status": "verified"},
+        {"title": "Sahih Muslim — Kitab al-Jihad wa'l-Siyar", "author": "Imam Muslim ibn al-Hajjaj (d. 261 AH)", "detail": "Hadith #1763", "status": "verified"},
+        {"title": "Al-Sirah al-Nabawiyyah", "author": "Ibn Hisham (d. 218 AH) editing Ibn Ishaq (d. 151 AH)", "detail": "Primary early historical biography — contains both strong and weak chains; requires critical evaluation", "status": "reviewed"},
+        {"title": "Al-Bidayah wa'l-Nihayah", "author": "Hafiz Ibn Kathir (d. 774 AH)", "detail": "Vol. 3 (Events of 2 AH)", "status": "reviewed"},
+        {"title": "Al-Rahiq al-Makhtum (The Sealed Nectar)", "author": "Safiur Rahman al-Mubarakpuri", "detail": "Contemporary synthesis; cross-check secondary citations against primary Hadith", "status": "reviewed"}
+      ],
+      "relatedTopics": ["uhud", "hudaybiyyah", "seerah"]
+    },
+    {
+      "id": "uhud",
+      "title": "Battle of Uhud (Ghazwat Uhud)",
+      "titleAr": "غزوة أحد",
+      "aliases": ["uhud", "ohud", "battle of uhud", "ghazwat uhud", "أحد", "غزوة أحد", "جنگ احد", "उहुद"],
+      "category": "Prophetic History (Seerah)",
+      "verificationStatus": "reviewed",
+      "dateSummary": "Shawwal 3 AH (c. March 625 CE)",
+      "quickOverview": "The Battle of Uhud took place on the slopes of Mount Uhud north of Medina in Shawwal 3 AH (c. March 625 CE). Initially gaining the upper hand, the Muslims suffered a severe tactical reversal when most archers left their appointed mountain pass against explicit orders, resulting in approx. 70 martyrs including Hamzah ibn Abd al-Muttalib.",
+      "overview": "One year after Badr, Quraysh marched north with approx. 3,000 fighters seeking vengeance and restoration of caravan trade routes. Uhud became one of the most profound moral and strategic tests of the prophetic era, addressed extensively in Surah Ali 'Imran (3:121–175).",
+      "historicalBackground": "Humiliated by the defeat at Badr, Meccan leaders invested caravan profits to finance a larger expedition under Abu Sufyan ibn Harb. In Medina, consultation took place over whether to defend inside the city or march out to meet the Meccan army.",
+      "timeline": [
+        {"date": "Early Shawwal 3 AH", "event": "Meccan force (~3,000 fighters) camps near Mount Uhud north of Medina."},
+        {"date": "6–7 Shawwal 3 AH", "event": "Shura held in Medina; Prophet ﷺ marches out with ~1,000 men. Abdullah ibn Ubayy withdraws with ~300, leaving ~700 Muslims."},
+        {"date": "Battle Day (morning)", "event": "50 archers stationed on Jabal al-Rumat under Abdullah ibn Jubayr with strict orders not to leave their post."},
+        {"date": "Mid-battle reversal", "event": "Meccan lines initially retreat; majority of archers descend prematurely. Khalid ibn al-Walid (then fighting for Quraysh) flanks from behind."},
+        {"date": "Afternoon stand", "event": "Rumour of the Prophet ﷺ's death spreads; Muslims regroup on the slope of Uhud. Prophet ﷺ injured; ~70 Companions martyred including Hamzah ibn Abd al-Muttalib."},
+        {"date": "Next day", "event": "Hamra al-Asad expedition demonstrates Muslim resilience and deters a Meccan return."}
+      ],
+      "keyFigures": [
+        {"name": "Prophet Muhammad ﷺ", "role": "Stood firm under intense assault and sustained injuries to his face and tooth."},
+        {"name": "Hamzah ibn Abd al-Muttalib", "role": "Beloved uncle of the Prophet ﷺ, martyred by Wahshi ibn Harb (who later embraced Islam)."},
+        {"name": "Abdullah ibn Jubayr", "role": "Commander of the archers who remained steadfast at his post with a small group until martyred."},
+        {"name": "Mus'ab ibn Umayr", "role": "Standard-bearer martyred while defending the Prophet ﷺ."},
+        {"name": "Nusaybah bint Ka'b (Umm Umarah)", "role": "Ansari woman widely celebrated in classical sources for defending the Prophet ﷺ during the flanking attack."},
+        {"name": "Khalid ibn al-Walid", "role": "Executed the cavalry flank for Quraysh at Uhud; later embraced Islam (8 AH) and became a renowned Muslim commander."}
+      ],
+      "causesAndCircumstances": "Meccan desire to avenge Badr and reopen northern trade routes, combined with internal Medinan political tension exemplified by the withdrawal of Abdullah ibn Ubayy and the hypocrites (munafiqun).",
+      "chronologicalEvents": "Muslims formed defensive ranks with Mount Uhud behind them and archers guarding the exposed left flank on Jabal al-Rumat. Initial engagement broke Meccan ranks until archers departed their position prematurely against direct instruction. Khalid ibn al-Walid exploited the opening, causing confusion exacerbated by the false rumour that the Prophet ﷺ had been killed. Loyal Companions shielded the Prophet ﷺ and withdrew uphill; Abu Sufyan departed believing vengeance was achieved without conquering Medina. The following morning, the Prophet ﷺ led wounded survivors to Hamra al-Asad to deter a renewed attack.",
+      "quranRefs": [
+        {"ref": "3:121", "context": "Positioning the believers at battle stations on the morning of Uhud."},
+        {"ref": "3:140", "context": "Reassurance that alternating days of trial occur among people."},
+        {"ref": "3:144", "context": "Addressing the rumour of the Prophet ﷺ's death — affirming revelation endures beyond any individual."},
+        {"ref": "3:152", "context": "Explicit reflection on the moment some archers lost resolve and disobeyed after victory appeared."},
+        {"ref": "3:159", "context": "Praising the Prophet ﷺ's gentleness, forgiveness, and continued commitment to consultation (shura)."}
+      ],
+      "hadithRefs": [
+        {"collection": "Sahih al-Bukhari", "reference": "Book of Military Expeditions, #4043–4047", "grading": "Sahih", "note": "Narration of al-Bara ibn Azib explaining the archers' departure and Abdullah ibn Jubayr's steadfastness."},
+        {"collection": "Sahih Muslim", "reference": "Book of Jihad and Expeditions, #1790", "grading": "Sahih", "note": "Reports detailing injuries sustained by the Prophet ﷺ and defence by Companions."}
+      ],
+      "tafsirRefs": [
+        {"work": "Tafsir Ibn Kathir", "target": "Surah Ali 'Imran (3:121–175)", "note": "Draws directly on Sahih al-Bukhari and early historical reports to distinguish lessons on obedience and mercy."},
+        {"work": "Tafsir al-Qurtubi", "target": "Surah Ali 'Imran (3:159)", "note": "Extensive jurisprudential commentary on the obligation and ethics of consultation (shura) even after setbacks."}
+      ],
+      "scholarlyPerspectives": "Classical scholars emphasise Uhud as an enduring curriculum in leadership accountability, spiritual humility, distinguishing short-term worldly gain from long-term trust, and divine mercy in forgiving sincere mistakes (3:155, 3:159).",
+      "disputedPoints": [
+        {"issue": "Exact calendar day in Shawwal 3 AH", "detail": "Most classical historians cite Saturday, 7 Shawwal or 15 Shawwal 3 AH; exact day differs across Ibn Ishaq, al-Waqidi, and al-Tabari."},
+        {"issue": "Individual martyrdom accounts & graphic post-battle reports", "detail": "While Hamzah's martyrdom and mutilation are well established, several dramatic subsidiary details in al-Waqidi are graded weak by Hadith critics."}
+      ],
+      "consequences": "Though a tactical setback with heavy personal loss, Medina itself remained undefeated and Meccan forces withdrew without entering the city. Strategically, the lesson forged greater discipline seen at the Trench (5 AH) and exposed internal hypocrisy.",
+      "lessons": "Command discipline matters most during apparent success; genuine defeat only begins when faith in divine guidance falters; leaders respond to collective errors with mercy and continued shura (3:159).",
+      "references": [
+        {"title": "Al-Quran al-Karim — Surah Ali 'Imran (3:121–175)", "author": "Tanzil Project Uthmani v1.1", "detail": "Verified primary scripture", "status": "verified"},
+        {"title": "Sahih al-Bukhari — Kitab al-Maghazi", "author": "Imam al-Bukhari", "detail": "Hadith #4043–4047", "status": "verified"},
+        {"title": "Tarikh al-Rusul wa'l-Muluk", "author": "Imam al-Tabari (d. 310 AH)", "detail": "Events of 3 AH", "status": "reviewed"},
+        {"title": "Zad al-Ma'ad", "author": "Ibn Qayyim al-Jawziyya (d. 751 AH)", "detail": "Analysis of prophetic rulings & lessons from Uhud", "status": "reviewed"}
+      ],
+      "relatedTopics": ["badr", "hudaybiyyah", "seerah"]
+    },
+    {
+      "id": "hudaybiyyah",
+      "title": "Treaty of Hudaybiyyah",
+      "titleAr": "صلح الحديبية",
+      "aliases": ["hudaybiyyah", "hudaybiyah", "hudaibiyah", "sulh hudaybiyyah", "الحديبية", "صلح الحديبية", "صلح حدیبیہ", "हुदैबिया"],
+      "category": "Prophetic History (Seerah)",
+      "verificationStatus": "reviewed",
+      "dateSummary": "Dhu al-Qi'dah 6 AH (c. March 628 CE)",
+      "quickOverview": "A ten-year peace truce signed in 6 AH between the Prophet Muhammad ﷺ and the Quraysh of Mecca near Hudaybiyyah. Initially seen by many Companions as unfavourable, Surah al-Fath (48:1) declared it a 'Manifest Victory' (Fathun Mubin), opening an era of peaceful dialogue that rapidly expanded the Muslim community.",
+      "overview": "When approx. 1,400–1,500 Muslims journeyed peacefully in pilgrim garments (ihram) to perform Umrah, Quraysh blocked access to Mecca. Instead of choosing bloodshed near the Sacred Sanctuary, the Prophet ﷺ negotiated a diplomatic truce that removed the state of war for ten years.",
+      "historicalBackground": "Following the failure of the Confederate siege of Medina (Battle of the Trench, 5 AH), Meccan military superiority had waned. The Prophet ﷺ saw a dream of performing peaceful pilgrimage (48:27) and led unarmed pilgrims carrying sacrificial animals.",
+      "timeline": [
+        {"date": "Dhu al-Qi'dah 6 AH", "event": "Departure of approx. 1,400–1,500 pilgrims in ihram."},
+        {"date": "Camp at Hudaybiyyah", "event": "Quraysh blocks entry; envoys including Urwah ibn Mas'ud and Suhayl ibn Amr negotiate."},
+        {"date": "Bay'at al-Ridwan", "event": "Rumour arises that envoy Uthman ibn Affan was harmed; Companions pledge steadfast allegiance beneath a tree (48:18)."},
+        {"date": "Signing of the Treaty", "event": "Ten-year truce drafted by Ali ibn Abi Talib; Prophet ﷺ models humility by omitting 'Messenger of Allah' from the text at Suhayl's insistence to preserve peace."},
+        {"date": "Return journey", "event": "Surah al-Fath revealed declaring Hudaybiyyah 'a manifest victory' (48:1)."}
+      ],
+      "keyFigures": [
+        {"name": "Prophet Muhammad ﷺ", "role": "Chief negotiator choosing long-term diplomacy and sanctity of Mecca over immediate conflict."},
+        {"name": "Uthman ibn Affan", "role": "Dispatched envoy to Mecca whose rumoured harm triggered the Pledge of the Tree."},
+        {"name": "Suhayl ibn Amr", "role": "Chief negotiator representing Quraysh."},
+        {"name": "Umar ibn al-Khattab", "role": "Initially voiced honest perplexity over the harsh-seeming terms before acknowledging the wisdom revealed in Surah al-Fath."},
+        {"name": "Umm Salamah (Hind bint Abi Umayyah)", "role": "Wise counsel saved the community from paralysis when she advised the Prophet ﷺ to shave and sacrifice quietly so Companions would follow by example."}
+      ],
+      "causesAndCircumstances": "Desire to honour the sacred sanctuary peacefully, uphold pilgrimage rights, and end cycles of warfare across Arabia through recognised diplomacy.",
+      "chronologicalEvents": "Major treaty clauses: (1) ten-year cessation of hostilities; (2) Muslims return this year and perform a three-day Umrah next year; (3) freedom for tribes to ally with either side; (4) Meccan converts coming to Medina without guardian permission were to be returned (while Medinans going to Mecca were not — a clause later rendered moot after Abu Basir's independent group disrupted trade and Quraysh itself requested removal).",
+      "quranRefs": [
+        {"ref": "48:1", "context": "Declaration of a 'Manifest Victory' (Fathun Mubin)."},
+        {"ref": "48:10", "context": "Honouring the covenant made through the Prophet ﷺ."},
+        {"ref": "48:18", "context": "Divine pleasure with the believers who pledged allegiance beneath the tree (Bay'at al-Ridwan)."},
+        {"ref": "48:24", "context": "Restraining hands from mutual fighting inside the valley of Mecca."}
+      ],
+      "hadithRefs": [
+        {"collection": "Sahih al-Bukhari", "reference": "Book of Conditions (Kitab al-Shurut), #2731–2732", "grading": "Sahih", "note": "Detailed authentic narration of the negotiations, treaty clauses, and Umm Salamah's counsel."}
+      ],
+      "tafsirRefs": [
+        {"work": "Tafsir Ibn Kathir", "target": "Surah al-Fath (48:1–29)", "note": "Cites Ibn Shihab al-Zuhri stating no prior victory matched the massive conversions enabled by Hudaybiyyah's peace."}
+      ],
+      "scholarlyPerspectives": "Jurists derive major principles of international law (siyar) from Hudaybiyyah: honouring treaties strictly, diplomatic compromise without sacrificing core faith, and recognising women's political/strategic wisdom (Umm Salamah).",
+      "disputedPoints": [
+        {"issue": "Whether female converts fleeing Mecca were covered by the return clause", "detail": "Resolved directly by Surah al-Mumtahanah (60:10), prohibiting the return of believing women to hostile polytheists."}
+      ],
+      "consequences": "Peace enabled unprecedented dialogue across Arabia; more people entered Islam in the two years after Hudaybiyyah than in the entire prior nineteen years combined (reported by al-Zuhri and preserved in classical tafsir).",
+      "lessons": "Strategic patience often outperforms short-term confrontation; honouring signed agreements builds enduring trust; true wisdom listens carefully to sincere counsel (Umm Salamah).",
+      "references": [
+        {"title": "Al-Quran al-Karim — Surah al-Fath (48) & al-Mumtahanah (60:10)", "author": "Tanzil Project Uthmani v1.1", "detail": "Verified primary scripture", "status": "verified"},
+        {"title": "Sahih al-Bukhari — Kitab al-Shurut #2731", "author": "Imam al-Bukhari", "detail": "Primary authentic narration", "status": "verified"}
+      ],
+      "relatedTopics": ["badr", "uhud", "seerah"]
+    },
+    {
+      "id": "seerah",
+      "title": "Life of Prophet Muhammad ﷺ (Al-Sirah al-Nabawiyyah)",
+      "titleAr": "السيرة النبوية",
+      "aliases": ["seerah", "sirah", "prophet muhammad", "muhammad", "rasulullah", "سيرة", "السيرة النبوية", "محمد", "سیرت النبی", "सीरत"],
+      "category": "Prophetic History (Seerah)",
+      "verificationStatus": "reviewed",
+      "dateSummary": "c. 570 CE – 11 AH / 632 CE",
+      "quickOverview": "The documented life of Prophet Muhammad ibn Abdullah ﷺ (c. 570–632 CE) spans two primary periods: 40 years before prophethood in Mecca, 13 years of prophetic preaching in Mecca amid persecution, and 10 years establishing a pluralistic, law-governed community in Medina until the Farewell Pilgrimage.",
+      "overview": "Known in pre-Islamic Mecca as al-Sadiq al-Amin (the Truthful, the Trustworthy), Prophet Muhammad ﷺ received the first Quranic revelation (96:1–5) at age 40 in the Cave of Hira. His mission transformed Arabian society toward ethical monotheism, human dignity, mercy, and rule of law.",
+      "historicalBackground": "Born in Mecca into Banu Hashim of Quraysh around the Year of the Elephant (c. 570 CE). Orphaned early — raised by his grandfather Abd al-Muttalib and uncle Abu Talib — he worked as a shepherd and merchant before marrying Khadijah bint Khuwaylid.",
+      "timeline": [
+        {"date": "c. 570 CE", "event": "Birth in Mecca (Year of the Elephant; exact day differs across reports — 12 Rabi' al-Awwal is widely cited)."},
+        {"date": "c. 610 CE", "event": "First revelation in Cave Hira (Surah al-Alaq 96:1–5)."},
+        {"date": "615 CE", "event": "First migration to Abyssinia (Ethiopia) seeking justice under the Christian Negus."},
+        {"date": "619 CE", "event": "Year of Sorrow: deaths of Khadijah and Abu Talib."},
+        {"date": "622 CE (1 AH)", "event": "Hijrah (migration) to Medina; drafting of the Constitution of Medina (Sahifat al-Madinah)."},
+        {"date": "624–628 CE", "event": "Badr (2 AH), Uhud (3 AH), Trench (5 AH), Treaty of Hudaybiyyah (6 AH)."},
+        {"date": "630 CE (8 AH)", "event": "Peaceful Opening of Mecca (Fath Makkah) marked by general amnesty."},
+        {"date": "632 CE (10–11 AH)", "event": "Farewell Pilgrimage & Sermon affirming human equality; passing in Rabi' al-Awwal 11 AH."}
+      ],
+      "keyFigures": [
+        {"name": "Khadijah bint Khuwaylid", "role": "First wife, confidante, and first believer."},
+        {"name": "Abu Bakr al-Siddiq", "role": "Closest companion and migration partner."},
+        {"name": "Ali ibn Abi Talib & Fatimah bint Muhammad", "role": "Family of the Prophet ﷺ central to early scholarship and lineage."},
+        {"name": "Aisha bint Abi Bakr", "role": "Major transmitter of prophetic Hadith and jurisprudence."}
+      ],
+      "causesAndCircumstances": "Prophetic mission addressed entrenched polytheism, tribal bloodshed, infanticide, economic exploitation, and lack of universal moral accountability.",
+      "chronologicalEvents": "Meccan Period (13 yrs): Focused on Tawhid, character, spiritual resilience, and moral reform under escalating persecution.\nMedinan Period (10 yrs): Established brotherhood (mu'akhah) between Muhajirun and Ansar, the pluralistic Constitution of Medina, zakat/social welfare, diplomacy, peaceful entry into Mecca, and final codification of ethical teachings in the Farewell Sermon.",
+      "quranRefs": [
+        {"ref": "96:1", "context": "First revelation commanding reading/recitation in the name of the Lord."},
+        {"ref": "21:107", "context": "Mission described as 'mercy to the worlds'."},
+        {"ref": "68:4", "context": "Affirmation of sublime moral character."},
+        {"ref": "33:21", "context": "Presented as the exemplary model (uswah hasanah)."},
+        {"ref": "9:40", "context": "Migration cave refuge with Abu Bakr."},
+        {"ref": "5:3", "context": "Perfection of religion revealed at Arafah."}
+      ],
+      "hadithRefs": [
+        {"collection": "Sahih al-Bukhari", "reference": "Book of Revelation, #1–7 (bundled offline in Bayt al-Ilm!)", "grading": "Sahih", "note": "Aisha's canonical narration of the beginning of revelation in Cave Hira."}
+      ],
+      "tafsirRefs": [
+        {"work": "Tafsir Ibn Kathir", "target": "Surah al-Alaq (96:1–5) & al-Ahzab (33:21)", "note": "Integrates verified Hadith of the beginning of revelation."}
+      ],
+      "scholarlyPerspectives": "Classical biographers distinguish strictly between sound prophetic reports (Sahih/Hasan) in Hadith collections and unverified popular legends (qasas).",
+      "disputedPoints": [
+        {"issue": "Exact birth date", "detail": "Most scholars place birth in Rabi' al-Awwal c. 570–571 CE; 12th, 9th, and 8th Rabi' al-Awwal are all cited across historical works."}
+      ],
+      "consequences": "Within 23 years, the mission unified fragmented tribes under an ethical monotheistic civilisation valuing literacy, law, charity, and justice.",
+      "lessons": "Mercy in victory (Mecca amnesty), truthfulness before prophethood, unwavering care for orphans/vulnerable, and lifelong devotion to knowledge.",
+      "references": [
+        {"title": "Sahih al-Bukhari — Book 1 (Revelation)", "author": "Imam al-Bukhari", "detail": "Bundled offline in Hadith tab", "status": "verified"},
+        {"title": "Al-Shama'il al-Muhammadiyya", "author": "Imam al-Tirmidhi (d. 279 AH)", "detail": "Classical portrait of character & manners", "status": "reviewed"},
+        {"title": "Al-Sirah al-Nabawiyyah", "author": "Ibn Hisham / Ibn Ishaq", "detail": "Primary early historical compilation", "status": "reviewed"}
+      ],
+      "relatedTopics": ["badr", "uhud", "hudaybiyyah", "rashidun", "quran_compilation"]
+    },
+    {
+      "id": "rashidun",
+      "title": "History of the Rightly Guided Caliphs",
+      "titleAr": "الخلفاء الراشدون",
+      "aliases": ["rashidun", "khulafa", "rightly guided caliphs", "abu bakr", "umar", "uthman", "ali", "الخلفاء الراشدون", "خلفائے راشدین"],
+      "category": "Early Islamic History",
+      "verificationStatus": "reviewed",
+      "dateSummary": "11–40 AH (632–661 CE)",
+      "quickOverview": "The era of the four Rightly Guided Caliphs — Abu Bakr al-Siddiq, Umar ibn al-Khattab, Uthman ibn Affan, and Ali ibn Abi Talib — spanned nearly thirty years following the passing of Prophet Muhammad ﷺ, establishing foundational institutions of governance, welfare, judiciary, and standard Quran preservation.",
+      "overview": "Characterised in Sunni historiography by consultative leadership (shura), public accountability, simplicity, and preservation of the prophetic legacy, this era witnessed both extraordinary administrative growth and painful internal trials (fitnah) studied carefully by historians.",
+      "historicalBackground": "Upon the Prophet ﷺ's passing in 11 AH without a written royal dynasty, Companions gathered at Saqifah Bani Sa'idah and selected Abu Bakr via consultation and public allegiance (bay'ah).",
+      "timeline": [
+        {"date": "11–13 AH (632–634 CE)", "event": "Caliphate of Abu Bakr al-Siddiq: stabilised community, compiled first unified Quran manuscript."},
+        {"date": "13–23 AH (634–644 CE)", "event": "Caliphate of Umar ibn al-Khattab: established Hijri calendar, diwan welfare registry, independent judiciary, major expansion across Levant/Egypt/Persia."},
+        {"date": "23–35 AH (644–656 CE)", "event": "Caliphate of Uthman ibn Affan: standardised Uthmani Quran codices dispatched to major centres."},
+        {"date": "35–40 AH (656–661 CE)", "event": "Caliphate of Ali ibn Abi Talib: relocated capital to Kufa; remembered for peerless jurisprudence, eloquence, and forbearance during deep civil conflict."}
+      ],
+      "keyFigures": [
+        {"name": "Abu Bakr al-Siddiq (11–13 AH)", "role": "First Caliph; commissioned Zayd ibn Thabit to compile the written Quran."},
+        {"name": "Umar ibn al-Khattab (13–23 AH)", "role": "Second Caliph; pioneered public administration, Hijri calendar, and protection treaties (e.g. Covenant of Umar in Jerusalem)."},
+        {"name": "Uthman ibn Affan (23–35 AH)", "role": "Third Caliph; preserved textual unity via standard Uthmani codices."},
+        {"name": "Ali ibn Abi Talib (35–40 AH)", "role": "Fourth Caliph; renowned jurist, judge, and companion."}
+      ],
+      "causesAndCircumstances": "Transition from prophetic guidance to institutional governance without sacrificing ethical accountability.",
+      "chronologicalEvents": "Each caliph was selected through varying consultative forms (Saqifah assembly, nomination ratified by bay'ah, six-member shura council, public pledge in Medina), demonstrating principled flexibility rather than rigid hereditary rule.",
+      "quranRefs": [
+        {"ref": "42:38", "context": "Principle of conducting community affairs through mutual consultation (shura)."},
+        {"ref": "9:100", "context": "Commendation of the foremost Muhajirun and Ansar."},
+        {"ref": "48:29", "context": "Characterisation of the Companions' solidarity and devotion."}
+      ],
+      "hadithRefs": [
+        {"collection": "Sunan Abu Dawud / Jami' at-Tirmidhi", "reference": "Hadith of Irbad ibn Sariyah ('Hold fast to my Sunnah and that of the Rightly Guided Caliphs')", "grading": "Graded Sahih/Hasan by multiple authorities (al-Tirmidhi, al-Albani)", "note": "Widely cited in classical Sunni historiography."}
+      ],
+      "tafsirRefs": [
+        {"work": "Tafsir al-Tabari", "target": "Surah al-Shura (42:38)", "note": "Historical grounding of consultative governance."}
+      ],
+      "scholarlyPerspectives": "Sunni historians emphasise respectful restraint (kaff al-lisan) regarding tragic internal conflicts while rigorously studying institutional lessons. Shia traditions hold distinct theological views on leadership (Imamah) which are respectfully noted in comparative scholarship.",
+      "disputedPoints": [
+        {"issue": "Reports on early political conflicts (First Fitnah)", "detail": "Classical scholars note many sensationalist accounts in later chronicles lack reliable isnads; historians cross-check al-Tabari, Ibn Kathir, and early Hadith sources carefully."}
+      ],
+      "consequences": "Created the institutional blueprint for Islamic jurisprudence, treasury administration, standardized Mushaf transmission, and interfaith civic covenants.",
+      "lessons": "Accountability of leadership, humility before law, importance of verifying reports before judgment (49:6), and preserving unity around scripture.",
+      "references": [
+        {"title": "Tarikh al-Rusul wa'l-Muluk", "author": "Imam al-Tabari (d. 310 AH)", "detail": "Primary historical chronicle (contains varied chain strengths)", "status": "reviewed"},
+        {"title": "Al-Bidayah wa'l-Nihayah", "author": "Ibn Kathir (d. 774 AH)", "detail": "Vol. 7 — critical evaluation of reports", "status": "reviewed"}
+      ],
+      "relatedTopics": ["quran_compilation", "seerah", "islamic_jurisprudence"]
+    },
+    {
+      "id": "quran_compilation",
+      "title": "Compilation & Preservation of the Quran",
+      "titleAr": "جمع القرآن الكريم وحفظه",
+      "aliases": ["compilation of the quran", "quran compilation", "quran preservation", "mushaf uthmani", "zaid ibn thabit", "جمع القرآن", "تدوين القرآن", "المصحف العثماني"],
+      "category": "Quranic Sciences ('Ulum al-Quran)",
+      "verificationStatus": "verified",
+      "dateSummary": "610 CE – 650s CE (Prophetic era through Uthman)",
+      "quickOverview": "The Quran was preserved simultaneously through verbatim oral memorisation (hifz) and written recording during the lifetime of Prophet Muhammad ﷺ, compiled into a single bound manuscript (suhuf) under Abu Bakr, and standardised into authoritative copies dispatched to major centres under Uthman ibn Affan.",
+      "overview": "Classical Quranic sciences document three complementary stages of preservation: (1) Prophetic dictation to scribes; (2) Abu Bakr's unified compilation led by Zayd ibn Thabit after the Battle of Yamama; and (3) Uthman's official codices preventing dialectal confusion as Islam spread far beyond Arabia.",
+      "historicalBackground": "Arabia possessed a renowned oral poetic memory culture alongside writing materials (parchment, shoulder blades, palm stalks). Prophet Muhammad ﷺ explicitly dictated revelations to scribes (kuttab al-wahy) and reviewed the entire Quran annually with Angel Jibril (twice in his final year).",
+      "timeline": [
+        {"date": "610–632 CE", "event": "Stage 1 — Oral memorisation & written recording by appointed scribes including Zayd ibn Thabit, Ubayy ibn Ka'b, Abdullah ibn Mas'ud, and Mu'awiyah."},
+        {"date": "11–12 AH (632–633 CE)", "event": "Stage 2 — After martyrdom of memorisers at Yamama, Umar advises Abu Bakr to compile the sheets (suhuf) under Zayd ibn Thabit requiring dual witness verification."},
+        {"date": "c. 25 AH (c. 646–650 CE)", "event": "Stage 3 — Uthman convenes committee (Zayd ibn Thabit, Abdullah ibn al-Zubayr, Sa'id ibn al-As, Abd al-Rahman ibn al-Harith) to copy standard codices (rasm uthmani)."},
+        {"date": "Late 1st century AH", "event": "Diacritical dots and vowel markings (Abu al-Aswad al-Du'ali, Nasr ibn Asim, al-Khalil ibn Ahmad) added strictly as reading aids without altering consonants."}
+      ],
+      "keyFigures": [
+        {"name": "Zayd ibn Thabit", "role": "Chief scribe who chaired both Abu Bakr's and Uthman's compilation committees."},
+        {"name": "Abu Bakr al-Siddiq & Umar ibn al-Khattab", "role": "Initiated the first unified written collection."},
+        {"name": "Hafsah bint Umar", "role": "Custodian of Abu Bakr's original master manuscript."},
+        {"name": "Uthman ibn Affan", "role": "Standardised official written codices across major cities."}
+      ],
+      "causesAndCircumstances": "Need to safeguard written harmony alongside memorisation as non-Arab speakers entered Islam across vast regions.",
+      "chronologicalEvents": "Every written verse submitted to Zayd ibn Thabit was checked against BOTH memorised recitation AND two witnesses confirming it had been written down in the Prophet ﷺ's presence. Later Uthmani codices preserved the consonantal skeleton (rasm) accommodating authenticated recitation modes (qira'at).",
+      "quranRefs": [
+        {"ref": "15:9", "context": "Promise of divine preservation of the Reminder (Dhikr)."},
+        {"ref": "75:17", "context": "Assurance regarding its gathering and recitation."},
+        {"ref": "25:32", "context": "Wisdom of gradual, staged revelation."}
+      ],
+      "hadithRefs": [
+        {"collection": "Sahih al-Bukhari", "reference": "Book of Virtues of the Quran, #4986–4987", "grading": "Sahih", "note": "Zayd ibn Thabit's first-hand account of compiling the Quran for Abu Bakr and copying codices for Uthman."}
+      ],
+      "tafsirRefs": [
+        {"work": "Tafsir Ibn Kathir", "target": "Surah al-Hijr (15:9)", "note": "Connects divine safeguarding to continuous mass transmission (tawatur)."}
+      ],
+      "scholarlyPerspectives": "Manuscript archaeology (including Birmingham folios radiocarbon-dated to 568–645 CE and Sana'a/Topkapi/Samarkand codices) closely aligns with early written transmission alongside unbroken oral chains (ijazah).",
+      "disputedPoints": [
+        {"issue": "Exact count of official Uthmani copies dispatched", "detail": "Most classical scholars report 4–7 copies sent to Mecca, Kufa, Basra, Damascus, Medina, and optionally Yemen/Bahrain."},
+        {"issue": "Difference between Ahruf and Qira'at", "detail": "Recognised classical authorities (e.g. Ibn al-Jazari) explain verified Qira'at as authentic transmitted modes preserved within the Uthmani rasm; minor historical nuance exists on the exact definition of the seven ahruf."}
+      ],
+      "consequences": "Produced the extraordinarily uniform canonical text recited globally today — verified here verbatim via Tanzil Project Uthmani v1.1.",
+      "lessons": "Rigorous verification standards (oral + written + multiple witnesses) demonstrate the deep epistemic discipline of early Islamic scholarship.",
+      "references": [
+        {"title": "Sahih al-Bukhari — Kitab Fada'il al-Quran #4986–4987", "author": "Imam al-Bukhari", "detail": "Primary authentic report", "status": "verified"},
+        {"title": "Al-Itqan fi 'Ulum al-Quran", "author": "Imam Jalal al-Din al-Suyuti (d. 911 AH)", "detail": "Encyclopaedic classical manual", "status": "reviewed"},
+        {"title": "The History of the Quranic Text", "author": "M. M. al-A'zami", "detail": "Modern academic study with manuscript analysis", "status": "reviewed"}
+      ],
+      "relatedTopics": ["hadith_preservation", "rashidun", "seerah"]
+    },
+    {
+      "id": "islamic_jurisprudence",
+      "title": "Islamic Jurisprudence (Fiqh & Usul al-Fiqh)",
+      "titleAr": "الفقه الإسلامي وأصوله",
+      "aliases": ["fiqh", "islamic jurisprudence", "usul al-fiqh", "madhhab", "madhhabs", "shariah", "الفقه", "أصول الفقه", "المذاهب"],
+      "category": "Jurisprudence & Law",
+      "verificationStatus": "reviewed",
+      "dateSummary": "2nd century AH / 8th century CE onward",
+      "quickOverview": "Fiqh is the disciplined human understanding of sacred legal guidance drawn from primary sources (Quran and Sunnah) using principled legal methodology (Usul al-Fiqh). The four enduring Sunni schools — Hanafi, Maliki, Shafi'i, and Hanbali — agree on core fundamentals while legitimately differing on nuanced interpretations.",
+      "overview": "Islamic tradition carefully distinguishes divine law (Shariah) from scholars' structured interpretive efforts (Fiqh). Methodological tools include consensus (ijma'), analogical reasoning (qiyas), public welfare (maslahah), and established custom ('urf) within scriptural boundaries.",
+      "historicalBackground": "Early legal reasoning blossomed in centres such as Medina (Imam Malik), Kufa (Imam Abu Hanifa), Baghdad/Cairo (Imam al-Shafi'i), and Baghdad (Imam Ahmad ibn Hanbal).",
+      "timeline": [
+        {"date": "1st century AH", "event": "Companions & Tabi'un apply Quran & Sunnah to new contexts across Medina, Mecca, Kufa, Basra, Damascus, and Egypt."},
+        {"date": "2nd–3rd centuries AH", "event": "Formative era of Imams Abu Hanifa, Malik, al-Shafi'i (authored al-Risala), and Ahmad ibn Hanbal."},
+        {"date": "4th–8th centuries AH", "event": "Codification of school manuals, comparative fiqh (ikhtilaf), and legal maxims (qawa'id fiqhiyyah)."}
+      ],
+      "keyFigures": [
+        {"name": "Imam Abu Hanifa (d. 150 AH)", "role": "Eponym of Hanafi school."},
+        {"name": "Imam Malik ibn Anas (d. 179 AH)", "role": "Eponym of Maliki school."},
+        {"name": "Imam al-Shafi'i (d. 204 AH)", "role": "Author of al-Risala; eponym of Shafi'i school."},
+        {"name": "Imam Ahmad ibn Hanbal (d. 241 AH)", "role": "Hadith master; eponym of Hanbali school."}
+      ],
+      "causesAndCircumstances": "Expanding multicultural societies raised real-world ethical, commercial, civic, and ritual questions requiring coherent, accountable methodology.",
+      "chronologicalEvents": "Primary sources: (1) Quran, (2) Authenticated Sunnah. Secondary/derived principles: Consensus (ijma'), analogy (qiyas), plus school-specific tools (istihsan, 'amal ahl al-Madina, sadd al-dhara'i', maslahah mursalah).",
+      "quranRefs": [
+        {"ref": "4:59", "context": "Returning disputed matters to Allah and the Messenger."},
+        {"ref": "5:6", "context": "Example of explicit ritual legislation (Wudu)."},
+        {"ref": "59:7", "context": "Authority of prophetic guidance."}
+      ],
+      "hadithRefs": [
+        {"collection": "Sahih al-Bukhari", "reference": "Book of Holding Fast to the Quran & Sunnah, #7352", "grading": "Sahih", "note": "Rewarding sincere scholarly ijtihad (even when mistaken in secondary matters)."}
+      ],
+      "tafsirRefs": [
+        {"work": "Tafsir al-Qurtubi", "target": "Surah al-Nisa (4:59) & al-Ma'idah (5:6)", "note": "Classic comparative legal exegesis."}
+      ],
+      "scholarlyPerspectives": "Respectful coexistence of legal schools (adab al-ikhtilaf) is a hallmark of classical Islamic scholarship — see Bayt al-Ilm's dedicated Schools & Scholarly Differences section for topic-by-topic comparisons.",
+      "disputedPoints": [
+        {"issue": "Scope of solitary reports (khabar al-wahid) vs general Quranic principles", "detail": "One of the classic methodological reasons why Hanafi, Maliki, Shafi'i, and Hanbali jurists respectfully arrive at differing secondary rulings."}
+      ],
+      "consequences": "Preserved a flexible, principle-based legal heritage spanning over a millennium across diverse cultures and continents.",
+      "lessons": "Distinguish timeless immutable pillars from legitimate interpretive diversity; never issue unqualified personal rulings without proper scholarship.",
+      "references": [
+        {"title": "Al-Risala", "author": "Imam al-Shafi'i (d. 204 AH)", "detail": "Earliest extant treatise on Usul al-Fiqh", "status": "verified"},
+        {"title": "Bidayat al-Mujtahid", "author": "Ibn Rushd (d. 595 AH)", "detail": "Classic comparative jurisprudence explaining causes of difference", "status": "reviewed"}
+      ],
+      "relatedTopics": ["rashidun", "hadith_preservation", "quran_compilation"]
+    },
+    {
+      "id": "hadith_preservation",
+      "title": "History of Hadith Preservation",
+      "titleAr": "تدوين الحديث النبوي وعلومه",
+      "aliases": ["hadith preservation", "history of hadith", "isnad", "kutub al-sittah", "علوم الحديث", "تدوين الحديث", "الحديث", "حدیث"],
+      "category": "Hadith Sciences ('Ulum al-Hadith)",
+      "verificationStatus": "verified",
+      "dateSummary": "1st–3rd centuries AH (7th–9th centuries CE)",
+      "quickOverview": "The prophetic traditions (Hadith) were preserved through oral teaching, personal written notebooks (sahifahs) during the Companions' era, official regional compilations under Umar ibn Abd al-Aziz (99–101 AH), and the rigorous chain-criticism (isnad) movement culminating in the Six Canonical Sunni Collections.",
+      "overview": "Hadith verification developed one of history's most elaborate documentary audit systems: examining BOTH the chain of transmitters (isnad — biographical integrity, memory, uninterrupted contact) AND the transmitted text (matn — checking consistency against Quran, sounder reports, and language).",
+      "historicalBackground": "Early Companions selectively recorded prophetic sayings (e.g. Abdullah ibn Amr ibn al-As's al-Sahifah al-Sadiqah; Hammam ibn Munabbih's Sahifah from Abu Hurayrah). When political divisions sparked fabricated reports after the First Fitnah, scholars instituted strict demands: 'Name your men (sources).'",
+      "timeline": [
+        {"date": "1st century AH", "event": "Oral transmission alongside early Companion notebooks (Sahifah of Hammam ibn Munabbih, d. 131 AH, survives intact!)."},
+        {"date": "99–101 AH", "event": "Caliph Umar ibn Abd al-Aziz commissions formal documentation (led by Ibn Shihab al-Zuhri)."},
+        {"date": "2nd century AH", "event": "Thematic legal collections: Muwatta of Imam Malik (d. 179 AH), Musnad Ahmad (d. 241 AH)."},
+        {"date": "3rd century AH", "event": "Golden Age of Hadith: Sahih al-Bukhari (d. 256 AH), Sahih Muslim (d. 261 AH), Abu Dawud (d. 275 AH), Ibn Majah (d. 273 AH), al-Tirmidhi (d. 279 AH), al-Nasa'i (d. 303 AH)."}
+      ],
+      "keyFigures": [
+        {"name": "Ibn Shihab al-Zuhri (d. 124 AH)", "role": "Early pioneer of formal Hadith compilation."},
+        {"name": "Imam al-Bukhari (d. 256 AH) & Imam Muslim (d. 261 AH)", "role": "Compilers of the two most rigorously vetted Sahih collections."},
+        {"name": "Imam al-Tirmidhi (d. 279 AH)", "role": "Formalised explicit gradings (Sahih, Hasan, Gharib)."},
+        {"name": "Ibn Hajar al-Asqalani (d. 852 AH)", "role": "Crowning commentator (Fath al-Bari) and classifier of Hadith terminology."}
+      ],
+      "causesAndCircumstances": "Preserving authentic prophetic example while actively detecting and isolating weak (Da'if) or fabricated (Mawdu') attributions.",
+      "chronologicalEvents": "Classical fivefold criteria for Sahih Hadith: (1) continuous chain (ittisal al-sanad), (2) upright character ('adalah), (3) accurate memory (dabt), (4) absence of hidden defects ('illah), and (5) absence of contradiction with stronger narrations (shudhudh).",
+      "quranRefs": [
+        {"ref": "49:6", "context": "Principle of verifying reports before accepting or acting on them."},
+        {"ref": "16:44", "context": "Prophetic role explaining the revealed message."}
+      ],
+      "hadithRefs": [
+        {"collection": "Sahih Muslim", "reference": "Muqaddimah (Introduction) — Ibn Sirin statement on isnad", "grading": "Sahih", "note": "Documents the birth of systematic chain verification."}
+      ],
+      "tafsirRefs": [
+        {"work": "Tafsir Ibn Kathir", "target": "Surah al-Hujurat (49:6)", "note": "Emphasises caution against unverified claims."}
+      ],
+      "scholarlyPerspectives": "Scholars never treat a collection name alone as a blind seal for every secondary narration; Sunni experts like Ibn Hajar, al-Albani, Shuaib al-Arnaut, and Zubair Ali Zai transparently preserve differences in grading across the Sunan works.",
+      "disputedPoints": [
+        {"issue": "Differing authenticity grades on specific Sunan narrations", "detail": "Some narrations graded Hasan or Sahih by one critic may be graded Da'if by another — Bayt al-Ilm preserves multiple scholar gradings side by side!"}
+      ],
+      "consequences": "Built a vast, documented biographical evaluation library ('ilm al-rijal) covering tens of thousands of transmitters across centuries.",
+      "lessons": "Always check chains, collections, numbers, and differing scholar gradings before attributing a statement to Prophet Muhammad ﷺ.",
+      "references": [
+        {"title": "Muqaddimah Sahih Muslim", "author": "Imam Muslim ibn al-Hajjaj (d. 261 AH)", "detail": "Foundational statement of Hadith criticism", "status": "verified"},
+        {"title": "Nukhbat al-Fikar", "author": "Ibn Hajar al-Asqalani (d. 852 AH)", "detail": "Classic concise primer on Hadith terminology", "status": "verified"}
+      ],
+      "relatedTopics": ["quran_compilation", "islamic_jurisprudence", "seerah"]
+    }
+  ]
+}

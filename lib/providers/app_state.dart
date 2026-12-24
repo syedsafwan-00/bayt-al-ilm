@@ -26,10 +26,18 @@ class AppState extends ChangeNotifier {
   String audioLang = 'ar';
 
   // Typography & Reader Controls
+  String quranMode = 'mushaf'; // 'mushaf' or 'study'
+  int lastMushafPage = 1;
+  double mushafFontSize = 25.0;
+  double mushafLineHeight = 2.05;
   double arabicFontSize = 26.0;
   double translationFontSize = 15.0;
   double lineSpacing = 1.8;
   bool showArabic = true;
+  bool showTransliteration = false;
+  bool showWbwInline = false;
+  bool showRootHints = true;
+  Set<int> bookmarkedPages = {};
 
   // Continue Reading & Goals
   int lastSurah = 1;
@@ -78,10 +86,21 @@ class AppState extends ChangeNotifier {
     searchLang = prefs.getString('search_lang') ?? 'all';
     audioLang = prefs.getString('audio_lang') ?? 'ar';
 
+    quranMode = prefs.getString('quran_mode') ?? 'mushaf';
+    lastMushafPage = (prefs.getInt('last_mushaf_page') ?? 1).clamp(1, 604);
+    mushafFontSize = prefs.getDouble('mushaf_font_size') ?? 25.0;
+    mushafLineHeight = prefs.getDouble('mushaf_line_height') ?? 2.05;
     arabicFontSize = prefs.getDouble('ar_font_size') ?? 26.0;
     translationFontSize = prefs.getDouble('tr_font_size') ?? 15.0;
     lineSpacing = prefs.getDouble('line_spacing') ?? 1.8;
     showArabic = prefs.getBool('show_arabic') ?? true;
+    showTransliteration = prefs.getBool('show_transliteration') ?? false;
+    showWbwInline = prefs.getBool('show_wbw_inline') ?? false;
+    showRootHints = prefs.getBool('show_root_hints') ?? true;
+    bookmarkedPages = (prefs.getStringList('bookmarked_pages') ?? [])
+        .map(int.tryParse)
+        .whereType<int>()
+        .toSet();
 
     lastSurah = prefs.getInt('last_surah') ?? 1;
     lastAyah = prefs.getInt('last_ayah') ?? 1;
@@ -182,25 +201,90 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> updateReaderTypography({double? arabic, double? translation, double? spacing, bool? showAr}) async {
+  Future<void> updateReaderTypography({
+    double? arabic,
+    double? translation,
+    double? spacing,
+    bool? showAr,
+    bool? showTranslit,
+    bool? showWbw,
+    bool? showRoots,
+  }) async {
     if (arabic != null) arabicFontSize = arabic.clamp(18.0, 44.0);
     if (translation != null) translationFontSize = translation.clamp(12.0, 26.0);
     if (spacing != null) lineSpacing = spacing.clamp(1.2, 2.8);
     if (showAr != null) showArabic = showAr;
+    if (showTranslit != null) showTransliteration = showTranslit;
+    if (showWbw != null) showWbwInline = showWbw;
+    if (showRoots != null) showRootHints = showRoots;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setDouble('ar_font_size', arabicFontSize);
     await prefs.setDouble('tr_font_size', translationFontSize);
     await prefs.setDouble('line_spacing', lineSpacing);
     await prefs.setBool('show_arabic', showArabic);
+    await prefs.setBool('show_transliteration', showTransliteration);
+    await prefs.setBool('show_wbw_inline', showWbwInline);
+    await prefs.setBool('show_root_hints', showRootHints);
     notifyListeners();
+  }
+
+  Future<void> setQuranMode(String mode) async {
+    quranMode = mode == 'study' ? 'study' : 'mushaf';
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('quran_mode', quranMode);
+    notifyListeners();
+  }
+
+  Future<void> updateMushafTypography({double? fontSize, double? lineHeight}) async {
+    if (fontSize != null) mushafFontSize = fontSize.clamp(20.0, 40.0);
+    if (lineHeight != null) mushafLineHeight = lineHeight.clamp(1.5, 2.8);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble('mushaf_font_size', mushafFontSize);
+    await prefs.setDouble('mushaf_line_height', mushafLineHeight);
+    notifyListeners();
+  }
+
+  Future<void> updateLastMushafPage(int page, {int? surah, int? ayah}) async {
+    lastMushafPage = page.clamp(1, 604);
+    if (surah != null) lastSurah = surah;
+    if (ayah != null) lastAyah = ayah;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('last_mushaf_page', lastMushafPage);
+    if (surah != null) await prefs.setInt('last_surah', lastSurah);
+    if (ayah != null) await prefs.setInt('last_ayah', lastAyah);
+    notifyListeners();
+  }
+
+  Future<void> togglePageBookmark(int page) async {
+    if (bookmarkedPages.contains(page)) {
+      bookmarkedPages.remove(page);
+    } else {
+      bookmarkedPages.add(page);
+    }
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('bookmarked_pages', bookmarkedPages.map((p) => '$p').toList());
+    // Also mirror into Personal Library bookmarks so it appears in My Learning
+    final ayahs = ContentRepository.instance.ayahsOnPage(page);
+    final first = ayahs.isNotEmpty ? ayahs.first : null;
+    final title = first != null
+        ? 'Mushaf Page $page (${ContentRepository.instance.surahByNumber(first.surah).englishName})'
+        : 'Mushaf Page $page';
+    await toggleBookmark(
+      itemType: 'mushaf_page',
+      itemRef: 'page:$page',
+      title: title,
+      snippet: first?.textUthmani ?? '',
+    );
   }
 
   Future<void> updateLastRead(int surah, int ayah) async {
     lastSurah = surah;
     lastAyah = ayah;
+    lastMushafPage = ContentRepository.instance.pageForAyah(surah, ayah).clamp(1, 604);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt('last_surah', surah);
     await prefs.setInt('last_ayah', ayah);
+    await prefs.setInt('last_mushaf_page', lastMushafPage);
     notifyListeners();
   }
 

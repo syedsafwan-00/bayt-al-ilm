@@ -9,11 +9,13 @@ import '../services/prayer_qibla_service.dart';
 import '../theme/bayt_theme.dart';
 import '../widgets/bayt_patterns.dart';
 import 'bayt_ai_screen.dart';
+import 'classic_mushaf_screen.dart';
 import 'comparative_screen.dart';
 import 'quran_reader_screen.dart';
 import 'scholars_screen.dart';
 import 'search_screen.dart';
 import 'tools_screen.dart';
+import 'topic_research_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   final ValueChanged<int> onNavigateTab;
@@ -116,7 +118,7 @@ class HomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 14),
 
-          // Continue Reading Card
+          // Continue Reading Card (preserves last mode & page!)
           Card(
             child: ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -126,21 +128,43 @@ class HomeScreen extends StatelessWidget {
               ),
               title: Text(AppLanguages.tr(state.uiLang, 'continue_reading'), style: const TextStyle(fontSize: 12, color: BaytColors.neutralGrey)),
               subtitle: Text(
-                '${lastSurah.englishName} (${lastSurah.nameAr}) • Ayah ${state.lastAyah}',
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                '${lastSurah.englishName} • ${state.quranMode == 'mushaf' ? 'Mushaf p.${state.lastMushafPage}' : 'Ayah ${state.lastAyah}'}',
+                style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600),
               ),
               trailing: FilledButton.tonal(
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => QuranReaderScreen(surahNumber: state.lastSurah, initialAyah: state.lastAyah),
+                    builder: (_) => state.quranMode == 'mushaf'
+                        ? ClassicMushafScreen(initialPage: state.lastMushafPage)
+                        : QuranReaderScreen(surahNumber: state.lastSurah, initialAyah: state.lastAyah),
                   ),
                 ),
-                child: const Text('Read'),
+                child: Text(state.quranMode == 'mushaf' ? 'Mushaf' : 'Study'),
               ),
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
+
+          // Featured: Explore a Topic Research Engine
+          Card(
+            color: isDark ? BaytColors.forestCard : BaytColors.parchment,
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              leading: const CircleAvatar(
+                backgroundColor: BaytColors.deepEmerald,
+                child: Icon(Icons.travel_explore_rounded, color: BaytColors.lightGold, size: 22),
+              ),
+              title: const Text('Explore a Topic — Research Engine', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+              subtitle: Text(
+                'Badr, Uhud, Hudaybiyyah, Seerah, Quran compilation & more (${repo.researchTopics.length} dossiers)',
+                style: const TextStyle(fontSize: 11.5),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TopicResearchScreen())),
+            ),
+          ),
+          const SizedBox(height: 8),
 
           // Daily Goal + Prayer Snapshot Row
           Row(

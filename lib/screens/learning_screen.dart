@@ -6,7 +6,9 @@ import '../services/content_repository.dart';
 import '../services/db_service.dart';
 import '../theme/bayt_theme.dart';
 import '../widgets/bayt_patterns.dart';
+import 'classic_mushaf_screen.dart';
 import 'quran_reader_screen.dart';
+import 'topic_research_screen.dart';
 
 class LearningScreen extends StatelessWidget {
   const LearningScreen({super.key});
@@ -165,6 +167,12 @@ class LearningScreen extends StatelessWidget {
                                   final s = int.tryParse(parts[0]) ?? 1;
                                   final a = parts.length > 1 ? (int.tryParse(parts[1]) ?? 1) : 1;
                                   Navigator.push(context, MaterialPageRoute(builder: (_) => QuranReaderScreen(surahNumber: s, initialAyah: a)));
+                                } else if (b.itemType == 'mushaf_page') {
+                                  final p = int.tryParse(b.itemRef.replaceAll('page:', '')) ?? 1;
+                                  Navigator.push(context, MaterialPageRoute(builder: (_) => ClassicMushafScreen(initialPage: p)));
+                                } else if (b.itemType == 'research') {
+                                  final t = repo.researchTopics.where((x) => x.id == b.itemRef).firstOrNull;
+                                  Navigator.push(context, MaterialPageRoute(builder: (_) => TopicResearchScreen(initialTopic: t, initialQuery: b.title)));
                                 }
                               },
                             ),

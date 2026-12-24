@@ -441,7 +441,7 @@
     }
   ],
   "validation": {
-    "passed": 32,
+    "passed": 37,
     "failed": 0,
     "checks": [
       {
@@ -603,7 +603,52 @@
         "name": "Hadith malik",
         "passed": true,
         "detail": "31 hadiths (Book 1 preview, 9 KB)"
+      },
+      {
+        "name": "Mushaf Layout Key Match vs Tanzil",
+        "passed": true,
+        "detail": "6236/6236 exact matches (missing=0, extra=0)"
+      },
+      {
+        "name": "Mushaf Page Count",
+        "passed": true,
+        "detail": "604/604 pages"
+      },
+      {
+        "name": "Mushaf Hizb Count",
+        "passed": true,
+        "detail": "60/60 hizbs (240 quarters)"
+      },
+      {
+        "name": "Mushaf Juz Count",
+        "passed": true,
+        "detail": "30/30 juz"
+      },
+      {
+        "name": "Transliteration Ayah Count",
+        "passed": true,
+        "detail": "6236/6236 ayahs matched"
       }
     ]
+  },
+  "mushafLayout": {
+    "source": "https://api.alquran.cloud/v1/quran/quran-uthmani",
+    "pages": 604,
+    "juz": 30,
+    "hizb": 60,
+    "hizbQuarters": 240,
+    "gzipBytes": 35014,
+    "sha256": "6d0d77bf36855ea9d09d134a5faea0de661b83947bb42b3cc5dab1787ccd1c3e",
+    "verificationStatus": "verified",
+    "lastVerified": "2026-12-24"
+  },
+  "transliteration": {
+    "id": "en_transliteration",
+    "source": "https://alquran.cloud/api",
+    "ayahCount": 6236,
+    "gzipBytes": 227451,
+    "sha256": "213cf162560c7eca2f5dc96b67f4ab74c6e9ec2044038cf07ed88e47d509dc26",
+    "verificationStatus": "reviewed",
+    "lastVerified": "2026-12-24"
   }
 }

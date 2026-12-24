@@ -19,10 +19,10 @@ void main() {
       expect(surahs.length, 114);
     });
 
-    test('Manifest records 32/32 passed checks and Kashmiri as unavailable', () {
+    test('Manifest records 37/37 passed checks and Kashmiri as unavailable', () {
       final m = jsonDecode(File('assets/data/manifest.json').readAsStringSync()) as Map<String, dynamic>;
       final val = m['validation'] as Map<String, dynamic>;
-      expect(val['passed'], 32);
+      expect(val['passed'], 37);
       expect(val['failed'], 0);
       final trans = (m['translations'] as List).cast<Map<String, dynamic>>();
       final ks = trans.firstWhere((t) => t['langCode'] == 'ks');
@@ -32,6 +32,41 @@ void main() {
       expect(bundled.length, 12);
       for (final t in bundled) {
         expect(t['ayahCount'], 6236, reason: '${t['id']} must contain all 6,236 ayahs');
+      }
+    });
+
+    test('Module 1: Mushaf 604-page layout and transliteration exist and pass validation', () {
+      expect(File('assets/data/mushaf_layout.json.gz').existsSync(), isTrue);
+      expect(File('assets/data/translations/en_transliteration.json.gz').existsSync(), isTrue);
+      final m = jsonDecode(File('assets/data/manifest.json').readAsStringSync()) as Map<String, dynamic>;
+      final layout = m['mushafLayout'] as Map<String, dynamic>;
+      expect(layout['pages'], 604);
+      expect(layout['juz'], 30);
+      expect(layout['hizb'], 60);
+      expect(layout['hizbQuarters'], 240);
+      final translit = m['transliteration'] as Map<String, dynamic>;
+      expect(translit['ayahCount'], 6236);
+    });
+
+    test('Module 2: All 8 curated research dossiers reference only valid Tanzil Quran ayahs', () {
+      final raw = File('assets/data/quran_uthmani.txt').readAsStringSync();
+      final validKeys = raw
+          .split('\n')
+          .where((l) => l.isNotEmpty && !l.startsWith('#'))
+          .map((l) {
+            final p = l.split('|');
+            return '${int.parse(p[0])}:${int.parse(p[1])}';
+          })
+          .toSet();
+      final data = jsonDecode(File('assets/data/research_topics.json').readAsStringSync()) as Map<String, dynamic>;
+      final topics = (data['topics'] as List).cast<Map<String, dynamic>>();
+      expect(topics.length, 8);
+      for (final t in topics) {
+        final refs = (t['quranRefs'] as List).cast<Map<String, dynamic>>();
+        expect(refs.isNotEmpty, isTrue, reason: '${t['id']} should cite real Quran refs');
+        for (final r in refs) {
+          expect(validKeys.contains(r['ref']), isTrue, reason: 'Invalid Quran ref ${r['ref']} in ${t['id']}');
+        }
       }
     });
 

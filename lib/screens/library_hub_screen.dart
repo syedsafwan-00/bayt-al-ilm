@@ -10,6 +10,7 @@ import 'downloads_screen.dart';
 import 'scholars_screen.dart';
 import 'schools_screen.dart';
 import 'tools_screen.dart';
+import 'topic_research_screen.dart';
 
 class LibraryHubScreen extends StatelessWidget {
   const LibraryHubScreen({super.key});
@@ -18,6 +19,7 @@ class LibraryHubScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final repo = ContentRepository.instance;
     final items = [
+      (Icons.travel_explore_rounded, 'Explore a Topic — Research Engine', '${repo.researchTopics.length} curated dossiers + grounded multilingual search', const TopicResearchScreen()),
       (Icons.history_edu_rounded, 'Classical Scholars', '${repo.scholars.length} verified profiles • Works, teachers, students', const ScholarsScreen()),
       (Icons.balance_rounded, 'Schools & Scholarly Differences', 'Hanafi, Maliki, Shafi\'i, Hanbali comparative overview', const SchoolsScreen()),
       (Icons.public_rounded, 'Comparative Scriptures', '${repo.comparativeTraditions.length} world traditions • Academic references', const ComparativeScreen()),

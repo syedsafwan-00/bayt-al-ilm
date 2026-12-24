@@ -13,6 +13,7 @@ class SearchHit {
   final int? ayah;
   final String? collectionId;
   final String? scholarId;
+  final String? topicId;
 
   SearchHit({
     required this.domain,
@@ -26,6 +27,7 @@ class SearchHit {
     this.ayah,
     this.collectionId,
     this.scholarId,
+    this.topicId,
   });
 }
 
@@ -58,6 +60,27 @@ class SearchService {
     final qAr = normalizeArabic(q);
     final repo = ContentRepository.instance;
     final hits = <SearchHit>[];
+
+    // 0. Research Topics (multilingual curated dossiers: Badr, Uhud, Hudaybiyyah, Seerah, etc.)
+    if (domainFilter == null || domainFilter == 'Topics') {
+      for (final t in repo.researchTopics) {
+        final match = t.title.toLowerCase().contains(qLower) ||
+            (qAr.length >= 2 && SearchService.normalizeArabic(t.titleAr).contains(qAr)) ||
+            t.aliases.any((a) => a.toLowerCase().contains(qLower) || (qAr.length >= 2 && SearchService.normalizeArabic(a).contains(qAr)));
+        if (match) {
+          hits.add(SearchHit(
+            domain: 'Topics',
+            title: t.title,
+            originalText: t.titleAr,
+            translation: t.quickOverview,
+            sourceLabel: '${t.category} • ${t.quranRefs.length} Quran refs • ${t.references.length} sources',
+            reference: t.dateSummary,
+            status: ContentStatus.fromString(t.verificationStatus),
+            topicId: t.id,
+          ));
+        }
+      }
+    }
 
     // Direct Quran reference search e.g. "2:255" or "112:1"
     final refMatch = RegExp(r'^(\d{1,3})\s*[:\-]\s*(\d{1,3})$').firstMatch(q);
