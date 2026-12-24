@@ -1,0 +1,44 @@
+# BAYT AL-ILM (بيت العلم)
+
+**House of Knowledge — A World of Knowledge**
+
+A trustworthy, offline-first, multilingual religious knowledge & research platform built with Flutter (native Android project + installable APK, scalable Web and iOS support).
+
+## Download & Install (Android)
+- **Latest Release (v1.0.0):** [Download APK from GitHub Releases](https://github.com/syedsafwan-00/bayt-al-ilm/releases/latest)
+- **Direct APK Link:** https://github.com/syedsafwan-00/bayt-al-ilm/releases/download/v1.0.0/bayt-al-ilm-v1.0.0.apk
+- **SHA-256:** `d1ec4a27358e33df8f739eaf77fffdbc985166855fc6f4b6f742ec9cb9efa083`
+
+## Highlights
+- **Non-Negotiable Authenticity Policy:** Verbatim **Tanzil Uthmani Quran v1.1** (CC BY 3.0 copyright block preserved intact), 32/32 automated validation checks, SHA-256 provenance manifest, 6 transparent verification statuses (`verified`, `reviewed`, `pending`, `disputed`, `unavailable`, `corrected`), in-app correction reporting & editorial audit trail.
+- **13-Language Engine:** Independent language selectors across UI, Quran Translation 1, Quran Translation 2 (simultaneous triple display!), Tafsir, and Hadith — with bundled offline OFL fonts (`Amiri`, `Noto Nastaliq Urdu`, `Noto Sans Devanagari`, `Noto Sans Bengali`, `Inter`) and full RTL/LTR support. **Kashmiri** Quran translation is honestly marked `unavailable` pending a verified licensed digital edition.
+- **Complete Offline Core (~5.5 MB):** 114 Surahs / 6,236 Ayahs + 12 full Quran translations + Word-by-Word starter (Surahs 1, 103–114) + 5 Tafsir editions starter + 10 Hadith collections (complete Nawawi 40, Dehlawi 40, Qudsi 40 + Book 1 previews of major Six & Muwatta; full collections downloadable) + 16 classical scholars + 4 Sunni schools comparative summary + 7 world scripture traditions + Arabic learning roots/alphabet.
+- **Tools & Learning:** Active reading timer, Hifz memorisation tracker, bookmarks, notes, 7-day charts, JSON export & wipe, astronomical prayer times (6 methods, Hanafi/Standard Asr), Qibla great-circle bearing, Hijri calendar, attributed Quran audio recitations, grounded retrieval-only **Bayt AI**, and offline Download Manager.
+
+## Build & Run Commands
+```bash
+# Install packages
+flutter pub get
+
+# Static analysis & automated tests
+flutter analyze
+flutter test
+
+# Re-run verified dataset pipeline
+python3 scripts/import_and_validate.py
+
+# Build Android Release APK
+flutter build apk --release
+# Output: build/app/outputs/flutter-apk/app-release.apk
+```
+
+## Installing the APK on Android
+1. Transfer `build/app/outputs/flutter-apk/app-release.apk` to your Android device.
+2. Open the file and allow installation from your file manager/browser if prompted.
+3. Launch **BAYT AL-ILM** — guest mode works immediately offline with zero account required.
+
+## Known Limitations & Production Path
+- **Kashmiri sacred-text translation:** Awaiting a verified, licensed digital dataset (never fabricated via AI).
+- **Full Hadith & Tafsir archives:** Starter/Book 1 packs are pre-bundled offline; full Hadith collections download on demand via Offline Downloads.
+- **Scholarly peer review:** `schools_differences.json` is explicitly badged `pending` awaiting specialist scholar sign-off.
+- **Cloud sync & live LLM RAG:** Designed with offline-first guest mode and clean interfaces (`RemoteAiResearchClient`, `DbService`) ready for backend attachment without client-side secrets.

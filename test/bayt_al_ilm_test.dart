@@ -1,0 +1,120 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:bayt_al_ilm/l10n/app_languages.dart';
+import 'package:bayt_al_ilm/models/provenance.dart';
+import 'package:bayt_al_ilm/services/hijri_service.dart';
+import 'package:bayt_al_ilm/services/prayer_qibla_service.dart';
+import 'package:bayt_al_ilm/services/search_service.dart';
+
+void main() {
+  group('Verified Dataset Integrity (Disk)', () {
+    test('Tanzil Uthmani Quran contains 114 surahs, 6,236 ayahs, and CC BY 3.0 header', () {
+      final raw = File('assets/data/quran_uthmani.txt').readAsStringSync();
+      expect(raw.contains('Tanzil Quran Text'), isTrue);
+      expect(raw.contains('Creative Commons Attribution 3.0'), isTrue);
+      final lines = raw.split('\n').where((l) => l.isNotEmpty && !l.startsWith('#')).toList();
+      expect(lines.length, 6236);
+      final surahs = lines.map((l) => int.parse(l.split('|')[0])).toSet();
+      expect(surahs.length, 114);
+    });
+
+    test('Manifest records 32/32 passed checks and Kashmiri as unavailable', () {
+      final m = jsonDecode(File('assets/data/manifest.json').readAsStringSync()) as Map<String, dynamic>;
+      final val = m['validation'] as Map<String, dynamic>;
+      expect(val['passed'], 32);
+      expect(val['failed'], 0);
+      final trans = (m['translations'] as List).cast<Map<String, dynamic>>();
+      final ks = trans.firstWhere((t) => t['langCode'] == 'ks');
+      expect(ks['verificationStatus'], 'unavailable');
+      expect(ks['bundledOffline'], isFalse);
+      final bundled = trans.where((t) => t['bundledOffline'] == true).toList();
+      expect(bundled.length, 12);
+      for (final t in bundled) {
+        expect(t['ayahCount'], 6236, reason: '${t['id']} must contain all 6,236 ayahs');
+      }
+    });
+
+    test('Scholars, Schools, Comparative, and Arabic JSON datasets parse cleanly', () {
+      final sch = jsonDecode(File('assets/data/scholars.json').readAsStringSync()) as Map<String, dynamic>;
+      expect((sch['scholars'] as List).length, 16);
+      final sc = jsonDecode(File('assets/data/schools_differences.json').readAsStringSync()) as Map<String, dynamic>;
+      expect(sc['verificationStatus'], 'pending');
+      expect((sc['topics'] as List).length, 7);
+      final comp = jsonDecode(File('assets/data/comparative_scriptures.json').readAsStringSync()) as Map<String, dynamic>;
+      expect((comp['traditions'] as List).length, 7);
+      final ar = jsonDecode(File('assets/data/arabic_learning.json').readAsStringSync()) as Map<String, dynamic>;
+      expect((ar['alphabet'] as List).length, 28);
+    });
+  });
+
+  group('Multilingual Engine', () {
+    test('Supports all 13 requested languages with accurate RTL flags', () {
+      expect(AppLanguages.all.length, 13);
+      expect(AppLanguages.byCode('ar').isRtl, isTrue);
+      expect(AppLanguages.byCode('ur').isRtl, isTrue);
+      expect(AppLanguages.byCode('ks').isRtl, isTrue);
+      expect(AppLanguages.byCode('fa').isRtl, isTrue);
+      expect(AppLanguages.byCode('en').isRtl, isFalse);
+      expect(AppLanguages.byCode('hi').isRtl, isFalse);
+      expect(AppLanguages.byCode('ks').quranTransAvailable, isFalse);
+    });
+  });
+
+  group('Search & Provenance', () {
+    test('Arabic search normalizer strips diacritics without modifying canonical assets', () {
+      expect(SearchService.normalizeArabic('ٱلْحَمْدُ'), 'الحمد');
+      expect(SearchService.normalizeArabic('الرَّحْمَٰنِ'), 'الرحمن');
+    });
+
+    test('ContentStatus parses all 6 verification statuses', () {
+      expect(ContentStatus.fromString('verified'), ContentStatus.verified);
+      expect(ContentStatus.fromString('reviewed'), ContentStatus.reviewed);
+      expect(ContentStatus.fromString('pending'), ContentStatus.pending);
+      expect(ContentStatus.fromString('disputed'), ContentStatus.disputed);
+      expect(ContentStatus.fromString('unavailable'), ContentStatus.unavailable);
+      expect(ContentStatus.fromString('corrected'), ContentStatus.corrected);
+    });
+  });
+
+  group('Prayer Times, Qibla & Hijri', () {
+    test('Daily prayer times are monotonically ordered and Hanafi Asr is later', () {
+      final std = PrayerQiblaService.calculate(
+        date: DateTime(2026, 6, 21),
+        lat: 34.0837,
+        lng: 74.7973,
+        tzOffsetHours: 5.5,
+        method: PrayerCalcMethod.karachi,
+        hanafiAsr: false,
+      );
+      final hanafi = PrayerQiblaService.calculate(
+        date: DateTime(2026, 6, 21),
+        lat: 34.0837,
+        lng: 74.7973,
+        tzOffsetHours: 5.5,
+        method: PrayerCalcMethod.karachi,
+        hanafiAsr: true,
+      );
+      expect(std.fajr.isBefore(std.sunrise), isTrue);
+      expect(std.sunrise.isBefore(std.dhuhr), isTrue);
+      expect(std.dhuhr.isBefore(std.asr), isTrue);
+      expect(std.asr.isBefore(hanafi.asr), isTrue);
+      expect(std.asr.isBefore(std.maghrib), isTrue);
+      expect(std.maghrib.isBefore(std.isha), isTrue);
+    });
+
+    test('Qibla great-circle bearings are astronomically accurate', () {
+      final srinagar = PrayerQiblaService.qiblaBearing(34.0837, 74.7973);
+      expect(srinagar, inInclusiveRange(250, 265));
+      final london = PrayerQiblaService.qiblaBearing(51.5074, -0.1278);
+      expect(london, inInclusiveRange(115, 123));
+    });
+
+    test('Hijri conversion yields valid month/day/year', () {
+      final h = HijriService.fromGregorian(DateTime(2026, 12, 24));
+      expect(h.year, 1448);
+      expect(h.month, inInclusiveRange(1, 12));
+      expect(h.day, inInclusiveRange(1, 30));
+    });
+  });
+}

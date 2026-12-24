@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "disclaimer": "Educational comparative summary of classical Sunni jurisprudential positions. It is NOT a personal religious ruling (fatwa). Qualified scholars should be consulted for individual circumstances. Status is marked 'pending' awaiting specialist peer review of nuanced sub-opinions.",
+  "verificationStatus": "pending",
+  "lastVerified": "2026-12-24",
+  "schools": [
+    {"id": "hanafi", "nameEn": "Hanafi", "nameAr": "الحنفية", "founder": "Imam Abu Hanifa (d. 150 AH / 767 CE)", "regions": "South Asia, Turkey, Central Asia, Balkans, parts of Levant & Egypt"},
+    {"id": "maliki", "nameEn": "Maliki", "nameAr": "المالكية", "founder": "Imam Malik ibn Anas (d. 179 AH / 795 CE)", "regions": "North & West Africa, historic al-Andalus, parts of Gulf"},
+    {"id": "shafii", "nameEn": "Shafi'i", "nameAr": "الشافعية", "founder": "Imam al-Shafi'i (d. 204 AH / 820 CE)", "regions": "Southeast Asia, East Africa, Egypt, Yemen, Kurdistan, parts of South India"},
+    {"id": "hanbali", "nameEn": "Hanbali", "nameAr": "الحنابلة", "founder": "Imam Ahmad ibn Hanbal (d. 241 AH / 855 CE)", "regions": "Arabian Peninsula, parts of Levant & Egypt"}
+  ],
+  "topics": [
+    {
+      "id": "purification",
+      "titleEn": "Purification (Wudu) — Intention & Wiping the Head",
+      "titleAr": "الطهارة — النية ومسح الرأس في الوضوء",
+      "agreement": "All four schools agree that Wudu includes washing the face, arms to elbows, wiping the head, and washing feet to ankles (Quran 5:6).",
+      "primaryRefs": ["Quran 5:6 (Surah al-Ma'idah)", "Sahih al-Bukhari #1 (Actions by intentions)"],
+      "positions": [
+        {"school": "Hanafi", "summary": "Intention (niyyah) is Sunnah, not a pillar of Wudu. Wiping one-quarter of the head fulfills the obligation.", "evidence": "Literal reading of 'bi-ru'usikum' in Quran 5:6 and established Kufan jurisprudence."},
+        {"school": "Maliki", "summary": "Intention is obligatory. Wiping the entire head is obligatory.", "evidence": "Hadith on actions by intentions and transmitted Medinan practice."},
+        {"school": "Shafi'i", "summary": "Intention is obligatory at washing the face. Wiping even a small portion of hair/head fulfills the minimum obligation.", "evidence": "Ba' in 'bi-ru'usikum' interpreted partitively (tab'id)."},
+        {"school": "Hanbali", "summary": "Intention is a condition. Wiping the entire head is obligatory (including ears as part of the head in major relied-upon view).", "evidence": "Prophetic practice described in authentic narrations."}
+      ]
+    },
+    {
+      "id": "prayer",
+      "titleEn": "Prayer (Salah) — Time of 'Asr & Basmalah in Fatiha",
+      "titleAr": "الصلاة — وقت العصر والبسملة في الفاتحة",
+      "agreement": "All four schools agree on five daily obligatory prayers, reciting al-Fatiha (except nuanced Hanafi view on recitation behind Imam), bowing, and prostration.",
+      "primaryRefs": ["Quran 17:78", "Quran 1:1–7", "Sahih al-Bukhari #547", "Sahih Muslim #612"],
+      "positions": [
+        {"school": "Hanafi", "summary": "Relied-upon position places 'Asr start at twice an object's shadow (mithlayn), though Abu Yusuf & Muhammad align with one shadow (mithl). Basmalah is recited silently.", "evidence": "Hadith of cooling the midday heat (ibrad) and narrations on silent Basmalah."},
+        {"school": "Maliki", "summary": "'Asr begins at one object's shadow (mithl). Basmalah is not recited in obligatory prayers in the relied-upon view.", "evidence": "Practice of Medina ('amal ahl al-Madina) and narration of Anas."},
+        {"school": "Shafi'i", "summary": "'Asr begins at one shadow (mithl). Basmalah is considered a verse of al-Fatiha and recited aloud in loud prayers.", "evidence": "Narrations describing the Prophet reciting Bismillah aloud."},
+        {"school": "Hanbali", "summary": "'Asr begins at one shadow (mithl). Basmalah is recited silently as part of al-Fatiha.", "evidence": "Reconciling narrations of Anas and Abu Hurayrah."}
+      ]
+    },
+    {
+      "id": "fasting",
+      "titleEn": "Fasting (Sawm) — Forming Intention in Ramadan",
+      "titleAr": "الصيام — تبييت النية في رمضان",
+      "agreement": "All four schools agree fasting Ramadan is obligatory upon adult, sane, able Muslims from dawn (Fajr) to sunset (Maghrib) (Quran 2:183–187).",
+      "primaryRefs": ["Quran 2:183–187", "Sunan Abu Dawud #2454", "Jami' at-Tirmidhi #730"],
+      "positions": [
+        {"school": "Hanafi", "summary": "A specific Ramadan fast intention may be formed until solar midpoint (dahwah kubra) if nothing broke the fast since dawn.", "evidence": "Distinguishing specified timely fasts from make-up fasts."},
+        {"school": "Maliki", "summary": "One continuous intention at the start of Ramadan can suffice for consecutive obligatory nights.", "evidence": "Treating the entire month as one connected act of worship."},
+        {"school": "Shafi'i", "summary": "A renewed intention is required every night before dawn for each day of Ramadan.", "evidence": "Hadith: 'Whoever does not resolve to fast before dawn has no fast.'"},
+        {"school": "Hanbali", "summary": "A nightly intention before dawn is required for each obligatory fast day.", "evidence": "Same narration (Sunan collections; scholarly grading differs on attribution)."}
+      ]
+    },
+    {
+      "id": "zakat",
+      "titleEn": "Zakat — On Jewellery Worn for Personal Use",
+      "titleAr": "الزكاة — زكاة الحلي المستعمل",
+      "agreement": "All four schools agree on the obligation of Zakat (2.5% on qualifying cash/gold/silver savings held for one lunar year above nisab).",
+      "primaryRefs": ["Quran 9:34–35", "Quran 9:103", "Sunan Abu Dawud #1563"],
+      "positions": [
+        {"school": "Hanafi", "summary": "Zakat is obligatory on gold and silver jewellery above nisab even when worn regularly.", "evidence": "General texts on gold/silver plus narrations in Abu Dawud."},
+        {"school": "Maliki", "summary": "No Zakat on permissible personal jewellery worn within customary limits.", "evidence": "Practice of Companions such as Ibn Umar and Aisha."},
+        {"school": "Shafi'i", "summary": "No Zakat on permissible jewellery worn without extravagance.", "evidence": "Categorising personal adornment as non-growing utility asset."},
+        {"school": "Hanbali", "summary": "Relied-upon position: no Zakat on permissible personal jewellery used customarily.", "evidence": "Analogous to personal clothing and household items."}
+      ]
+    },
+    {
+      "id": "hajj",
+      "titleEn": "Hajj — Preferred Form of Pilgrimage",
+      "titleAr": "الحج — أفضل أنساك الحج",
+      "agreement": "All four schools agree on the validity of all three forms: Ifrad, Qiran, and Tamattu', and on the core pillars (Ihram, Arafah, Tawaf al-Ifadah, Sa'y).",
+      "primaryRefs": ["Quran 2:196–197", "Sahih al-Bukhari #1560", "Sahih Muslim #1211"],
+      "positions": [
+        {"school": "Hanafi", "summary": "Qiran (combining Hajj and Umrah in one Ihram) is regarded as superior.", "evidence": "Narrations indicating the Prophet entered Qiran with sacrificial animals."},
+        {"school": "Maliki", "summary": "Ifrad (Hajj alone first) is regarded as superior.", "evidence": "Narrations on Ifrad and avoidance of expiatory sacrifice requirement."},
+        {"school": "Shafi'i", "summary": "Ifrad (or Tamattu' per another strong view) is preferred; classical relied-upon text favours Ifrad.", "evidence": "Various authentic Companion descriptions of the Farewell Pilgrimage."},
+        {"school": "Hanbali", "summary": "Tamattu' (Umrah then Hajj with separate Ihrams) is preferred.", "evidence": "The Prophet's instruction to Companions without sacrificial animals to make Tamattu'."}
+      ]
+    },
+    {
+      "id": "transactions",
+      "titleEn": "Transactions — Unconditional Bindingness of Options (Khiyar al-Majlis)",
+      "titleAr": "المعاملات — خيار المجلس",
+      "agreement": "All four schools forbid riba (usury), gharar (excessive uncertainty), and coercion, requiring mutual consent (Quran 4:29).",
+      "primaryRefs": ["Quran 2:275", "Quran 4:29", "Sahih al-Bukhari #2079"],
+      "positions": [
+        {"school": "Hanafi", "summary": "A sale contract binds immediately upon offer and acceptance without automatic post-acceptance session option.", "evidence": "Quran 5:1 ('Fulfill your contracts') and interpretation of 'al-bayyi'an' as negotiating parties."},
+        {"school": "Maliki", "summary": "Contract binds upon offer and acceptance (similar to Hanafi view).", "evidence": "Practice of Medina and Quran 5:1."},
+        {"school": "Shafi'i", "summary": "Both parties retain the option to cancel until they physically separate from the contract session.", "evidence": "Explicit wording of Sahih al-Bukhari #2079."},
+        {"school": "Hanbali", "summary": "Both parties retain session option (khiyar al-majlis) until physical separation, unless waived.", "evidence": "Direct reading of authentic prophetic traditions."}
+      ]
+    },
+    {
+      "id": "theology",
+      "titleEn": "Theology (Aqeedah) — Methodological Traditions",
+      "titleAr": "العقيدة — مناهج الفهم الكلامي والأثري",
+      "agreement": "Sunni theological traditions agree on the core pillars of Iman: belief in Allah, His angels, revealed books, messengers, the Last Day, and divine decree (Hadith Jibril).",
+      "primaryRefs": ["Quran 112:1–4", "Quran 42:11", "Sahih Muslim #8 (Hadith Jibril)"],
+      "positions": [
+        {"school": "Athari", "summary": "Affirms scriptural attributes as revealed without speculative interpretation (ta'wil) or likeness to creation (tashbih).", "evidence": "Classical approach associated with Imam Ahmad ibn Hanbal and traditionalist Hadith scholars."},
+        {"school": "Ash'ari", "summary": "Synthesises revealed texts with disciplined rational theology (kalam); classical thinkers historically aligned with Shafi'i and Maliki schools.", "evidence": "Developed by Imam Abu al-Hasan al-Ash'ari and later scholars such as al-Ghazali & al-Nawawi."},
+        {"school": "Maturidi", "summary": "Emphasises harmony between revelation and reason, historically prevalent alongside Hanafi jurisprudence.", "evidence": "Developed by Imam Abu Mansur al-Maturidi of Samarqand."}
+      ]
+    }
+  ]
+}

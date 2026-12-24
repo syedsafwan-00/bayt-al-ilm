@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-24T16:59:09Z",
+  "authenticityPolicy": "No fabricated texts. Verbatim preservation of original script. Explicit licensing & coverage metadata.",
+  "quran": {
+    "id": "tanzil_uthmani_v1_1",
+    "title": "Tanzil Quran Text (Uthmani, Version 1.1)",
+    "source": "Tanzil Project",
+    "sourceUrl": "https://tanzil.net/",
+    "license": "Creative Commons Attribution 3.0 (verbatim, unmodified)",
+    "edition": "Hafs 'an 'Asim — Uthmani script v1.1",
+    "surahs": 114,
+    "ayahs": 6236,
+    "juz": 30,
+    "sha256": "bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8",
+    "bytes": 1370878,
+    "verificationStatus": "verified",
+    "lastVerified": "2026-12-24"
+  },
+  "translations": [
+    {
+      "id": "eng_pickthall",
+      "langCode": "en",
+      "language": "English",
+      "translator": "Mohammed Marmaduke Pickthall",
+      "edition": "The Meaning of the Glorious Koran (1930)",
+      "sourceUrl": "https://tanzil.net/trans/",
+      "license": "Public Domain (via Tanzil)",
+      "direction": "ltr",
+      "ayahCount": 6236,
+      "gzipBytes": 283727,
+      "sha256": "5c32ef3cf9424e7802e29602f681de97056d9c657bc76d5615a0604026de1150",
+      "bundledOffline": true,
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "eng_yusufali",
+      "langCode": "en",
+      "language": "English",
+      "translator": "Abdullah Yusuf Ali",
+      "edition": "The Holy Quran: Text, Translation and Commentary (1934)",
+      "sourceUrl": "https://tanzil.net/trans/",
+      "license": "Public Domain (via Tanzil)",
+      "direction": "ltr",
+      "ayahCount": 6236,
+      "gzipBytes": 325313,
+      "sha256": "f27430ad67509762db29ad8b604cba3f44bf0584cf44306d387ee9602cc83772",
+      "bundledOffline": true,
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "urd_jalandhry",
+      "langCode": "ur",
+      "language": "Urdu",
+      "translator": "Fateh Muhammad Jalandhry",
+      "edition": "Urdu Translation (Tanzil mirror)",
+      "sourceUrl": "https://tanzil.net/trans/",
+      "license": "Tanzil non-commercial attribution (check terms)",
+      "direction": "rtl",
+      "ayahCount": 6236,
+      "gzipBytes": 353518,
+      "sha256": "159537023303281c6dfda1fad75549ddeaf3c835c64d4a821b8024e1c5cd7886",
+      "bundledOffline": true,
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "hin_farooq",
+      "langCode": "hi",
+      "language": "Hindi",
+      "translator": "Muhammad Farooq Khan & Muhammad Ahmed",
+      "edition": "Hindi Translation (Tanzil mirror)",
+      "sourceUrl": "https://tanzil.net/trans/",
+      "license": "Tanzil attribution preserved",
+      "direction": "ltr",
+      "ayahCount": 6236,
+      "gzipBytes": 397736,
+      "sha256": "b0ce1f720a2205c752cfb62fd10fe13550100a375711422b1b55d8af382e53fc",
+      "bundledOffline": true,
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "fas_ayati",
+      "langCode": "fa",
+      "language": "Persian",
+      "translator": "Abdolmohammad Ayati",
+      "edition": "Persian Translation (Tanzil mirror)",
+      "sourceUrl": "https://tanzil.net/trans/",
+      "license": "Tanzil attribution preserved",
+      "direction": "rtl",
+      "ayahCount": 6236,
+      "gzipBytes": 291261,
+      "sha256": "c8ed93de5a3aec4ed36997610dc72c532ad2d0fc38779fef3560365779994342",
+      "bundledOffline": true,
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "tur_diyanet",
+      "langCode": "tr",
+      "language": "Turkish",
+      "translator": "Diyanet Isleri Baskanligi",
+      "edition": "Turkish Official Translation (Tanzil mirror)",
+      "sourceUrl": "https://tanzil.net/trans/",
+      "license": "Tanzil attribution preserved",
+      "direction": "ltr",
+      "ayahCount": 6236,
+      "gzipBytes": 282441,
+      "sha256": "1a0bef21217b944e4bb833bd6b8e440ee461a91054e52e526a38a13d250e2aba",
+      "bundledOffline": true,
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "ind_affairs",
+      "langCode": "id",
+      "language": "Indonesian",
+      "translator": "Indonesian Ministry of Religious Affairs",
+      "edition": "Al-Qur'an dan Terjemahannya (QuranEnc v1.0.0)",
+      "sourceUrl": "https://quranenc.com/en/browse/indonesian_affairs",
+      "license": "QuranEnc open distribution with attribution",
+      "direction": "ltr",
+      "ayahCount": 6236,
+      "gzipBytes": 311139,
+      "sha256": "a75303d735a6c32a638ddad18ca47e7eaf4bff560f1c89be9fe8c4a37666154f",
+      "bundledOffline": true,
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "fra_hameedullah",
+      "langCode": "fr",
+      "language": "French",
+      "translator": "Muhammad Hamidullah",
+      "edition": "Le Saint Coran (QuranEnc v1.0.0)",
+      "sourceUrl": "https://quranenc.com/en/browse/french_hameedullah",
+      "license": "QuranEnc open distribution with attribution",
+      "direction": "ltr",
+      "ayahCount": 6236,
+      "gzipBytes": 322452,
+      "sha256": "97cc01eb13534144d3a2322eb2a36039284e18fcd24c05559aec484c8d714cd2",
+      "bundledOffline": true,
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "ben_muhiuddin",
+      "langCode": "bn",
+      "language": "Bengali",
+      "translator": "Muhiuddin Khan",
+      "edition": "Bengali Translation (Tanzil mirror)",
+      "sourceUrl": "https://tanzil.net/trans/",
+      "license": "Tanzil attribution preserved",
+      "direction": "ltr",
+      "ayahCount": 6236,
+      "gzipBytes": 375100,
+      "sha256": "63edb0ea4b53270b5678e7d7084f6bbd5283755fec6713025bd6e95c12639f99",
+      "bundledOffline": true,
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "msa_basmeih",
+      "langCode": "ms",
+      "language": "Malay",
+      "translator": "Abdullah Muhammad Basmeih",
+      "edition": "Tafsir Pimpinan ar-Rahman (Tanzil mirror)",
+      "sourceUrl": "https://tanzil.net/trans/",
+      "license": "Tanzil attribution preserved",
+      "direction": "ltr",
+      "ayahCount": 6236,
+      "gzipBytes": 407661,
+      "sha256": "c2670c932e6a2864244a4a4dca00b083ef33303e964751998062b788238a79c5",
+      "bundledOffline": true,
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "deu_aburida",
+      "langCode": "de",
+      "language": "German",
+      "translator": "Abu Rida Muhammad ibn Ahmad ibn Rassoul",
+      "edition": "German Translation (Tanzil mirror)",
+      "sourceUrl": "https://tanzil.net/trans/",
+      "license": "Tanzil attribution preserved",
+      "direction": "ltr",
+      "ayahCount": 6236,
+      "gzipBytes": 321177,
+      "sha256": "039d8d9399d18ffc252122e16965237b6dd41c3d32da7d2be727f38450b381b4",
+      "bundledOffline": true,
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "spa_isagarcia",
+      "langCode": "es",
+      "language": "Spanish",
+      "translator": "Muhammad Isa Garcia",
+      "edition": "El Coran (Tanzil mirror)",
+      "sourceUrl": "https://tanzil.net/trans/",
+      "license": "Tanzil attribution preserved",
+      "direction": "ltr",
+      "ayahCount": 6236,
+      "gzipBytes": 312254,
+      "sha256": "0f25d202f4cd0971ce2cfed431702fbd9f465799badf55b9c5ab12059a149262",
+      "bundledOffline": true,
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "kas_unavailable",
+      "langCode": "ks",
+      "language": "Kashmiri",
+      "translator": "None verified in open digital repository",
+      "edition": "Awaiting licensed, human-verified Kashmiri translation",
+      "sourceUrl": "",
+      "license": "Not available",
+      "direction": "rtl",
+      "ayahCount": 0,
+      "gzipBytes": 0,
+      "sha256": "",
+      "bundledOffline": false,
+      "verificationStatus": "unavailable",
+      "lastVerified": "2026-12-24"
+    }
+  ],
+  "wordByWord": {
+    "source": "https://api.quran.com/api/v4",
+    "surahsBundled": [
+      1,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+    ],
+    "ayahsBundled": 67,
+    "wordsBundled": 277,
+    "gzipBytes": 5358,
+    "sha256": "33a488847a8b32d86bf2ae04428871179f144c1b027f4114f7771052b29d9ec4",
+    "note": "Remaining 101 surahs fetch on demand from api.quran.com/api/v4 and cache locally offline.",
+    "verificationStatus": "verified"
+  },
+  "tafsir": [
+    {
+      "slug": "en-tafisr-ibn-kathir",
+      "title": "Ibn Kathir (English Abridged)",
+      "author": "Hafiz Ibn Kathir",
+      "language": "en",
+      "direction": "ltr",
+      "entriesBundled": 12,
+      "gzipBytes": 44149,
+      "sha256": "5eafc8c1463772e760987d3f30ea47540f8264ad0a072e12c523274093d28160",
+      "note": "Surahs 1, 112 & 2:255 bundled offline; all 114 surahs fetch & cache on demand."
+    },
+    {
+      "slug": "ar-tafsir-ibn-kathir",
+      "title": "تفسير ابن كثير (العربية)",
+      "author": "الحافظ ابن كثير",
+      "language": "ar",
+      "direction": "rtl",
+      "entriesBundled": 12,
+      "gzipBytes": 105337,
+      "sha256": "d872e23d03e7f516f329acf9297668f978c103524a7056943d3c53c7555066e4",
+      "note": "Surahs 1, 112 & 2:255 bundled offline; all 114 surahs fetch & cache on demand."
+    },
+    {
+      "slug": "en-al-jalalayn",
+      "title": "Tafsir al-Jalalayn (English)",
+      "author": "Jalal al-Din al-Mahalli & as-Suyuti",
+      "language": "en",
+      "direction": "ltr",
+      "entriesBundled": 12,
+      "gzipBytes": 2990,
+      "sha256": "605140901cc6441cac7bcc32f87d868317a5108fe0c4facddbe188b3582b65a9",
+      "note": "Surahs 1, 112 & 2:255 bundled offline; all 114 surahs fetch & cache on demand."
+    },
+    {
+      "slug": "ar-tafsir-al-jalalayn",
+      "title": "تفسير الجلالين (العربية)",
+      "author": "جلال الدين المحلي وجلال الدين السيوطي",
+      "language": "ar",
+      "direction": "rtl",
+      "entriesBundled": 12,
+      "gzipBytes": 2383,
+      "sha256": "8c0530c04b54020af14c634baac6dd23689639051a3536ee72a74beea6dbcdbf",
+      "note": "Surahs 1, 112 & 2:255 bundled offline; all 114 surahs fetch & cache on demand."
+    },
+    {
+      "slug": "ar-tafsir-as-saadi",
+      "title": "تفسير السعدي (العربية)",
+      "author": "عبد الرحمن بن ناصر السعدي",
+      "language": "ar",
+      "direction": "rtl",
+      "entriesBundled": 12,
+      "gzipBytes": 5456,
+      "sha256": "a243f6e8a180190d12b66b58c40bd7b110567a6c6279717ca105a107965134a4",
+      "note": "Surahs 1, 112 & 2:255 bundled offline; all 114 surahs fetch & cache on demand."
+    }
+  ],
+  "hadith": [
+    {
+      "id": "nawawi",
+      "nameEn": "Forty Hadith of an-Nawawi",
+      "nameAr": "الأربعون النووية",
+      "compiler": "Imam Yahya ibn Sharaf al-Nawawi",
+      "isComplete": true,
+      "coverageLabel": "Complete collection bundled offline",
+      "countBundled": 42,
+      "gzipBytes": 20598,
+      "sha256": "4d9e55b05acf8e946074be10ea17d46dcd619daf7eb4a6c0bb82c79146eaefca",
+      "hasMultiScholarGrades": false,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "dehlawi",
+      "nameEn": "Forty Hadith of Shah Waliullah",
+      "nameAr": "الأربعون لولي الله الدهلوي",
+      "compiler": "Shah Waliullah Dehlawi",
+      "isComplete": true,
+      "coverageLabel": "Complete collection bundled offline",
+      "countBundled": 40,
+      "gzipBytes": 3187,
+      "sha256": "5aa1c5de909c9c87abbde67ef6133c283d11434936716cbad37412ecc6faaca8",
+      "hasMultiScholarGrades": false,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "qudsi",
+      "nameEn": "Forty Hadith Qudsi",
+      "nameAr": "الأربعون القدسية",
+      "compiler": "Classical Qudsi Compilation",
+      "isComplete": true,
+      "coverageLabel": "Complete collection bundled offline",
+      "countBundled": 40,
+      "gzipBytes": 22370,
+      "sha256": "edc8c977568f8943856a529792d2fc96fc07eed8a799ac454ead7bb47c444ed9",
+      "hasMultiScholarGrades": false,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "bukhari",
+      "nameEn": "Sahih al-Bukhari",
+      "nameAr": "صحيح البخاري",
+      "compiler": "Imam Muhammad ibn Ismail al-Bukhari",
+      "isComplete": false,
+      "coverageLabel": "Book 1 selection bundled offline • Full collection downloadable",
+      "countBundled": 7,
+      "gzipBytes": 12861,
+      "sha256": "ad7b98e48ab98485c44cbe921eff57abdb4feb499869bf0e67403dfb2e4050e6",
+      "hasMultiScholarGrades": false,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "muslim",
+      "nameEn": "Sahih Muslim",
+      "nameAr": "صحيح مسلم",
+      "compiler": "Imam Muslim ibn al-Hajjaj",
+      "isComplete": false,
+      "coverageLabel": "Book 1 selection bundled offline • Full collection downloadable",
+      "countBundled": 60,
+      "gzipBytes": 31478,
+      "sha256": "37ae5400ee69fd7673041ae3b5a526480987217a475ec4840dcf155823ee4120",
+      "hasMultiScholarGrades": false,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "abudawud",
+      "nameEn": "Sunan Abu Dawud",
+      "nameAr": "سنن أبي داود",
+      "compiler": "Imam Abu Dawud al-Sijistani",
+      "isComplete": false,
+      "coverageLabel": "Book 1 selection bundled offline • Full collection downloadable",
+      "countBundled": 60,
+      "gzipBytes": 19451,
+      "sha256": "9ef5e0a06a6a922deadac8b8ec494b699a7303c82fcb8dbe900251f1c17c83e7",
+      "hasMultiScholarGrades": true,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "tirmidhi",
+      "nameEn": "Jami' at-Tirmidhi",
+      "nameAr": "جامع الترمذي",
+      "compiler": "Imam Abu Isa al-Tirmidhi",
+      "isComplete": false,
+      "coverageLabel": "Book 1 selection bundled offline • Full collection downloadable",
+      "countBundled": 60,
+      "gzipBytes": 21896,
+      "sha256": "3ebd594025346a673fcc71f6d8542b4f126ef0c632a3b0851bd093f842bce1a0",
+      "hasMultiScholarGrades": true,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "nasai",
+      "nameEn": "Sunan an-Nasa'i",
+      "nameAr": "سنن النسائي",
+      "compiler": "Imam Ahmad ibn Shu'ayb an-Nasa'i",
+      "isComplete": false,
+      "coverageLabel": "Book 1 selection bundled offline • Full collection downloadable",
+      "countBundled": 60,
+      "gzipBytes": 14783,
+      "sha256": "7f63cd760496095367979038081ce075bc986bd16aa2db68f07d5c88c4a84b28",
+      "hasMultiScholarGrades": true,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "ibnmajah",
+      "nameEn": "Sunan Ibn Majah",
+      "nameAr": "سنن ابن ماجه",
+      "compiler": "Imam Muhammad ibn Yazid Ibn Majah",
+      "isComplete": false,
+      "coverageLabel": "Book 1 selection bundled offline • Full collection downloadable",
+      "countBundled": 60,
+      "gzipBytes": 15687,
+      "sha256": "1fb270e74e9027245926c57456872577e919bfa50c20f0cb2c05e8790d2f35da",
+      "hasMultiScholarGrades": true,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "malik",
+      "nameEn": "Muwatta Imam Malik",
+      "nameAr": "موطأ مالك",
+      "compiler": "Imam Malik ibn Anas",
+      "isComplete": false,
+      "coverageLabel": "Book 1 selection bundled offline • Full collection downloadable",
+      "countBundled": 31,
+      "gzipBytes": 10116,
+      "sha256": "3604c4cddeeb893dbd0c550d9acf0643d8e7e1cd6a0735021394372a1f896d8e",
+      "hasMultiScholarGrades": true,
+      "verificationStatus": "verified"
+    }
+  ],
+  "validation": {
+    "passed": 32,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "Tanzil Surah Count",
+        "passed": true,
+        "detail": "114/114 surahs"
+      },
+      {
+        "name": "Tanzil Ayah Count (Hafs)",
+        "passed": true,
+        "detail": "6236/6236 ayahs"
+      },
+      {
+        "name": "Tanzil Copyright Notice Intact",
+        "passed": true,
+        "detail": "CC BY 3.0 header preserved verbatim"
+      },
+      {
+        "name": "Metadata vs Tanzil Ayah Counts",
+        "passed": true,
+        "detail": "0 mismatches across 114 surahs"
+      },
+      {
+        "name": "Translation eng_pickthall",
+        "passed": true,
+        "detail": "6236/6236 ayahs (English)"
+      },
+      {
+        "name": "Translation eng_yusufali",
+        "passed": true,
+        "detail": "6236/6236 ayahs (English)"
+      },
+      {
+        "name": "Translation urd_jalandhry",
+        "passed": true,
+        "detail": "6236/6236 ayahs (Urdu)"
+      },
+      {
+        "name": "Translation hin_farooq",
+        "passed": true,
+        "detail": "6236/6236 ayahs (Hindi)"
+      },
+      {
+        "name": "Translation fas_ayati",
+        "passed": true,
+        "detail": "6236/6236 ayahs (Persian)"
+      },
+      {
+        "name": "Translation tur_diyanet",
+        "passed": true,
+        "detail": "6236/6236 ayahs (Turkish)"
+      },
+      {
+        "name": "Translation ind_affairs",
+        "passed": true,
+        "detail": "6236/6236 ayahs (Indonesian)"
+      },
+      {
+        "name": "Translation fra_hameedullah",
+        "passed": true,
+        "detail": "6236/6236 ayahs (French)"
+      },
+      {
+        "name": "Translation ben_muhiuddin",
+        "passed": true,
+        "detail": "6236/6236 ayahs (Bengali)"
+      },
+      {
+        "name": "Translation msa_basmeih",
+        "passed": true,
+        "detail": "6236/6236 ayahs (Malay)"
+      },
+      {
+        "name": "Translation deu_aburida",
+        "passed": true,
+        "detail": "6236/6236 ayahs (German)"
+      },
+      {
+        "name": "Translation spa_isagarcia",
+        "passed": true,
+        "detail": "6236/6236 ayahs (Spanish)"
+      },
+      {
+        "name": "Word-by-Word Starter Pack",
+        "passed": true,
+        "detail": "67 ayahs, 277 words bundled (5 KB)"
+      },
+      {
+        "name": "Tafsir en-tafisr-ibn-kathir",
+        "passed": true,
+        "detail": "12 entries (43 KB)"
+      },
+      {
+        "name": "Tafsir ar-tafsir-ibn-kathir",
+        "passed": true,
+        "detail": "12 entries (102 KB)"
+      },
+      {
+        "name": "Tafsir en-al-jalalayn",
+        "passed": true,
+        "detail": "12 entries (2 KB)"
+      },
+      {
+        "name": "Tafsir ar-tafsir-al-jalalayn",
+        "passed": true,
+        "detail": "12 entries (2 KB)"
+      },
+      {
+        "name": "Tafsir ar-tafsir-as-saadi",
+        "passed": true,
+        "detail": "12 entries (5 KB)"
+      },
+      {
+        "name": "Hadith nawawi",
+        "passed": true,
+        "detail": "42 hadiths (complete, 20 KB)"
+      },
+      {
+        "name": "Hadith dehlawi",
+        "passed": true,
+        "detail": "40 hadiths (complete, 3 KB)"
+      },
+      {
+        "name": "Hadith qudsi",
+        "passed": true,
+        "detail": "40 hadiths (complete, 21 KB)"
+      },
+      {
+        "name": "Hadith bukhari",
+        "passed": true,
+        "detail": "7 hadiths (Book 1 preview, 12 KB)"
+      },
+      {
+        "name": "Hadith muslim",
+        "passed": true,
+        "detail": "60 hadiths (Book 1 preview, 30 KB)"
+      },
+      {
+        "name": "Hadith abudawud",
+        "passed": true,
+        "detail": "60 hadiths (Book 1 preview, 18 KB)"
+      },
+      {
+        "name": "Hadith tirmidhi",
+        "passed": true,
+        "detail": "60 hadiths (Book 1 preview, 21 KB)"
+      },
+      {
+        "name": "Hadith nasai",
+        "passed": true,
+        "detail": "60 hadiths (Book 1 preview, 14 KB)"
+      },
+      {
+        "name": "Hadith ibnmajah",
+        "passed": true,
+        "detail": "60 hadiths (Book 1 preview, 15 KB)"
+      },
+      {
+        "name": "Hadith malik",
+        "passed": true,
+        "detail": "31 hadiths (Book 1 preview, 9 KB)"
+      }
+    ]
+  }
+}

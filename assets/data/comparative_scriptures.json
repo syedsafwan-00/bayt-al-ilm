@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "policy": "Respectful, academically neutral reference catalogue of world religious scriptures. Bayt al-Ilm does NOT fabricate scripture verses or assume every tradition shares a single closed canon. Copyrighted translations are linked rather than redistributed.",
+  "verificationStatus": "reviewed",
+  "lastVerified": "2026-12-24",
+  "traditions": [
+    {
+      "id": "christianity",
+      "name": "Christianity",
+      "nameAr": "المسيحية",
+      "overview": "Diverse global tradition centred on the life and teachings of Jesus Christ. Note that canon lists differ among Catholic (73 books), Orthodox (wider Deuterocanon), and Protestant (66 books) churches.",
+      "texts": [
+        {
+          "title": "Old Testament (Hebrew Bible / Septuagint)",
+          "originalLanguage": "Biblical Hebrew, Aramaic (Koine Greek in Septuagint)",
+          "period": "c. 10th–2nd century BCE",
+          "structure": "Pentateuch, Historical Books, Wisdom/Poetic Books (incl. Psalms), Prophets",
+          "attribution": "Multiple traditional and anonymous authors across centuries",
+          "academicContext": "Shared foundational scriptures with Judaism, arranged and canonised differently across Christian denominations.",
+          "islamicPerspectiveNote": "Islamic theology distinguishes earlier revealed books (Tawrat, Zabur) from current extant manuscripts while instructing respectful scholarly engagement.",
+          "licenseStatus": "Public domain editions available (e.g., KJV 1611, ASV 1901, WEB); modern translations copyrighted.",
+          "archiveUrl": "https://www.gutenberg.org/ebooks/10",
+          "archiveName": "Project Gutenberg — KJV (Public Domain)",
+          "status": "reviewed"
+        },
+        {
+          "title": "New Testament",
+          "originalLanguage": "Koine Greek",
+          "period": "c. 50–120 CE",
+          "structure": "27 books: 4 Gospels, Acts, 21 Epistles, Book of Revelation",
+          "attribution": "Apostolic figures and early Christian communities",
+          "academicContext": "Primary sacred text of Christianity, preserved in thousands of early Greek papyri, uncials, and minuscules.",
+          "islamicPerspectiveNote": "Islamic theology views the Gospel (Injil) as divine revelation given to Jesus (Isa), distinguished from later biographical Gospel accounts.",
+          "licenseStatus": "Public domain (WEB / KJV); modern critical editions copyrighted.",
+          "archiveUrl": "https://ebible.org/web/",
+          "archiveName": "eBible.org — World English Bible (Public Domain)",
+          "status": "reviewed"
+        },
+        {
+          "title": "Psalms (Tehillim / Zabur)",
+          "originalLanguage": "Biblical Hebrew",
+          "period": "c. 10th–5th century BCE",
+          "structure": "150 liturgical hymns and prayers in 5 books",
+          "attribution": "Traditionally largely associated with David, alongside Asaph, Sons of Korah, and others",
+          "academicContext": "Central devotional hymnody in both Jewish and Christian liturgies.",
+          "islamicPerspectiveNote": "Referenced in Islamic tradition in relation to the Zabur revealed to Prophet Dawud (peace be upon him).",
+          "licenseStatus": "Public domain translations available.",
+          "archiveUrl": "https://www.sefaria.org/Psalms",
+          "archiveName": "Sefaria Open Library",
+          "status": "reviewed"
+        }
+      ]
+    },
+    {
+      "id": "judaism",
+      "name": "Judaism",
+      "nameAr": "اليهودية",
+      "overview": "Ancient monotheistic tradition anchored in the Written Torah (Tanakh) and the Oral Torah codified in Rabbinic literature (Mishnah and Talmud).",
+      "texts": [
+        {
+          "title": "Tanakh (Torah, Nevi'im, Ketuvim)",
+          "originalLanguage": "Biblical Hebrew (with sections in Biblical Aramaic)",
+          "period": "c. 1st millennium BCE",
+          "structure": "24 books across 3 divisions: Torah (5), Prophets (8), Writings (11)",
+          "attribution": "Traditional attribution to Moses and prophets; academic scholarship examines composite editorial history",
+          "academicContext": "Standardised Masoretic Text codified in the early medieval period (Aleppo and Leningrad Codices).",
+          "islamicPerspectiveNote": "Islamic theology honours the original Tawrat revealed to Musa (peace be upon him) and treats the extant Tanakh with academic care.",
+          "licenseStatus": "Open Hebrew text & open translations (Sefaria CC/Public Domain).",
+          "archiveUrl": "https://www.sefaria.org/texts/Tanakh",
+          "archiveName": "Sefaria — Tanakh Open Text",
+          "status": "reviewed"
+        },
+        {
+          "title": "Talmud (Mishnah & Gemara)",
+          "originalLanguage": "Mishnaic Hebrew & Jewish Babylonian/Galilean Aramaic",
+          "period": "c. 2nd–6th century CE",
+          "structure": "6 Orders (Sedarim), 63 tractates (Babylonian & Jerusalem recensions)",
+          "attribution": "Generations of Tannaim and Amoraim sages",
+          "academicContext": "Foundational rabbinic compendium recording legal debates, ethics, and scriptural interpretation — commentary rather than Written Scripture.",
+          "islamicPerspectiveNote": "Clearly distinguished academically as post-biblical rabbinic jurisprudence and commentary.",
+          "licenseStatus": "Open editions available via Sefaria (William Davidson Talmud — CC-BY-NC).",
+          "archiveUrl": "https://www.sefaria.org/texts/Talmud",
+          "archiveName": "Sefaria — Talmud Library (check CC-BY-NC)",
+          "status": "reviewed"
+        }
+      ]
+    },
+    {
+      "id": "hinduism",
+      "name": "Hinduism",
+      "nameAr": "الهندوسية",
+      "overview": "Diverse family of South Asian philosophical and religious traditions encompassing Shruti ('heard' texts such as the Vedas) and Smriti ('remembered' epics and treatises such as the Bhagavad Gita).",
+      "texts": [
+        {
+          "title": "The Four Vedas (Rigveda, Yajurveda, Samaveda, Atharvaveda)",
+          "originalLanguage": "Vedic Sanskrit",
+          "period": "c. 1500–500 BCE (oral transmission earlier)",
+          "structure": "Each divided into Samhitas, Brahmanas, Aranyakas, and Upanishads",
+          "attribution": "Traditionally considered apaurusheya (not of human authorship); transmitted by Vedic rishis",
+          "academicContext": "Among the oldest continuously preserved Indo-European religious literature. No single universal canon binds all Hindu schools.",
+          "islamicPerspectiveNote": "Presented here strictly as comparative religious history; Islamic scholars historically varied in their assessment of non-Abrahamic traditions.",
+          "licenseStatus": "Public domain translations (e.g., Griffith, Müller — note historical translation limitations).",
+          "archiveUrl": "https://sacred-texts.com/hin/index.htm",
+          "archiveName": "Internet Sacred Text Archive — Hinduism",
+          "status": "reviewed"
+        },
+        {
+          "title": "Bhagavad Gita",
+          "originalLanguage": "Classical Sanskrit",
+          "period": "c. 2nd century BCE – 2nd century CE",
+          "structure": "700 verses across 18 chapters (embedded within the Mahabharata)",
+          "attribution": "Traditionally attributed to Vyasa",
+          "academicContext": "A dialogue on duty (dharma), devotion (bhakti), and knowledge (jnana), central to Vedanta and numerous Hindu lineages.",
+          "islamicPerspectiveNote": "Historical comparative text studied widely for dialogue in South Asian intellectual history.",
+          "licenseStatus": "Public domain translations available (e.g., Edwin Arnold); modern editions copyrighted.",
+          "archiveUrl": "https://www.gutenberg.org/ebooks/2388",
+          "archiveName": "Project Gutenberg — Bhagavad Gita",
+          "status": "reviewed"
+        }
+      ]
+    },
+    {
+      "id": "buddhism",
+      "name": "Buddhism",
+      "nameAr": "البوذية",
+      "overview": "Diverse Asian traditions tracing teachings to Siddhartha Gautama (the Buddha). Canons vary widely between Theravada (Pali Canon), Mahayana (Chinese/Sanskrit), and Vajrayana (Tibetan).",
+      "texts": [
+        {
+          "title": "Pali Canon (Tipitaka / Three Baskets)",
+          "originalLanguage": "Pali",
+          "period": "Transmitted orally from c. 5th century BCE; written c. 1st century BCE (Sri Lanka)",
+          "structure": "Vinaya Pitaka (discipline), Sutta Pitaka (discourses), Abhidhamma Pitaka (analysis)",
+          "attribution": "Early Buddhist monastic sangha preserving discourses attributed to the Buddha",
+          "academicContext": "Primary canon of Theravada Buddhism; not the sole canon for Mahayana or Tibetan traditions.",
+          "islamicPerspectiveNote": "Studied academically in comparative philosophy and ethics.",
+          "licenseStatus": "Open CC0 translations available via SuttaCentral.",
+          "archiveUrl": "https://suttacentral.net/",
+          "archiveName": "SuttaCentral — Early Buddhist Texts (Open)",
+          "status": "reviewed"
+        }
+      ]
+    },
+    {
+      "id": "sikhism",
+      "name": "Sikhism",
+      "nameAr": "السيخية",
+      "overview": "Monotheistic tradition founded in Punjab in the 15th century CE by Guru Nanak Dev Ji.",
+      "texts": [
+        {
+          "title": "Guru Granth Sahib",
+          "originalLanguage": "Gurmukhi script (Sant Bhasha, Punjabi, Sanskrit, Persian, Braj)",
+          "period": "Compiled 1604 CE; final recension 1705 CE",
+          "structure": "1,430 angs (pages) arranged by 31 musical ragas",
+          "attribution": "Six Sikh Gurus plus Bhagats including Kabir, Namdev, Ravidas, and Baba Farid",
+          "academicContext": "Regarded by Sikhs as the eternal living Guru.",
+          "islamicPerspectiveNote": "Notable historically for preserving poetry of South Asian Sufi and Bhakti figures including Baba Farid.",
+          "licenseStatus": "Link only — respectful archival reference.",
+          "archiveUrl": "https://www.srigranth.org/",
+          "archiveName": "SriGranth.org — Reference Portal",
+          "status": "reviewed"
+        }
+      ]
+    },
+    {
+      "id": "jainism",
+      "name": "Jainism",
+      "nameAr": "اليانية",
+      "overview": "Ancient Indian tradition emphasising non-violence (ahimsa), non-possessiveness (aparigraha), and manifoldness of truth (anekantavada).",
+      "texts": [
+        {
+          "title": "Jain Agamas & Tattvartha Sutra",
+          "originalLanguage": "Ardhamagadhi Prakrit / Sanskrit",
+          "period": "Codified c. 5th–6th century CE (older oral lineage)",
+          "structure": "Canons differ significantly between Svetambara and Digambara communities",
+          "attribution": "Attributed to Ganadharas transmitting teachings of Mahavira",
+          "academicContext": "Svetambara and Digambara traditions maintain distinct canonical lists.",
+          "islamicPerspectiveNote": "Studied strictly as comparative South Asian religious history.",
+          "licenseStatus": "Historical public domain translations available (Jacobi, Sacred Books of the East).",
+          "archiveUrl": "https://sacred-texts.com/jai/index.htm",
+          "archiveName": "Internet Sacred Text Archive — Jainism",
+          "status": "reviewed"
+        }
+      ]
+    },
+    {
+      "id": "zoroastrianism",
+      "name": "Zoroastrianism",
+      "nameAr": "الزرادشتية",
+      "overview": "Ancient Iranian tradition centred on the teachings of Zarathustra (Zoroaster) and the worship of Ahura Mazda.",
+      "texts": [
+        {
+          "title": "The Avesta (including the Gathas)",
+          "originalLanguage": "Avestan (Old and Young Avestan)",
+          "period": "Gathas c. 2nd millennium – 10th century BCE; extant manuscripts later Sasanian/medieval",
+          "structure": "Yasna (incl. Gathas), Visperad, Vendidad, Yashts, Khordeh Avesta",
+          "attribution": "Gathas traditionally attributed directly to Zarathustra",
+          "academicContext": "Only a fraction of the Sasanian-era Avesta survives today.",
+          "islamicPerspectiveNote": "Studied historically in classical Islamic scholarship on Iranian and world religions.",
+          "licenseStatus": "Historical public domain translations (Sacred Books of the East).",
+          "archiveUrl": "https://avesta.org/",
+          "archiveName": "Avesta.org — Zoroastrian Archives",
+          "status": "reviewed"
+        }
+      ]
+    }
+  ]
+}

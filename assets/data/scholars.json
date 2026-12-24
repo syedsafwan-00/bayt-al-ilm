@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "1.0.0",
+  "disclaimer": "Biographical and bibliographic metadata compiled from standard historical references. This catalogue does not claim to list every work written by each scholar. Attributed and disputed works are distinguished where noted.",
+  "verificationStatus": "reviewed",
+  "lastVerified": "2026-12-24",
+  "scholars": [
+    {
+      "id": "abu_hanifa",
+      "nameEn": "Imam Abu Hanifa (Nu'man ibn Thabit)",
+      "nameAr": "الإمام أبو حنيفة النعمان بن ثابت",
+      "birthHijri": "80 AH",
+      "deathHijri": "150 AH",
+      "birthCe": "699 CE",
+      "deathCe": "767 CE",
+      "region": "Kufa, Iraq",
+      "period": "Tabi'un / Classical Formative",
+      "school": "Hanafi",
+      "disciplines": ["Fiqh", "Usul al-Fiqh", "Aqeedah"],
+      "bio": "Founder of the Hanafi school of Sunni jurisprudence. Known for systematic legal reasoning (ra'y and qiyas) and codifying jurisprudence through scholarly councils in Kufa.",
+      "teachers": ["Hammad ibn Abi Sulayman", "Ata ibn Abi Rabah", "Ja'far al-Sadiq"],
+      "students": ["Abu Yusuf", "Muhammad al-Shaybani", "Zufar ibn al-Hudhayl"],
+      "works": [
+        {"title": "Al-Fiqh al-Akbar", "discipline": "Aqeedah", "attribution": "Attributed (transmitted via students)", "status": "disputed", "archive": "OpenITI / Public manuscripts"},
+        {"title": "Musnad Abi Hanifa", "discipline": "Hadith", "attribution": "Compiled by later students from his narrations", "status": "reviewed", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "reviewed"
+    },
+    {
+      "id": "malik",
+      "nameEn": "Imam Malik ibn Anas",
+      "nameAr": "الإمام مالك بن أنس",
+      "birthHijri": "93 AH",
+      "deathHijri": "179 AH",
+      "birthCe": "711 CE",
+      "deathCe": "795 CE",
+      "region": "Medina, Hejaz",
+      "period": "Classical Formative",
+      "school": "Maliki",
+      "disciplines": ["Hadith", "Fiqh", "Usul al-Fiqh"],
+      "bio": "Imam of Dar al-Hijrah (Medina) and eponym of the Maliki school. Emphasised the established practice of the people of Medina ('amal ahl al-Madina) alongside Quran and Hadith.",
+      "teachers": ["Nafi' Mawla Ibn Umar", "Ibn Shihab al-Zuhri", "Ja'far al-Sadiq"],
+      "students": ["Imam al-Shafi'i", "Abd al-Rahman ibn al-Qasim", "Yahya ibn Yahya al-Laythi"],
+      "works": [
+        {"title": "Al-Muwatta", "discipline": "Hadith / Fiqh", "attribution": "Verified primary work (multiple recensions)", "status": "verified", "archive": "Bundled preview + Sunnah.com / OpenITI"}
+      ],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "shafii",
+      "nameEn": "Imam Muhammad ibn Idris al-Shafi'i",
+      "nameAr": "الإمام محمد بن إدريس الشافعي",
+      "birthHijri": "150 AH",
+      "deathHijri": "204 AH",
+      "birthCe": "767 CE",
+      "deathCe": "820 CE",
+      "region": "Gaza / Mecca / Baghdad / Cairo",
+      "period": "Classical Formative",
+      "school": "Shafi'i",
+      "disciplines": ["Usul al-Fiqh", "Fiqh", "Hadith"],
+      "bio": "Author of the earliest surviving systematic treatise on legal theory (Usul al-Fiqh) and eponym of the Shafi'i school, bridging the approaches of Medina and Iraq.",
+      "teachers": ["Imam Malik ibn Anas", "Muhammad al-Shaybani", "Sufyan ibn Uyaynah"],
+      "students": ["Imam Ahmad ibn Hanbal", "Al-Muzani", "Al-Rabi' ibn Sulayman al-Muradi"],
+      "works": [
+        {"title": "Al-Risala", "discipline": "Usul al-Fiqh", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI / Public academic editions"},
+        {"title": "Kitab al-Umm", "discipline": "Fiqh", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "ahmad",
+      "nameEn": "Imam Ahmad ibn Hanbal",
+      "nameAr": "الإمام أحمد بن حنبل",
+      "birthHijri": "164 AH",
+      "deathHijri": "241 AH",
+      "birthCe": "780 CE",
+      "deathCe": "855 CE",
+      "region": "Baghdad, Iraq",
+      "period": "Classical Formative",
+      "school": "Hanbali",
+      "disciplines": ["Hadith", "Fiqh", "Aqeedah"],
+      "bio": "Renowned Hadith scholar and jurist whose legal rulings and methodology formed the basis of the Hanbali school. Known for steadfastness during the Mihna and his monumental Musnad.",
+      "teachers": ["Imam al-Shafi'i", "Waki' ibn al-Jarrah", "Sufyan ibn Uyaynah"],
+      "students": ["Imam al-Bukhari", "Imam Muslim", "Imam Abu Dawud", "Abdullah ibn Ahmad"],
+      "works": [
+        {"title": "Musnad Ahmad ibn Hanbal", "discipline": "Hadith", "attribution": "Verified primary compilation (expanded by son Abdullah)", "status": "verified", "archive": "OpenITI / Dar al-Risalah reference"},
+        {"title": "Kitab al-Zuhd", "discipline": "Spirituality", "attribution": "Verified work", "status": "reviewed", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "bukhari",
+      "nameEn": "Imam Muhammad ibn Ismail al-Bukhari",
+      "nameAr": "الإمام محمد بن إسماعيل البخاري",
+      "birthHijri": "194 AH",
+      "deathHijri": "256 AH",
+      "birthCe": "810 CE",
+      "deathCe": "870 CE",
+      "region": "Bukhara (Transoxiana) / Khorasan",
+      "period": "Golden Age of Hadith",
+      "school": "Independent Muhaddith",
+      "disciplines": ["Hadith", "Hadith Sciences", "History"],
+      "bio": "Compiler of Al-Jami' al-Sahih (Sahih al-Bukhari), widely regarded by Sunni scholars as the most rigorously vetted collection of prophetic traditions.",
+      "teachers": ["Ishaq ibn Rahawayh", "Ali ibn al-Madini", "Imam Ahmad ibn Hanbal"],
+      "students": ["Imam Muslim", "Imam al-Tirmidhi", "Muhammad ibn Yusuf al-Firabri"],
+      "works": [
+        {"title": "Sahih al-Bukhari (Al-Jami' al-Sahih)", "discipline": "Hadith", "attribution": "Verified primary work", "status": "verified", "archive": "Bundled Book 1 + Sunnah.com"},
+        {"title": "Al-Adab al-Mufrad", "discipline": "Hadith / Ethics", "attribution": "Verified primary work", "status": "verified", "archive": "Sunnah.com reference"},
+        {"title": "Al-Tarikh al-Kabir", "discipline": "Biographical Evaluation", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "muslim",
+      "nameEn": "Imam Muslim ibn al-Hajjaj",
+      "nameAr": "الإمام مسلم بن الحجاج",
+      "birthHijri": "204 AH",
+      "deathHijri": "261 AH",
+      "birthCe": "820 CE",
+      "deathCe": "875 CE",
+      "region": "Nishapur, Khorasan",
+      "period": "Golden Age of Hadith",
+      "school": "Independent Muhaddith",
+      "disciplines": ["Hadith", "Hadith Sciences"],
+      "bio": "Student of al-Bukhari and compiler of Sahih Muslim, celebrated for its meticulous thematic organisation, clear chain presentation, and preservation of subtle wording variants.",
+      "teachers": ["Imam al-Bukhari", "Yahya ibn Ma'in", "Imam Ahmad ibn Hanbal"],
+      "students": ["Imam al-Tirmidhi", "Ibn Khuzaymah", "Abu Hatim al-Razi"],
+      "works": [
+        {"title": "Sahih Muslim", "discipline": "Hadith", "attribution": "Verified primary work", "status": "verified", "archive": "Bundled Book 1 + Sunnah.com"},
+        {"title": "Muqaddimah Sahih Muslim", "discipline": "Hadith Sciences", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "tirmidhi",
+      "nameEn": "Imam Abu Isa al-Tirmidhi",
+      "nameAr": "الإمام أبو عيسى الترمذي",
+      "birthHijri": "209 AH",
+      "deathHijri": "279 AH",
+      "birthCe": "824 CE",
+      "deathCe": "892 CE",
+      "region": "Tirmidh (Transoxiana)",
+      "period": "Golden Age of Hadith",
+      "school": "Independent Muhaddith",
+      "disciplines": ["Hadith", "Hadith Sciences", "Seerah"],
+      "bio": "Compiler of Jami' at-Tirmidhi, pioneering the explicit classification of traditions (sahih, hasan, gharib) alongside noting jurisprudential positions of early scholars.",
+      "teachers": ["Imam al-Bukhari", "Imam Muslim", "Imam Abu Dawud"],
+      "students": ["Abu Bakr Ahmad al-Isma'ili", "Al-Haytham ibn Kulayb al-Shashi"],
+      "works": [
+        {"title": "Jami' at-Tirmidhi", "discipline": "Hadith", "attribution": "Verified primary work", "status": "verified", "archive": "Bundled Book 1 + Sunnah.com"},
+        {"title": "Al-Shama'il al-Muhammadiyya", "discipline": "Seerah", "attribution": "Verified primary work", "status": "verified", "archive": "Sunnah.com reference"}
+      ],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "tabari",
+      "nameEn": "Imam Muhammad ibn Jarir al-Tabari",
+      "nameAr": "الإمام محمد بن جرير الطبري",
+      "birthHijri": "224 AH",
+      "deathHijri": "310 AH",
+      "birthCe": "839 CE",
+      "deathCe": "923 CE",
+      "region": "Amol / Baghdad",
+      "period": "Classical Consolidation",
+      "school": "Jariri (historical)",
+      "disciplines": ["Tafsir", "Islamic History", "Fiqh", "Hadith"],
+      "bio": "Polymath historian and exegete whose Jami' al-Bayan is the foundational encyclopaedic transmitted Tafsir (tafsir bi'l-ma'thur), preserving early linguistic and exegetical reports.",
+      "teachers": ["Muhammad ibn Humayd", "Abu Kurayb", "Al-Rabi' ibn Sulayman"],
+      "students": ["Ibn Mujahid", "Sulayman al-Tabarani", "Abu Bakr ibn Kamil"],
+      "works": [
+        {"title": "Jami' al-Bayan (Tafsir al-Tabari)", "discipline": "Tafsir", "attribution": "Verified primary work", "status": "verified", "archive": "spa5k/tafsir_api / OpenITI"},
+        {"title": "Tarikh al-Rusul wa'l-Muluk", "discipline": "Islamic History", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "ghazali",
+      "nameEn": "Imam Abu Hamid al-Ghazali",
+      "nameAr": "الإمام أبو حامد الغزالي",
+      "birthHijri": "450 AH",
+      "deathHijri": "505 AH",
+      "birthCe": "1058 CE",
+      "deathCe": "1111 CE",
+      "region": "Tus / Nishapur / Baghdad",
+      "period": "Medieval Classical",
+      "school": "Shafi'i / Ash'ari",
+      "disciplines": ["Spirituality", "Fiqh", "Usul al-Fiqh", "Islamic Philosophy", "Aqeedah"],
+      "bio": "Influential theologian, jurist, philosopher, and spiritual reformer who synthesised legal scholarship, kalam, and ethical self-discipline in Ihya' 'Ulum al-Din.",
+      "teachers": ["Imam al-Haramayn al-Juwayni", "Abu Ali al-Farmadhi"],
+      "students": ["Abu Bakr ibn al-Arabi", "Muhammad ibn Tumart", "Abu'l-Fath al-Shahristani"],
+      "works": [
+        {"title": "Ihya' 'Ulum al-Din", "discipline": "Spirituality / Ethics", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"},
+        {"title": "Al-Mustasfa min 'Ilm al-Usul", "discipline": "Usul al-Fiqh", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"},
+        {"title": "Al-Munqidh min al-Dalal", "discipline": "Intellectual Autobiography", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "reviewed"
+    },
+    {
+      "id": "qurtubi",
+      "nameEn": "Imam Abu Abdullah al-Qurtubi",
+      "nameAr": "الإمام أبو عبد الله القرطبي",
+      "birthHijri": "610 AH",
+      "deathHijri": "671 AH",
+      "birthCe": "1214 CE",
+      "deathCe": "1273 CE",
+      "region": "Cordoba, al-Andalus / Minya, Egypt",
+      "period": "Late Classical",
+      "school": "Maliki",
+      "disciplines": ["Tafsir", "Fiqh", "Hadith"],
+      "bio": "Andalusian exegete and Maliki jurist famed for Al-Jami' li-Ahkam al-Quran, an encyclopaedic legal commentary systematically comparing rulings across Sunni schools.",
+      "teachers": ["Abu al-Abbas al-Qurtubi", "Ibn Rawwaj"],
+      "students": ["His son Shihab al-Din Ahmad"],
+      "works": [
+        {"title": "Al-Jami' li-Ahkam al-Quran (Tafsir al-Qurtubi)", "discipline": "Tafsir / Fiqh", "attribution": "Verified primary work", "status": "verified", "archive": "spa5k/tafsir_api / OpenITI"},
+        {"title": "Al-Tadhkirah", "discipline": "Eschatology / Spirituality", "attribution": "Verified primary work", "status": "reviewed", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "nawawi",
+      "nameEn": "Imam Yahya ibn Sharaf al-Nawawi",
+      "nameAr": "الإمام يحيى بن شرف النووي",
+      "birthHijri": "631 AH",
+      "deathHijri": "676 AH",
+      "birthCe": "1233 CE",
+      "deathCe": "1277 CE",
+      "region": "Nawa / Damascus, Syria",
+      "period": "Mamluk Era",
+      "school": "Shafi'i",
+      "disciplines": ["Hadith", "Fiqh", "Arabic Grammar", "Spirituality"],
+      "bio": "Towering Shafi'i jurist and Hadith commentator known for concise, widely studied masterpieces including Riyad as-Salihin, the Forty Hadith, and his commentary on Sahih Muslim.",
+      "teachers": ["Ibn al-Salah (indirectly via his circle)", "Kamal Ishaq al-Maghribi", "Abu Ibrahim Ishaq"],
+      "students": ["Ala al-Din ibn al-Attar", "Ibn Farah al-Ishbili"],
+      "works": [
+        {"title": "Al-Arba'in al-Nawawiyya (Forty Hadith)", "discipline": "Hadith", "attribution": "Verified primary work", "status": "verified", "archive": "Bundled complete (42/42)"},
+        {"title": "Riyad as-Salihin", "discipline": "Hadith / Ethics", "attribution": "Verified primary work", "status": "verified", "archive": "Sunnah.com reference"},
+        {"title": "Al-Minhaj (Sharh Sahih Muslim)", "discipline": "Hadith Commentary", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "ibn_taymiyyah",
+      "nameEn": "Taqi al-Din Ahmad Ibn Taymiyyah",
+      "nameAr": "شيخ الإسلام تقي الدين أحمد بن تيمية",
+      "birthHijri": "661 AH",
+      "deathHijri": "728 AH",
+      "birthCe": "1263 CE",
+      "deathCe": "1328 CE",
+      "region": "Harran / Damascus, Syria",
+      "period": "Mamluk Era",
+      "school": "Hanbali (independent mujtahid)",
+      "disciplines": ["Aqeedah", "Fiqh", "Tafsir", "Usul al-Fiqh", "Comparative Theology"],
+      "bio": "Prolific scholar of theology, jurisprudence, and comparative religion whose writings addressed classical kalam, falsafa, jurisprudence, and scriptural interpretation.",
+      "teachers": ["Shams al-Din Abd al-Rahman ibn Qudamah", "Zayn al-Din ibn al-Munajja"],
+      "students": ["Ibn al-Qayyim", "Ibn Kathir", "Al-Dhahabi"],
+      "works": [
+        {"title": "Majmu' al-Fatawa", "discipline": "Fiqh / Aqeedah", "attribution": "Compiled post-humously from writings", "status": "reviewed", "archive": "OpenITI catalogue"},
+        {"title": "Muqaddimah fi Usul al-Tafsir", "discipline": "Tafsir Sciences", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "reviewed"
+    },
+    {
+      "id": "ibn_qayyim",
+      "nameEn": "Ibn Qayyim al-Jawziyya",
+      "nameAr": "الإمام ابن قيم الجوزية",
+      "birthHijri": "691 AH",
+      "deathHijri": "751 AH",
+      "birthCe": "1292 CE",
+      "deathCe": "1350 CE",
+      "region": "Damascus, Syria",
+      "period": "Mamluk Era",
+      "school": "Hanbali",
+      "disciplines": ["Spirituality", "Fiqh", "Seerah", "Aqeedah", "Usul al-Fiqh"],
+      "bio": "Foremost student of Ibn Taymiyyah, celebrated for deeply reflective works on prophetic biography, legal methodology, spiritual psychology, and the inner meanings of worship.",
+      "teachers": ["Ibn Taymiyyah", "Al-Mizzi", "Al-Safadi"],
+      "students": ["Ibn Rajab al-Hanbali", "Ibn Kathir", "Al-Fayruzabadi"],
+      "works": [
+        {"title": "Zad al-Ma'ad", "discipline": "Seerah / Fiqh", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"},
+        {"title": "Madarij al-Salikin", "discipline": "Spirituality", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"},
+        {"title": "I'lam al-Muwaqqi'in", "discipline": "Usul al-Fiqh", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "reviewed"
+    },
+    {
+      "id": "ibn_kathir",
+      "nameEn": "Hafiz Ismail Ibn Kathir",
+      "nameAr": "الحافظ عماد الدين إسماعيل بن كثير",
+      "birthHijri": "701 AH",
+      "deathHijri": "774 AH",
+      "birthCe": "1301 CE",
+      "deathCe": "1373 CE",
+      "region": "Bosra / Damascus, Syria",
+      "period": "Mamluk Era",
+      "school": "Shafi'i",
+      "disciplines": ["Tafsir", "Hadith", "Islamic History", "Seerah"],
+      "bio": "Historian, Hadith master, and exegete whose Tafsir al-Quran al-'Azim interprets Quran primarily through other Quranic verses, authentic Hadith, and Companion reports.",
+      "teachers": ["Jamal al-Din al-Mizzi", "Ibn Taymiyyah", "Al-Dhahabi"],
+      "students": ["Ibn Hajji", "Al-Hafiz al-Iraqi"],
+      "works": [
+        {"title": "Tafsir al-Quran al-'Azim", "discipline": "Tafsir", "attribution": "Verified primary work", "status": "verified", "archive": "Bundled starter + spa5k/tafsir_api"},
+        {"title": "Al-Bidayah wa'l-Nihayah", "discipline": "Islamic History", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "ibn_hajar",
+      "nameEn": "Al-Hafiz Ibn Hajar al-Asqalani",
+      "nameAr": "الحافظ ابن حجر العسقلاني",
+      "birthHijri": "773 AH",
+      "deathHijri": "852 AH",
+      "birthCe": "1372 CE",
+      "deathCe": "1449 CE",
+      "region": "Cairo, Egypt",
+      "period": "Mamluk Era",
+      "school": "Shafi'i",
+      "disciplines": ["Hadith", "Hadith Sciences", "History", "Fiqh"],
+      "bio": "Supreme Hadith critic and Shafi'i chief judge whose Fath al-Bari is regarded as the crowning classical commentary on Sahih al-Bukhari.",
+      "teachers": ["Zayn al-Din al-Iraqi", "Siraj al-Din al-Bulqini", "Al-Fayruzabadi"],
+      "students": ["Al-Sakhawi", "Zakariyya al-Ansari", "Qasim ibn Qutlubugha"],
+      "works": [
+        {"title": "Fath al-Bari Sharh Sahih al-Bukhari", "discipline": "Hadith Commentary", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"},
+        {"title": "Bulugh al-Maram", "discipline": "Hadith / Fiqh", "attribution": "Verified primary work", "status": "verified", "archive": "Sunnah.com reference"},
+        {"title": "Nukhbat al-Fikar", "discipline": "Hadith Sciences", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "shah_waliullah",
+      "nameEn": "Shah Waliullah Dehlawi",
+      "nameAr": "الإمام شاه ولي الله الدهلوي",
+      "birthHijri": "1114 AH",
+      "deathHijri": "1176 AH",
+      "birthCe": "1703 CE",
+      "deathCe": "1762 CE",
+      "region": "Delhi, South Asia",
+      "period": "Early Modern",
+      "school": "Hanafi (integrative)",
+      "disciplines": ["Hadith", "Tafsir", "Fiqh", "Philosophy", "Usul al-Fiqh"],
+      "bio": "Reviver of Hadith and Quranic studies in South Asia who translated the Quran into Persian and sought intellectual synthesis among the Sunni legal schools.",
+      "teachers": ["Abu Tahir Muhammad ibn Ibrahim al-Kurani", "Shah Abd al-Rahim"],
+      "students": ["Shah Abdul Aziz Dehlawi", "Murtada al-Zabidi"],
+      "works": [
+        {"title": "Al-Arba'in (Forty Hadith)", "discipline": "Hadith", "attribution": "Verified primary work", "status": "verified", "archive": "Bundled complete (40/40)"},
+        {"title": "Hujjat Allah al-Baligha", "discipline": "Philosophy of Sharia / Hadith", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"},
+        {"title": "Al-Fawz al-Kabir fi Usul al-Tafsir", "discipline": "Tafsir Sciences", "attribution": "Verified primary work", "status": "verified", "archive": "OpenITI catalogue"}
+      ],
+      "verificationStatus": "verified"
+    }
+  ]
+}
