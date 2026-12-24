@@ -5,10 +5,11 @@
 A trustworthy, offline-first, multilingual religious knowledge & research platform built with Flutter (native Android project + installable APK, scalable Web and iOS support).
 
 ## Download & Install (Android)
-- **Latest Release (v1.1.0):** [Download APK from GitHub Releases](https://github.com/syedsafwan-00/bayt-al-ilm/releases/latest)
-- **Direct APK Link:** https://github.com/syedsafwan-00/bayt-al-ilm/releases/download/v1.1.0/bayt-al-ilm-v1.1.0.apk
+- **Latest Release (v1.2.0):** [Download APK from GitHub Releases](https://github.com/syedsafwan-00/bayt-al-ilm/releases/latest)
+- **Direct APK Link:** https://github.com/syedsafwan-00/bayt-al-ilm/releases/download/v1.2.0/bayt-al-ilm-v1.2.0.apk
 
 ## Highlights
+- **BAYT AI — Autonomous Deep Research Engine:** Real multi-source iterative research agent (`backend/bayt_ai/` FastAPI + SQLite FTS5 RAG server AND direct on-device open-API mode!). Queries verbatim Tanzil Uthmani v1.1, Hadith, Quran.com v4, Internet Archive, Open Library, Crossref academic papers, Wikidata disambiguation & Wikipedia EN/AR REST — with live stage progress, follow-up session reuse, Markdown export, zero client-side API keys, and optional server-side LLM (`OpenAI`, `Gemini`, `Anthropic`, `Ollama`/vLLM) + `Tavily`/`Brave`/`Google Books`. See [backend/bayt_ai/README.md](backend/bayt_ai/README.md).
 - **Classic Mushaf Reader (604 Pages) & Study Mode:** Dual reading modes preserving exact reading position (`page`/`surah`/`ayah`). Classic Mushaf Mode shows pure verbatim Tanzil Uthmani Arabic only with RTL page-by-page navigation, Surah banners, Arabic-Indic verse markers, Juz/Hizb/Page navigation, full-screen distraction-free toggle, and page bookmarks. Study Mode adds independent toggles for Transliteration (6,236 ayahs), Arabic Root hints, 12 translations, Word-by-Word, and Tafsir.
 - **Intelligent Topic Research Engine (`Explore a Topic`):** Source-grounded research across 8 curated dossiers (Battle of Badr, Battle of Uhud, Treaty of Hudaybiyyah, Life of Prophet Muhammad ﷺ, Rightly Guided Caliphs, Compilation of the Quran, Islamic Jurisprudence, Hadith Preservation) + dynamic grounded retrieval for custom topics. 3 reading depths (`Quick Overview`, `Detailed Explanation`, `Deep Research`), 14 structured sections, live clickable Quranic verses, Hadith gradings, explicit separation of disputed reports, and multilingual/transliteration search.
 - **Non-Negotiable Authenticity Policy:** Verbatim **Tanzil Uthmani Quran v1.1** (CC BY 3.0 copyright block preserved intact), 37/37 automated validation checks, SHA-256 provenance manifest, 6 transparent verification statuses (`verified`, `reviewed`, `pending`, `disputed`, `unavailable`, `corrected`), in-app correction reporting & editorial audit trail.

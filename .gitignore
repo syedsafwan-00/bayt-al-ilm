@@ -46,3 +46,10 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Python backend runtime
+__pycache__/
+*.py[cod]
+*.db
+*.db-journal
+.env

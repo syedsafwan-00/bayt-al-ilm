@@ -1,13 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../models/provenance.dart';
 import '../providers/app_state.dart';
-import '../services/ai_research_service.dart';
+import '../services/content_repository.dart';
+import '../services/deep_research_service.dart';
 import '../theme/bayt_theme.dart';
 import '../widgets/bayt_patterns.dart';
+import 'classic_mushaf_screen.dart';
 import 'quran_reader_screen.dart';
 
 class BaytAiScreen extends StatefulWidget {
-  const BaytAiScreen({super.key});
+  final String? initialQuery;
+  const BaytAiScreen({super.key, this.initialQuery});
 
   @override
   State<BaytAiScreen> createState() => _BaytAiScreenState();
@@ -15,36 +21,178 @@ class BaytAiScreen extends StatefulWidget {
 
 class _BaytAiScreenState extends State<BaytAiScreen> {
   final TextEditingController _ctrl = TextEditingController();
-  final List<AiResearchResponse> _history = [];
+  final TextEditingController _followCtrl = TextEditingController();
+  DeepResearchDepth _depth = DeepResearchDepth.deep;
+  bool _running = false;
+  ResearchStage _stage = ResearchStage.idle;
+  String _stageMsg = '';
+  int _liveSourcesCount = 0;
+  String? _sessionId;
+  final List<DeepResearchReport> _reports = [];
+  String _backendUrl = '';
 
-  void _ask([String? preset]) {
-    final q = (preset ?? _ctrl.text).trim();
-    if (q.isEmpty) return;
-    final res = AiResearchService.answer(q, translationId: context.read<AppState>().quranTrans1);
-    setState(() {
-      _history.insert(0, res);
-      _ctrl.clear();
+  @override
+  void initState() {
+    super.initState();
+    DeepResearchService.getBackendUrl().then((u) {
+      if (mounted) setState(() => _backendUrl = u);
     });
+    if (widget.initialQuery != null && widget.initialQuery!.trim().isNotEmpty) {
+      _ctrl.text = widget.initialQuery!;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _startResearch(_ctrl.text));
+    }
+  }
+
+  Future<void> _startResearch(String query, {bool isFollowUp = false}) async {
+    final q = query.trim();
+    if (q.isEmpty || _running) return;
+    setState(() {
+      _running = true;
+      _stage = ResearchStage.understanding;
+      _stageMsg = 'Starting live research...';
+      _liveSourcesCount = isFollowUp && _reports.isNotEmpty ? _reports.first.bibliography.length : 0;
+    });
+
+    final prior = isFollowUp && _reports.isNotEmpty ? _reports.first.bibliography : const <ResearchSourceItem>[];
+    final stream = DeepResearchService.runResearch(
+      query: q,
+      depth: _depth,
+      sessionId: isFollowUp ? _sessionId : null,
+      priorSources: prior,
+      translationId: context.read<AppState>().quranTrans1,
+    );
+
+    await for (final ev in stream) {
+      if (!mounted) return;
+      setState(() {
+        _stage = ev.stage;
+        _stageMsg = ev.message;
+        _liveSourcesCount = ev.sourcesFound;
+        if (ev.report != null) {
+          _sessionId = ev.report!.sessionId;
+          _reports.insert(0, ev.report!);
+          if (isFollowUp) {
+            _followCtrl.clear();
+          } else {
+            _ctrl.clear();
+          }
+        }
+      });
+    }
+    if (mounted) setState(() => _running = false);
+  }
+
+  Future<void> _openBackendConfig() async {
+    final urlCtrl = TextEditingController(text: await DeepResearchService.getBackendUrl());
+    final tokCtrl = TextEditingController(text: await DeepResearchService.getBackendToken());
+    if (!mounted) return;
+    await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.fromLTRB(20, 4, 20, MediaQuery.viewInsetsOf(ctx).bottom + 24),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('BAYT AI Backend & Connectors', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 6),
+              const Text(
+                'SECURITY POLICY: Never paste OpenAI, Gemini, Anthropic, Tavily, or Brave API keys into this app. '
+                'Open connectors (Quran.com v4, Internet Archive, Open Library, Crossref, Wikidata, Wikipedia REST) run live with ZERO keys. '
+                'Optionally connect your own BAYT AI FastAPI server below for grounded LLM synthesis & Tavily/Brave web search.',
+                style: TextStyle(fontSize: 11.5, color: BaytColors.neutralGrey, height: 1.45),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: urlCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Server Backend URL (optional)',
+                  hintText: 'https://bayt-ai.yourdomain.org',
+                  isDense: true,
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: tokCtrl,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: 'Server Auth Token (optional)',
+                  hintText: 'Matches BAYT_AI_SERVER_TOKEN on server',
+                  isDense: true,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(
+                    onPressed: () async {
+                      await DeepResearchService.saveBackendConfig('', '');
+                      if (mounted) setState(() => _backendUrl = '');
+                      if (ctx.mounted) Navigator.pop(ctx);
+                    },
+                    child: const Text('Use Open APIs Only'),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    onPressed: () async {
+                      await DeepResearchService.saveBackendConfig(urlCtrl.text, tokCtrl.text);
+                      if (mounted) setState(() => _backendUrl = urlCtrl.text.trim());
+                      if (ctx.mounted) Navigator.pop(ctx);
+                    },
+                    child: const Text('Save'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    const allStages = [
+      ResearchStage.understanding,
+      ResearchStage.planning,
+      ResearchStage.searching,
+      ResearchStage.reading,
+      ResearchStage.comparing,
+      ResearchStage.verifying,
+      ResearchStage.preparing,
+    ];
+
     return Scaffold(
-      appBar: AppBar(title: const Text('BAYT AI — Research Assistant')),
+      appBar: AppBar(
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('BAYT AI — Deep Research', style: TextStyle(fontSize: 16)),
+            Text(
+              _backendUrl.isEmpty ? 'Open APIs + Evidence-Only Mode' : 'Connected Backend Mode',
+              style: const TextStyle(fontSize: 10.5, color: BaytColors.lightGold),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            tooltip: 'Backend & Connector Settings',
+            icon: const Icon(Icons.tune_rounded),
+            onPressed: _openBackendConfig,
+          ),
+        ],
+      ),
       body: Column(
         children: [
+          // Controls Header
           Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(12),
-            color: BaytColors.antiqueGold.withValues(alpha: 0.14),
-            child: const Text(
-              'Retrieval-First Safety Mode: Searches ONLY verified local records and cites every source. '
-              'Refuses to fabricate verses, Hadith, citations, or personal fatwas.',
-              style: TextStyle(fontSize: 11.5, height: 1.4),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            color: isDark ? BaytColors.forestSurface : BaytColors.parchment,
             child: Column(
               children: [
                 Row(
@@ -52,142 +200,331 @@ class _BaytAiScreenState extends State<BaytAiScreen> {
                     Expanded(
                       child: TextField(
                         controller: _ctrl,
-                        onSubmitted: (_) => _ask(),
+                        enabled: !_running,
+                        onSubmitted: (v) => _startResearch(v),
                         decoration: const InputDecoration(
-                          hintText: 'Ask about a verse (2:255), Hadith, scholar, or root...',
+                          hintText: 'Khalid ibn al-Walid, Battle of Badr, 17 Ramadan 2 AH...',
                           isDense: true,
+                          prefixIcon: Icon(Icons.travel_explore_rounded, size: 20),
                         ),
                       ),
                     ),
                     const SizedBox(width: 8),
-                    FilledButton.icon(
-                      onPressed: _ask,
-                      icon: const Icon(Icons.search_rounded, size: 18),
-                      label: const Text('Research'),
+                    FilledButton(
+                      onPressed: _running ? null : () => _startResearch(_ctrl.text),
+                      child: const Text('Research'),
                     ),
                   ],
                 ),
                 const SizedBox(height: 8),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: ['2:255', 'intention', 'mercy', 'Ibn Kathir', 'patience', 'ع-ل-م'].map((s) {
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 6),
-                        child: ActionChip(
-                          label: Text(s, style: const TextStyle(fontSize: 11.5)),
-                          onPressed: () => _ask(s),
-                        ),
-                      );
-                    }).toList(),
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: SegmentedButton<DeepResearchDepth>(
+                        segments: const [
+                          ButtonSegment(value: DeepResearchDepth.quick, label: Text('Quick', style: TextStyle(fontSize: 11.5))),
+                          ButtonSegment(value: DeepResearchDepth.detailed, label: Text('Detailed', style: TextStyle(fontSize: 11.5))),
+                          ButtonSegment(value: DeepResearchDepth.deep, label: Text('Deep', style: TextStyle(fontSize: 11.5))),
+                        ],
+                        selected: {_depth},
+                        onSelectionChanged: (s) => setState(() => _depth = s.first),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
-          Expanded(
-            child: _history.isEmpty
-                ? const Center(
-                    child: Padding(
-                      padding: EdgeInsets.all(32),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.auto_awesome_rounded, size: 42, color: BaytColors.antiqueGold),
-                          SizedBox(height: 12),
-                          Text('Ask a sourced research question', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                          SizedBox(height: 6),
-                          Text(
-                            'Every answer displays the exact retrieved Quranic verse, Hadith, scholar biography, or comparative archive reference with verification status.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 12.5, color: BaytColors.neutralGrey),
-                          ),
-                        ],
+
+          // Live Authentic Research Stage Indicator (ONLY shown during/after real run!)
+          if (_running || _stage == ResearchStage.complete)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: BaytColors.deepEmerald.withValues(alpha: 0.08),
+                border: Border(bottom: BorderSide(color: BaytColors.antiqueGold.withValues(alpha: 0.35))),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      if (_running)
+                        const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                      else
+                        const Icon(Icons.verified_rounded, size: 15, color: BaytColors.verified),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(_stageMsg, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis)),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: BaytColors.antiqueGold.withValues(alpha: 0.2)),
+                        child: Text('$_liveSourcesCount sources', style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700)),
                       ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: allStages.map((st) {
+                        final done = _stage == ResearchStage.complete || st.index < _stage.index;
+                        final active = st == _stage && _running;
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: Row(
+                            children: [
+                              Icon(
+                                done ? Icons.check_circle_rounded : (active ? Icons.radio_button_checked_rounded : Icons.circle_outlined),
+                                size: 12,
+                                color: done ? BaytColors.verified : (active ? BaytColors.antiqueGold : BaytColors.neutralGrey),
+                              ),
+                              const SizedBox(width: 3),
+                              Text(
+                                st.label.split(' ').first,
+                                style: TextStyle(fontSize: 10, fontWeight: active || done ? FontWeight.w700 : FontWeight.w400),
+                              ),
+                              if (st != allStages.last) const Text(' →', style: TextStyle(fontSize: 10, color: BaytColors.neutralGrey)),
+                            ],
+                          ),
+                        );
+                      }).toList(),
                     ),
+                  ),
+                ],
+              ),
+            ),
+
+          // Body
+          Expanded(
+            child: _reports.isEmpty
+                ? ListView(
+                    padding: const EdgeInsets.all(20),
+                    children: [
+                      const SizedBox(height: 16),
+                      const Icon(Icons.auto_awesome_rounded, size: 42, color: BaytColors.antiqueGold),
+                      const SizedBox(height: 12),
+                      const Text('Autonomous Multi-Source Deep Research', textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Queries real canonical Quran (Tanzil v1.1), Hadith, curated historical dossiers, Quran.com v4, '
+                        'Internet Archive, Open Library, Crossref academic papers, Wikidata disambiguation & Wikipedia REST — '
+                        'with zero fabricated progress or citations.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 12.5, color: BaytColors.neutralGrey, height: 1.5),
+                      ),
+                      const SizedBox(height: 18),
+                      const Text('Try Deep Research Queries:', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          'Khalid ibn al-Walid',
+                          'Battle of Badr',
+                          'Treaty of Hudaybiyyah',
+                          'Compilation of the Quran',
+                          'Imam al-Bukhari',
+                          'History of the Umayyad Caliphate',
+                          '17 Ramadan 2 AH',
+                          'Umar',
+                        ].map((q) => ActionChip(label: Text(q, style: const TextStyle(fontSize: 11.5)), onPressed: () => _startResearch(q))).toList(),
+                      ),
+                    ],
                   )
                 : ListView.builder(
                     padding: const EdgeInsets.all(12),
-                    itemCount: _history.length,
-                    itemBuilder: (ctx, i) {
-                      final r = _history[i];
-                      return Card(
-                        margin: const EdgeInsets.only(bottom: 14),
-                        child: Padding(
-                          padding: const EdgeInsets.all(14),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Query: "${r.query}"', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: BaytColors.antiqueGold)),
-                              const SizedBox(height: 8),
-                              Text(r.summary, style: const TextStyle(fontSize: 13.5, height: 1.5)),
-                              if (r.citedSources.isNotEmpty) ...[
-                                const Divider(height: 20),
-                                const Text('Retrieved Cited Sources:', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5)),
-                                const SizedBox(height: 6),
-                                ...r.citedSources.map((hit) => Container(
-                                      margin: const EdgeInsets.only(bottom: 8),
-                                      padding: const EdgeInsets.all(10),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        border: Border.all(color: BaytColors.borderLight),
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Expanded(child: Text('${hit.domain} • ${hit.title}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5))),
-                                              StatusBadge(status: hit.status, compact: true),
-                                            ],
-                                          ),
-                                          if (hit.originalText.isNotEmpty) ...[
-                                            const SizedBox(height: 5),
-                                            Text(
-                                              hit.originalText,
-                                              maxLines: 3,
-                                              overflow: TextOverflow.ellipsis,
-                                              textDirection: TextDirection.rtl,
-                                              style: const TextStyle(fontFamily: 'Amiri', fontSize: 17),
-                                            ),
-                                          ],
-                                          if (hit.translation.isNotEmpty) ...[
-                                            const SizedBox(height: 4),
-                                            Text(hit.translation, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12)),
-                                          ],
-                                          const SizedBox(height: 4),
-                                          Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Expanded(child: Text('${hit.reference} • ${hit.sourceLabel}', style: const TextStyle(fontSize: 10, color: BaytColors.neutralGrey))),
-                                              if (hit.surah != null)
-                                                TextButton(
-                                                  style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
-                                                  onPressed: () => Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                      builder: (_) => QuranReaderScreen(surahNumber: hit.surah!, initialAyah: hit.ayah ?? 1),
-                                                    ),
-                                                  ),
-                                                  child: const Text('Open', style: TextStyle(fontSize: 11)),
-                                                ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    )),
-                              ],
-                              const SizedBox(height: 6),
-                              Text(r.disclaimer, style: const TextStyle(fontSize: 10, color: BaytColors.neutralGrey, fontStyle: FontStyle.italic)),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
+                    itemCount: _reports.length,
+                    itemBuilder: (_, idx) => _ReportCard(
+                      report: _reports[idx],
+                      onQuickQuery: (q) => _startResearch(q, isFollowUp: true),
+                    ),
                   ),
           ),
+
+          // Follow-up Bar inside Active Session
+          if (_reports.isNotEmpty)
+            Container(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+              decoration: BoxDecoration(
+                color: isDark ? BaytColors.forestSurface : Colors.white,
+                border: Border(top: BorderSide(color: BaytColors.antiqueGold.withValues(alpha: 0.35))),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _followCtrl,
+                      enabled: !_running,
+                      onSubmitted: (v) => _startResearch(v, isFollowUp: true),
+                      decoration: const InputDecoration(
+                        hintText: 'Ask follow-up (reuses session sources)...',
+                        isDense: true,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton.tonal(
+                    onPressed: _running ? null : () => _startResearch(_followCtrl.text, isFollowUp: true),
+                    child: const Text('Follow up'),
+                  ),
+                ],
+              ),
+            ),
         ],
+      ),
+    );
+  }
+}
+
+class _ReportCard extends StatelessWidget {
+  final DeepResearchReport report;
+  final ValueChanged<String> onQuickQuery;
+  const _ReportCard({required this.report, required this.onQuickQuery});
+
+  @override
+  Widget build(BuildContext context) {
+    final state = context.watch<AppState>();
+    final repo = ContentRepository.instance;
+    final saved = state.isBookmarked('deep_research', report.sessionId);
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 14),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(report.query, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700)),
+                      Text(
+                        '${report.depth} • ${report.bibliography.length} sources • ${report.independentGroups} groups • ${(report.durationMs / 1000).toStringAsFixed(1)}s',
+                        style: const TextStyle(fontSize: 11, color: BaytColors.neutralGrey),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Save Research',
+                  icon: Icon(saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, color: saved ? BaytColors.antiqueGold : null),
+                  onPressed: () => state.toggleBookmark(
+                    itemType: 'deep_research',
+                    itemRef: report.sessionId,
+                    title: 'Research: ${report.query}',
+                    snippet: '${report.bibliography.length} sources (${report.corroborationLevel})',
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Export Markdown Report',
+                  icon: const Icon(Icons.share_outlined),
+                  onPressed: () => Share.share(report.toMarkdown(), subject: 'BAYT AI Research: ${report.query}'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                StatusBadge(status: report.bibliography.isNotEmpty ? ContentStatus.reviewed : ContentStatus.unavailable, compact: true),
+                Chip(visualDensity: VisualDensity.compact, label: Text(report.corroborationLevel, style: const TextStyle(fontSize: 10))),
+                Chip(visualDensity: VisualDensity.compact, label: Text(report.synthesisMode, style: const TextStyle(fontSize: 10))),
+              ],
+            ),
+            if (report.isAmbiguous) ...[
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.all(9),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: BaytColors.pending.withValues(alpha: 0.14)),
+                child: Text(
+                  'Ambiguous query — multiple entities matched: ${report.disambiguationOptions.take(4).join(" • ")}',
+                  style: const TextStyle(fontSize: 11.5),
+                ),
+              ),
+            ],
+            const Divider(height: 18),
+
+            // Report Sections
+            ...report.sections.entries.map((e) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(e.key, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: BaytColors.antiqueGold)),
+                      const SizedBox(height: 3),
+                      SelectableText(e.value, style: const TextStyle(fontSize: 12.5, height: 1.5)),
+                    ],
+                  ),
+                )),
+
+            // Verified Quran quick jump chips
+            if (report.verifiedQuranRefs.isNotEmpty) ...[
+              const Text('Verified Quran Links (Tanzil v1.1)', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5)),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: report.verifiedQuranRefs.map((ref) {
+                  final parts = ref.split(':');
+                  final s = int.tryParse(parts[0]) ?? 1;
+                  final a = parts.length > 1 ? (int.tryParse(parts[1]) ?? 1) : 1;
+                  return ActionChip(
+                    visualDensity: VisualDensity.compact,
+                    label: Text('Quran $ref', style: const TextStyle(fontSize: 11)),
+                    onPressed: () {
+                      final pg = repo.pageForAyah(s, a);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => state.quranMode == 'mushaf' ? ClassicMushafScreen(initialPage: pg) : QuranReaderScreen(surahNumber: s, initialAyah: a)));
+                    },
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 8),
+            ],
+
+            // Expandable Source List & Connector Outcomes
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text('Retrieved Sources & Citations (${report.bibliography.length})', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
+              children: report.bibliography.map((s) => ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text('[${s.index}] ${s.title}', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600)),
+                    subtitle: Text('${s.sourceType} • ${s.author} (${s.year})\n${s.licenseNote}', style: const TextStyle(fontSize: 10.5)),
+                    trailing: s.url.isNotEmpty
+                        ? IconButton(
+                            icon: const Icon(Icons.open_in_new_rounded, size: 17),
+                            onPressed: () => launchUrl(Uri.parse(s.url), mode: LaunchMode.externalApplication),
+                          )
+                        : StatusBadge(status: ContentStatus.fromString(s.verificationStatus), compact: true),
+                  )).toList(),
+            ),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: const Text('Connector Transparency Log', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12.5)),
+              children: report.connectorOutcomes.entries
+                  .map((e) => Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 2),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(e.key, style: const TextStyle(fontSize: 11, fontFamily: 'monospace')),
+                            Flexible(child: Text(e.value, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10.5, color: BaytColors.neutralGrey))),
+                          ],
+                        ),
+                      ))
+                  .toList(),
+            ),
+            const SizedBox(height: 6),
+            Text(report.disclaimer, style: const TextStyle(fontSize: 10, color: BaytColors.neutralGrey, fontStyle: FontStyle.italic)),
+          ],
+        ),
       ),
     );
   }

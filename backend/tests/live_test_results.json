@@ -1,0 +1,261 @@
+{
+  "results": [
+    {
+      "query": "Khalid ibn al-Walid",
+      "depth": "deep",
+      "sources": 28,
+      "sourceGroups": 7,
+      "primary": 7,
+      "academic": 5,
+      "verifiedQuranRefs": [
+        "56:65",
+        "74:11",
+        "2:138",
+        "47:6",
+        "37:3"
+      ],
+      "ambiguous": false,
+      "corroboration": "multi_source_strong",
+      "durationMs": 7516,
+      "synthesisMode": "evidence_only (no_llm_key)",
+      "connectors": {
+        "local_canonical": "ok (2)",
+        "quran_com_v4": "ok (5)",
+        "wikipedia_rest": "ok (3)",
+        "internet_archive": "ok (6)",
+        "openlibrary": "ok (3)",
+        "crossref": "ok (5)",
+        "wikidata": "ok (4)",
+        "tavily_web": "missing_credentials",
+        "brave_web": "missing_credentials",
+        "google_books": "missing_credentials"
+      }
+    },
+    {
+      "query": "Battle of Badr",
+      "depth": "deep",
+      "sources": 28,
+      "sourceGroups": 8,
+      "primary": 6,
+      "academic": 5,
+      "verifiedQuranRefs": [
+        "3:123",
+        "8:5",
+        "8:9",
+        "8:11",
+        "8:41",
+        "8:67",
+        "3:13",
+        "8:44",
+        "3:165"
+      ],
+      "ambiguous": false,
+      "corroboration": "multi_source_strong",
+      "durationMs": 4226,
+      "synthesisMode": "evidence_only (no_llm_key)",
+      "connectors": {
+        "local_canonical": "ok (2)",
+        "quran_com_v4": "ok (5)",
+        "wikipedia_rest": "ok (3)",
+        "internet_archive": "ok (6)",
+        "openlibrary": "ok (3)",
+        "crossref": "ok (5)",
+        "wikidata": "ok (3)",
+        "tavily_web": "missing_credentials",
+        "brave_web": "missing_credentials",
+        "google_books": "missing_credentials"
+      }
+    },
+    {
+      "query": "Treaty of Hudaybiyyah",
+      "depth": "deep",
+      "sources": 17,
+      "sourceGroups": 6,
+      "primary": 3,
+      "academic": 5,
+      "verifiedQuranRefs": [
+        "48:1",
+        "48:10",
+        "48:18",
+        "48:24",
+        "9:4",
+        "8:56",
+        "9:8"
+      ],
+      "ambiguous": false,
+      "corroboration": "multi_source_strong",
+      "durationMs": 6008,
+      "synthesisMode": "evidence_only (no_llm_key)",
+      "connectors": {
+        "local_canonical": "ok (1)",
+        "quran_com_v4": "ok (3)",
+        "wikipedia_rest": "ok (1)",
+        "internet_archive": "ok (6)",
+        "openlibrary": "ok (0)",
+        "crossref": "ok (5)",
+        "wikidata": "ok (1)",
+        "tavily_web": "missing_credentials",
+        "brave_web": "missing_credentials",
+        "google_books": "missing_credentials"
+      }
+    },
+    {
+      "query": "Compilation of the Quran",
+      "depth": "deep",
+      "sources": 20,
+      "sourceGroups": 6,
+      "primary": 4,
+      "academic": 5,
+      "verifiedQuranRefs": [
+        "15:9",
+        "75:17",
+        "25:32",
+        "38:1",
+        "72:28",
+        "36:2",
+        "15:91"
+      ],
+      "ambiguous": false,
+      "corroboration": "multi_source_strong",
+      "durationMs": 3383,
+      "synthesisMode": "evidence_only (no_llm_key)",
+      "connectors": {
+        "local_canonical": "ok (1)",
+        "quran_com_v4": "ok (4)",
+        "wikipedia_rest": "ok (0)",
+        "internet_archive": "ok (6)",
+        "openlibrary": "ok (3)",
+        "crossref": "ok (5)",
+        "wikidata": "ok (0)",
+        "tavily_web": "missing_credentials",
+        "brave_web": "missing_credentials",
+        "google_books": "missing_credentials"
+      }
+    },
+    {
+      "query": "Imam al-Bukhari",
+      "depth": "deep",
+      "sources": 24,
+      "sourceGroups": 6,
+      "primary": 4,
+      "academic": 5,
+      "verifiedQuranRefs": [
+        "2:124",
+        "17:71",
+        "7:204",
+        "21:73"
+      ],
+      "ambiguous": true,
+      "corroboration": "multi_source_strong",
+      "durationMs": 3489,
+      "synthesisMode": "evidence_only (no_llm_key)",
+      "connectors": {
+        "local_canonical": "ok (0)",
+        "quran_com_v4": "ok (4)",
+        "wikipedia_rest": "ok (2)",
+        "internet_archive": "ok (6)",
+        "openlibrary": "ok (3)",
+        "crossref": "ok (5)",
+        "wikidata": "ok (4)",
+        "tavily_web": "missing_credentials",
+        "brave_web": "missing_credentials",
+        "google_books": "missing_credentials"
+      }
+    },
+    {
+      "query": "History of the Umayyad Caliphate",
+      "depth": "deep",
+      "sources": 20,
+      "sourceGroups": 5,
+      "primary": 5,
+      "academic": 5,
+      "verifiedQuranRefs": [
+        "79:15",
+        "40:78",
+        "43:8",
+        "23:44",
+        "29:38"
+      ],
+      "ambiguous": false,
+      "corroboration": "multi_source_strong",
+      "durationMs": 4384,
+      "synthesisMode": "evidence_only (no_llm_key)",
+      "connectors": {
+        "local_canonical": "ok (0)",
+        "quran_com_v4": "ok (5)",
+        "wikipedia_rest": "ok (0)",
+        "internet_archive": "ok (6)",
+        "openlibrary": "ok (3)",
+        "crossref": "ok (5)",
+        "wikidata": "ok (0)",
+        "tavily_web": "missing_credentials",
+        "brave_web": "missing_credentials",
+        "google_books": "missing_credentials"
+      }
+    },
+    {
+      "query": "17 Ramadan 2 AH",
+      "depth": "detailed",
+      "sources": 17,
+      "sourceGroups": 5,
+      "primary": 9,
+      "academic": 3,
+      "verifiedQuranRefs": [
+        "13:35",
+        "16:30",
+        "9:4",
+        "92:17",
+        "77:41"
+      ],
+      "ambiguous": false,
+      "corroboration": "multi_source_strong",
+      "durationMs": 5733,
+      "synthesisMode": "evidence_only (no_llm_key)",
+      "connectors": {
+        "local_canonical": "ok (4)",
+        "quran_com_v4": "ok (5)",
+        "wikipedia_rest": "ok (0)",
+        "internet_archive": "ok (4)",
+        "openlibrary": "ok (1)",
+        "crossref": "ok (3)",
+        "wikidata": "ok (0)"
+      }
+    },
+    {
+      "query": "Umar",
+      "depth": "deep",
+      "sources": 26,
+      "sourceGroups": 6,
+      "primary": 4,
+      "academic": 5,
+      "verifiedQuranRefs": [
+        "42:38",
+        "9:100",
+        "48:29"
+      ],
+      "ambiguous": true,
+      "corroboration": "multi_source_strong",
+      "durationMs": 5921,
+      "synthesisMode": "evidence_only (no_llm_key)",
+      "connectors": {
+        "local_canonical": "ok (5)",
+        "quran_com_v4": "ok (0)",
+        "wikipedia_rest": "ok (3)",
+        "internet_archive": "ok (6)",
+        "openlibrary": "ok (3)",
+        "crossref": "ok (5)",
+        "wikidata": "ok (4)",
+        "tavily_web": "missing_credentials",
+        "brave_web": "missing_credentials",
+        "google_books": "missing_credentials"
+      }
+    }
+  ],
+  "metrics": {
+    "totalResearchCalls": 9,
+    "totalConnectorCalls": 84,
+    "totalSourcesRetrieved": 208,
+    "estimatedLlmTokens": 0,
+    "avgDurationMs": 5060.0
+  }
+}
