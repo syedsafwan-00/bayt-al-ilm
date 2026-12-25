@@ -7,6 +7,7 @@ import '../providers/app_state.dart';
 import '../services/content_repository.dart';
 import '../services/deep_research_service.dart';
 import '../theme/bayt_theme.dart';
+import '../widgets/bayt_icon.dart';
 import '../widgets/bayt_patterns.dart';
 import 'classic_mushaf_screen.dart';
 import 'quran_reader_screen.dart';
@@ -304,31 +305,29 @@ class _BaytAiScreenState extends State<BaytAiScreen> {
                       const SizedBox(height: 16),
                       const Icon(Icons.auto_awesome_rounded, size: 42, color: BaytColors.antiqueGold),
                       const SizedBox(height: 12),
-                      const Text('Autonomous Multi-Source Deep Research', textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                      const Text('Islamic Knowledge & Research Engine', textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                       const SizedBox(height: 6),
                       const Text(
-                        'Queries real canonical Quran (Tanzil v1.1), Hadith, curated historical dossiers, Quran.com v4, '
-                        'Internet Archive, Open Library, Crossref academic papers, Wikidata disambiguation & Wikipedia REST — '
-                        'with zero fabricated progress or citations.',
+                        'Strict Islamic source priority: Qur\'an (Tanzil v1.1) → Authentic Hadith → Classical Tafsir (Ibn Kathir, al-Tabari, al-Qurtubi) → Classical Scholarship → Islamic History → Filtered Academic Research. '
+                        'Wikipedia is excluded as authority; Biblical sources are excluded unless explicitly comparative.',
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 12.5, color: BaytColors.neutralGrey, height: 1.5),
                       ),
                       const SizedBox(height: 18),
-                      const Text('Try Deep Research Queries:', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                      const Text('Try Verified Islamic Research Queries:', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
                       const SizedBox(height: 8),
                       Wrap(
                         alignment: WrapAlignment.center,
                         spacing: 6,
                         runSpacing: 6,
                         children: [
-                          'Khalid ibn al-Walid',
-                          'Battle of Badr',
-                          'Treaty of Hudaybiyyah',
-                          'Compilation of the Quran',
-                          'Imam al-Bukhari',
-                          'History of the Umayyad Caliphate',
-                          '17 Ramadan 2 AH',
-                          'Umar',
+                          'Who was Prophet Adam (AS)?',
+                          'Who was Prophet Ibrahim (AS)?',
+                          'Explain the Battle of Badr',
+                          'Who was Khalid ibn al-Walid?',
+                          'Explain Surah Al-Kahf with Tafsir',
+                          'Difference between Sahih and Hasan Hadith',
+                          "Hanafi vs Shafi'i Asr prayer",
                         ].map((q) => ActionChip(label: Text(q, style: const TextStyle(fontSize: 11.5)), onPressed: () => _startResearch(q))).toList(),
                       ),
                     ],
@@ -433,9 +432,10 @@ class _ReportCard extends StatelessWidget {
               spacing: 6,
               runSpacing: 4,
               children: [
-                StatusBadge(status: report.bibliography.isNotEmpty ? ContentStatus.reviewed : ContentStatus.unavailable, compact: true),
+                StatusBadge(status: report.bibliography.isNotEmpty ? ContentStatus.verified : ContentStatus.unavailable, compact: true),
+                Chip(visualDensity: VisualDensity.compact, label: Text('Type: ${report.queryType.toUpperCase()}', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700))),
                 Chip(visualDensity: VisualDensity.compact, label: Text(report.corroborationLevel, style: const TextStyle(fontSize: 10))),
-                Chip(visualDensity: VisualDensity.compact, label: Text(report.synthesisMode, style: const TextStyle(fontSize: 10))),
+                const Chip(visualDensity: VisualDensity.compact, label: Text('No Wikipedia / No Bible', style: TextStyle(fontSize: 10))),
               ],
             ),
             if (report.isAmbiguous) ...[
@@ -466,7 +466,7 @@ class _ReportCard extends StatelessWidget {
 
             // Verified Quran quick jump chips
             if (report.verifiedQuranRefs.isNotEmpty) ...[
-              const Text('Verified Quran Links (Tanzil v1.1)', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5)),
+              const Text("Verified Qur'an Links (Tanzil v1.1)", style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5)),
               const SizedBox(height: 6),
               Wrap(
                 spacing: 6,
@@ -477,7 +477,7 @@ class _ReportCard extends StatelessWidget {
                   final a = parts.length > 1 ? (int.tryParse(parts[1]) ?? 1) : 1;
                   return ActionChip(
                     visualDensity: VisualDensity.compact,
-                    label: Text('Quran $ref', style: const TextStyle(fontSize: 11)),
+                    label: Text("Qur'an $ref", style: const TextStyle(fontSize: 11)),
                     onPressed: () {
                       final pg = repo.pageForAyah(s, a);
                       Navigator.push(context, MaterialPageRoute(builder: (_) => state.quranMode == 'mushaf' ? ClassicMushafScreen(initialPage: pg) : QuranReaderScreen(surahNumber: s, initialAyah: a)));
@@ -485,25 +485,102 @@ class _ReportCard extends StatelessWidget {
                   );
                 }).toList(),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
             ],
 
-            // Expandable Source List & Connector Outcomes
-            ExpansionTile(
-              tilePadding: EdgeInsets.zero,
-              title: Text('Retrieved Sources & Citations (${report.bibliography.length})', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
-              children: report.bibliography.map((s) => ListTile(
-                    dense: true,
-                    contentPadding: EdgeInsets.zero,
-                    title: Text('[${s.index}] ${s.title}', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600)),
-                    subtitle: Text('${s.sourceType} • ${s.author} (${s.year})\n${s.licenseNote}', style: const TextStyle(fontSize: 10.5)),
-                    trailing: s.url.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.open_in_new_rounded, size: 17),
-                            onPressed: () => launchUrl(Uri.parse(s.url), mode: LaunchMode.externalApplication),
-                          )
-                        : StatusBadge(status: ContentStatus.fromString(s.verificationStatus), compact: true),
-                  )).toList(),
+            // DEDICATED RESEARCH SOURCE TRANSPARENCY PANEL
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: BaytColors.antiqueGold.withValues(alpha: 0.45)),
+                color: BaytColors.deepEmerald.withValues(alpha: 0.05),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const BaytIcon(Icons.verified_rounded, size: 17, color: BaytColors.verified),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          'Sources & Transparency Panel (${report.bibliography.length})',
+                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Ordered by Islamic authority: Primary Qur\'an → Hadith → Classical Tafsir → Classical Scholarship → Islamic History → Academic Research.',
+                    style: TextStyle(fontSize: 10.5, color: BaytColors.neutralGrey),
+                  ),
+                  const SizedBox(height: 6),
+                  if (report.bibliography.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 6),
+                      child: Text(DeepResearchService.insufficientEvidenceMessage, style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic)),
+                    )
+                  else
+                    ...report.bibliography.map((s) {
+                      final badgeColor = _sourceLabelColor(s.sourceLabel);
+                      return ExpansionTile(
+                        tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+                        childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
+                        title: Text('[${s.index}] ${s.title}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                        subtitle: Padding(
+                          padding: const EdgeInsets.only(top: 3),
+                          child: Wrap(
+                            spacing: 5,
+                            runSpacing: 3,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(5),
+                                  color: badgeColor.withValues(alpha: 0.16),
+                                  border: Border.all(color: badgeColor.withValues(alpha: 0.5)),
+                                ),
+                                child: Text(s.sourceLabel, style: TextStyle(fontSize: 9, fontWeight: FontWeight.w800, color: badgeColor)),
+                              ),
+                              Text('${s.sourceCategory} • ${s.author}', style: const TextStyle(fontSize: 10.5, color: BaytColors.neutralGrey)),
+                            ],
+                          ),
+                        ),
+                        children: [
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (s.reference.isNotEmpty)
+                                  Text('Reference: ${s.reference}', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+                                if (s.grading != null && s.grading!.isNotEmpty)
+                                  Text('Authenticity Grading: ${s.grading}', style: const TextStyle(fontSize: 11, color: BaytColors.verified, fontWeight: FontWeight.w600)),
+                                Text('Status: ${s.verificationStatus} • Licence: ${s.licenseNote}', style: const TextStyle(fontSize: 10.5, color: BaytColors.neutralGrey)),
+                                const SizedBox(height: 6),
+                                if (s.excerpt.isNotEmpty)
+                                  SelectableText(s.excerpt, style: const TextStyle(fontSize: 11.5, height: 1.45)),
+                                if (s.url.isNotEmpty)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 6),
+                                    child: TextButton.icon(
+                                      style: TextButton.styleFrom(padding: EdgeInsets.zero, visualDensity: VisualDensity.compact),
+                                      icon: const BaytIcon(Icons.open_in_new_rounded, size: 15, color: BaytColors.antiqueGold),
+                                      label: const Text('Open Original Source', style: TextStyle(fontSize: 11.5)),
+                                      onPressed: () => launchUrl(Uri.parse(s.url), mode: LaunchMode.externalApplication),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      );
+                    }),
+                ],
+              ),
             ),
             ExpansionTile(
               tilePadding: EdgeInsets.zero,
@@ -527,5 +604,24 @@ class _ReportCard extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+Color _sourceLabelColor(String label) {
+  switch (label) {
+    case IslamicSourceLabels.primary:
+      return BaytColors.verified;
+    case IslamicSourceLabels.hadith:
+      return const Color(0xFF156E66);
+    case IslamicSourceLabels.tafsir:
+      return BaytColors.reviewed;
+    case IslamicSourceLabels.historical:
+      return BaytColors.antiqueGold;
+    case IslamicSourceLabels.academic:
+      return const Color(0xFF4C5E8C);
+    case IslamicSourceLabels.disputed:
+      return BaytColors.disputed;
+    default:
+      return BaytColors.neutralGrey;
   }
 }

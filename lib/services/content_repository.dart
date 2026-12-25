@@ -45,6 +45,7 @@ class ContentRepository {
   List<HistoricalEventItem> historicalEvents = [];
   List<BookRecord> booksCatalog = [];
   Map<String, AsbabNuzulEntry> asbabNuzul = {};
+  List<Map<String, dynamic>> islamicQaTopics = [];
   int failedSourceRetrievals = 0;
 
   List<TranslationEditionMeta> translationCatalog = [];
@@ -236,6 +237,13 @@ class ContentRepository {
     asbabNuzul = {
       for (final e in anMap.entries) e.key: AsbabNuzulEntry.fromJson(e.value as Map<String, dynamic>),
     };
+
+    try {
+      final qaJson = jsonDecode(await rootBundle.loadString('assets/data/islamic_qa_knowledge.json')) as Map<String, dynamic>;
+      islamicQaTopics = ((qaJson['topics'] as List?) ?? []).whereType<Map<String, dynamic>>().toList();
+    } catch (_) {
+      islamicQaTopics = [];
+    }
 
     // Load any admin-added local verified records from SQLite kv_cache
     final customBooks = await DbService.instance.getCache('admin_custom_books');

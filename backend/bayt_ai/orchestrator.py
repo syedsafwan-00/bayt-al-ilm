@@ -1,6 +1,9 @@
 """
-BAYT AI — Iterative Multi-Stage Autonomous Deep Research Orchestrator.
-Emits REAL stage events only as each stage executes — zero fake progress or counts.
+BAYT AI — Verified Islamic Knowledge Research Orchestrator (RAG).
+- Classifies query: religious | biographical | historical | comparative.
+- Prioritises Qur'an -> Hadith -> Classical Tafsir -> Classical Scholarship -> Islamic History -> Academic Research.
+- Excludes Wikipedia & Biblical sources from Islamic answers (only comparative mode permits explicit comparison).
+- Fetches live Tafsir Ibn Kathir for verified matched ayahs.
 """
 
 from __future__ import annotations
@@ -12,6 +15,9 @@ from typing import Any, Iterator
 
 from .connectors import (
     LocalCanonicalStore,
+    classify_query,
+    fetch_live_tafsir,
+    is_blocked_for_islamic_mode,
     search_brave_web,
     search_crossref,
     search_google_books,
@@ -19,8 +25,6 @@ from .connectors import (
     search_openlibrary,
     search_quran_com,
     search_tavily_web,
-    search_wikidata_disambiguation,
-    search_wikipedia_rest,
 )
 from .db import ResearchDB
 from .llm_provider import synthesize_report
@@ -36,26 +40,41 @@ def get_local_store() -> LocalCanonicalStore:
     return _local_store
 
 
-def _plan_sub_questions(query: str, depth: str) -> list[str]:
+def _plan_sub_questions(query: str, depth: str, query_type: str) -> list[str]:
     q = query.strip()
-    base = [f"Primary Quranic/Hadith evidence related to {q}"]
+    if query_type == "comparative":
+        return [
+            f"Primary Islamic textual position (Qur'an & authentic Hadith) on {q}",
+            f"Recognised classical Tafsir & scholarly views on {q}",
+            f"Clearly separated comparative religious texts & academic context on {q}",
+        ]
+    base = [
+        f"Primary Qur'anic verses & authentic Hadith references regarding {q}",
+        f"Recognised classical Tafsir (Ibn Kathir, al-Tabari, al-Qurtubi) on {q}",
+    ]
     if depth in ("detailed", "deep"):
-        base.append(f"Historical context and classical sources on {q}")
-        base.append(f"Modern academic scholarship on {q}")
+        base.append(f"Classical Islamic scholarship, biographies & historical chronicles on {q}")
     if depth == "deep":
-        base.append(f"Conflicting reports, exact dates, or disambiguation for {q}")
+        base.append(f"Distinguish established Islamic facts from Isra'iliyyat, weak narrations, or disputed reports on {q}")
     return base
 
 
-def _dedupe_sources(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    seen = set()
+def _dedupe_and_sort_sources(items: list[dict[str, Any]], query_type: str) -> list[dict[str, Any]]:
+    seen_ids = set()
+    seen_refs = set()
     out = []
     for it in items:
-        key = it.get("id") or it.get("url") or it.get("title")
-        if key in seen:
+        if is_blocked_for_islamic_mode(it.get("title", ""), it.get("url", ""), it.get("excerpt", ""), query_type):
             continue
-        seen.add(key)
+        key = it.get("id") or it.get("url") or it.get("title")
+        ref_norm = (it.get("reference") or "").strip().lower()
+        if key in seen_ids or (ref_norm and ref_norm.startswith(("qur'an ", "quran ")) and ref_norm in seen_refs):
+            continue
+        seen_ids.add(key)
+        if ref_norm:
+            seen_refs.add(ref_norm)
         out.append(it)
+    out.sort(key=lambda x: x.get("priorityRank", 9))
     return out
 
 
@@ -67,7 +86,6 @@ def run_deep_research_stream(
     session_id: str | None = None,
     followup_context: str = "",
 ) -> Iterator[dict[str, Any]]:
-    """Generator yielding real live progress events and ending with event='complete'."""
     t0 = time.time()
     sid = session_id or f"res_{uuid.uuid4().hex[:10]}"
     depth = depth if depth in ("quick", "detailed", "deep") else "detailed"
@@ -77,37 +95,35 @@ def run_deep_research_stream(
     def emit(stage: str, message: str, **extra: Any) -> dict[str, Any]:
         return {"event": "progress", "sessionId": sid, "stage": stage, "message": message, **extra}
 
-    # STAGE 1: Understanding query
-    yield emit("understanding_query", f'Analysing subject & script for "{query}"...')
-    has_arabic = any("\u0600" <= ch <= "\u06FF" for ch in query)
-    wiki_lang = "ar" if has_arabic else "en"
+    # STAGE 1: Classify query
+    query_type = classify_query(query)
+    yield emit("understanding_query", f'Classified "{query}" as [{query_type.upper()}] query (Wikipedia excluded; Biblical sources {"allowed for comparison" if query_type == "comparative" else "blocked"}).')
 
-    # STAGE 2: Planning research
-    sub_qs = _plan_sub_questions(query, depth)
-    yield emit("planning_research", f"Planned {len(sub_qs)} research sub-question(s) at '{depth}' depth.", subQuestions=sub_qs)
+    # STAGE 2: Plan Islamic source retrieval
+    sub_qs = _plan_sub_questions(query, depth, query_type)
+    yield emit("planning_research", f"Planned {len(sub_qs)} Islamic source-priority research step(s).", subQuestions=sub_qs)
 
-    # Reuse prior sources inside follow-up sessions
     prior_sources = db.get_session_sources(sid) if session_id else []
     all_sources: list[dict[str, Any]] = list(prior_sources)
-    connector_outcomes: dict[str, str] = {}
+    connector_outcomes: dict[str, str] = {
+        "wikipedia_rest": "disabled_by_policy (not an Islamic authority)",
+    }
 
-    # STAGE 3: Searching multiple independent sources (real concurrent HTTP + local DB)
-    yield emit("searching_sources", "Querying canonical local DB, Quran.com, Archives, Open Library, Crossref & Wikidata...", sourcesFound=len(all_sources))
+    # STAGE 3: Search Islamic primary sources first, then filtered scholarly/academic archives
+    yield emit("searching_sources", "Searching local canonical Qur'an, Hadith, Tafsir, Dossiers, Personalities & Quran.com v4...", sourcesFound=len(all_sources))
 
     tasks: dict[str, Any] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         tasks["local_canonical"] = pool.submit(local_store.search, query)
         tasks["quran_com_v4"] = pool.submit(search_quran_com, query, local_store, 3 if depth == "quick" else 5)
-        tasks["wikipedia_rest"] = pool.submit(search_wikipedia_rest, query, wiki_lang, 2 if depth == "quick" else 3)
         if depth in ("detailed", "deep"):
-            tasks["internet_archive"] = pool.submit(search_internet_archive, query, 4 if depth == "detailed" else 6)
-            tasks["openlibrary"] = pool.submit(search_openlibrary, query, 3)
-            tasks["crossref"] = pool.submit(search_crossref, query, 3 if depth == "detailed" else 5)
-            tasks["wikidata"] = pool.submit(search_wikidata_disambiguation, query, 4)
+            tasks["internet_archive"] = pool.submit(search_internet_archive, query, query_type, 3 if depth == "detailed" else 4)
+            tasks["openlibrary"] = pool.submit(search_openlibrary, query, query_type, 2)
+            tasks["crossref"] = pool.submit(search_crossref, query, query_type, 3 if depth == "detailed" else 4)
         if depth == "deep":
-            tasks["tavily_web"] = pool.submit(search_tavily_web, query, 5)
-            tasks["brave_web"] = pool.submit(search_brave_web, query, 5)
-            tasks["google_books"] = pool.submit(search_google_books, query, 4)
+            tasks["tavily_web"] = pool.submit(search_tavily_web, query, query_type, 4)
+            tasks["brave_web"] = pool.submit(search_brave_web, query, query_type, 4)
+            tasks["google_books"] = pool.submit(search_google_books, query, query_type, 3)
 
         for name, fut in tasks.items():
             connector_calls += 1
@@ -124,11 +140,13 @@ def run_deep_research_stream(
                 connector_outcomes[name] = f"error: {exc}"
 
     # Check ingested RAG document chunks
-    rag_chunks = db.search_chunks(query, limit=4)
-    for ch in rag_chunks:
+    for ch in db.search_chunks(query, limit=4):
         all_sources.append({
             "id": f"rag_{ch['id']}",
-            "sourceType": "Ingested Document",
+            "sourceType": "Ingested Islamic Document",
+            "sourceCategory": "Islamic history",
+            "sourceLabel": "ISLAMIC HISTORICAL SOURCE",
+            "priorityRank": 4,
             "connector": "local_rag_fts",
             "title": ch["doc_title"],
             "author": ch.get("author") or "Uploaded source",
@@ -141,43 +159,41 @@ def run_deep_research_stream(
             "isPrimary": False,
         })
 
-    # STAGE 4: Reading documents & iterative second pass in Deep Research when evidence is sparse
-    all_sources = _dedupe_sources(all_sources)
+    # STAGE 4: Filter strictly + fetch live Tafsir Ibn Kathir for top verified Qur'anic verses!
+    all_sources = _dedupe_and_sort_sources(all_sources, query_type)
+    q_keys = []
+    for s in all_sources:
+        ref = str(s.get("reference", ""))
+        if ref.startswith("Qur'an ") or ref.startswith("Quran "):
+            vk = ref.split(" ", 1)[1].strip()
+            if vk in local_store.ayahs and vk not in q_keys:
+                q_keys.append(vk)
+    if q_keys:
+        tafsir_hits = fetch_live_tafsir(q_keys, "en-tafisr-ibn-kathir", limit=2 if depth == "quick" else 3)
+        connector_outcomes["tafsir_api_ibn_kathir"] = f"ok ({len(tafsir_hits)})"
+        all_sources.extend(tafsir_hits)
+        all_sources = _dedupe_and_sort_sources(all_sources, query_type)
+
     yield emit(
         "reading_documents",
-        f"Collected {len(all_sources)} unique source record(s); checking coverage...",
+        f"Collected {len(all_sources)} verified/filtered Islamic source record(s).",
         sourcesFound=len(all_sources),
         connectorOutcomes=connector_outcomes,
     )
 
-    if depth == "deep" and len(all_sources) < 10:
-        # Iterative broadening search (e.g. Arabic cross-check or broader scholarly phrase)
-        yield emit("searching_sources", "Running second-pass iterative search to broaden evidence...", sourcesFound=len(all_sources))
-        alt_query = query.replace("History of ", "").replace("Battle of ", "").replace("Treaty of ", "").strip()
-        if alt_query != query and len(alt_query) >= 3:
-            connector_calls += 2
-            try:
-                all_sources.extend(search_crossref(f"{alt_query} Islam", 4))
-            except Exception:
-                pass
-            try:
-                all_sources.extend(search_internet_archive(f"{alt_query} Islam", 4))
-            except Exception:
-                pass
-            all_sources = _dedupe_sources(all_sources)
-
-    # STAGE 5: Comparing accounts & STAGE 6: Verifying references
-    yield emit("comparing_accounts", f"Comparing {len(all_sources)} records for independence, ambiguity & conflicts...", sourcesFound=len(all_sources))
+    # STAGE 5 & 6: Compare & Verify references
+    yield emit("comparing_accounts", f"Checking source priority, conflicts & Isra'iliyyat cautions across {len(all_sources)} records...", sourcesFound=len(all_sources))
     verification = verify_and_compare(query, all_sources, local_store)
+    verification["queryType"] = query_type
 
     yield emit(
         "verifying_references",
-        f"Verified {len(verification['verifiedQuranRefs'])} Quran ref(s) against Tanzil v1.1; flagged {len(verification['invalidQuranRefs'])} invalid.",
+        f"Verified {len(verification['verifiedQuranRefs'])} Qur'an ref(s) against verbatim Tanzil v1.1; blocked non-Islamic/Wikipedia sources.",
         sourcesFound=len(all_sources),
     )
 
-    # STAGE 7: Preparing structured report
-    yield emit("preparing_report", "Compiling structured research report with inline citations...", sourcesFound=len(all_sources))
+    # STAGE 7: Compile structured report
+    yield emit("preparing_report", "Preparing Islamic source-grounded research report with Source Transparency Panel...", sourcesFound=len(all_sources))
     report, est_tokens = synthesize_report(
         query=query,
         depth=depth,
@@ -187,10 +203,10 @@ def run_deep_research_stream(
         followup_context=followup_context,
     )
     report["sessionId"] = sid
+    report["queryType"] = query_type
     report["connectorOutcomes"] = connector_outcomes
     report["durationMs"] = int((time.time() - t0) * 1000)
 
-    # Persist session, sources, message & usage metrics
     db.save_session(sid, query, query, depth)
     db.save_sources(sid, all_sources)
     db.save_message(sid, "user", query)

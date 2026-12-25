@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../services/content_repository.dart';
 import '../theme/bayt_theme.dart';
+import '../widgets/bayt_icon.dart';
 import 'admin_screen.dart';
 import 'arabic_learning_screen.dart';
 import 'audio_centre_screen.dart';
@@ -59,11 +60,11 @@ class LibraryHubScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 color: (isDark ? BaytColors.antiqueGold : BaytColors.deepEmerald).withValues(alpha: 0.13),
               ),
-              child: Icon(it.$1, color: isDark ? BaytColors.lightGold : BaytColors.deepEmerald),
+              child: BaytIcon(it.$1, color: isDark ? BaytColors.lightGold : BaytColors.deepEmerald, size: 22),
             ),
             title: Text(it.$2, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
             subtitle: Text(it.$3, style: const TextStyle(fontSize: 11.5)),
-            trailing: const Icon(Icons.chevron_right_rounded),
+            trailing: const BaytIcon(Icons.chevron_right_rounded, size: 20),
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => it.$4)),
           ),
         );

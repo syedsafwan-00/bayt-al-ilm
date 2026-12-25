@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -48,10 +49,17 @@ class AppState extends ChangeNotifier {
   bool trackHadith = true;
   bool trackLibrary = true;
 
-  // Prayer/Qibla location settings
-  CityPreset selectedCity = PrayerQiblaService.presets[2]; // Srinagar default (Kashmir/India)
+  // Prayer/Qibla location settings (never silently assumes a random default!)
+  bool locationConfigured = false;
+  CityPreset selectedCity = PrayerQiblaService.presets[0]; // Srinagar (shown as prompt until confirmed/detected)
   PrayerCalcMethod prayerMethod = PrayerCalcMethod.karachi;
-  bool hanafiAsr = false;
+  bool hanafiAsr = true;
+  double customFajrAngle = 18.0;
+  double customIshaAngle = 18.0;
+  HighLatitudeRule highLatRule = HighLatitudeRule.none;
+  PrayerMinuteOffsets prayerOffsets = const PrayerMinuteOffsets();
+  Map<String, String> mosqueTimes = {}; // e.g. {'Fajr': '06:10', 'Asr': '15:50'}
+  bool prayerNotificationsEnabled = false;
 
   // Persisted Personal Library & Verification Data
   List<BookmarkItem> bookmarks = [];
@@ -112,11 +120,45 @@ class AppState extends ChangeNotifier {
     trackHadith = prefs.getBool('track_hadith') ?? true;
     trackLibrary = prefs.getBool('track_library') ?? true;
 
-    final cityIdx = prefs.getInt('city_idx') ?? 2;
-    selectedCity = PrayerQiblaService.presets[cityIdx.clamp(0, PrayerQiblaService.presets.length - 1)];
-    final mIdx = prefs.getInt('prayer_method') ?? 4;
+    locationConfigured = prefs.getBool('location_configured') ?? false;
+    final customLat = prefs.getDouble('custom_lat');
+    final customLng = prefs.getDouble('custom_lng');
+    final customName = prefs.getString('custom_city_name');
+    final customTz = prefs.getDouble('custom_tz_offset');
+    final customTzName = prefs.getString('custom_tz_name');
+    if (customLat != null && customLng != null && customName != null) {
+      selectedCity = CityPreset(
+        customName,
+        customLat,
+        customLng,
+        customTz ?? 5.5,
+        tzName: customTzName ?? 'Asia/Kolkata',
+        defaultHanafi: true,
+      );
+    } else {
+      final cityIdx = prefs.getInt('city_idx') ?? 0;
+      selectedCity = PrayerQiblaService.presets[cityIdx.clamp(0, PrayerQiblaService.presets.length - 1)];
+    }
+    final mIdx = prefs.getInt('prayer_method') ?? 0;
     prayerMethod = PrayerCalcMethod.values[mIdx.clamp(0, PrayerCalcMethod.values.length - 1)];
-    hanafiAsr = prefs.getBool('hanafi_asr') ?? false;
+    hanafiAsr = prefs.getBool('hanafi_asr') ?? selectedCity.defaultHanafi;
+    customFajrAngle = prefs.getDouble('custom_fajr_angle') ?? 18.0;
+    customIshaAngle = prefs.getDouble('custom_isha_angle') ?? 18.0;
+    final hlIdx = prefs.getInt('high_lat_rule') ?? 0;
+    highLatRule = HighLatitudeRule.values[hlIdx.clamp(0, HighLatitudeRule.values.length - 1)];
+    final offRaw = prefs.getString('prayer_offsets_json');
+    if (offRaw != null) {
+      try {
+        prayerOffsets = PrayerMinuteOffsets.fromJson(jsonDecode(offRaw) as Map<String, dynamic>);
+      } catch (_) {}
+    }
+    final mosqRaw = prefs.getString('mosque_times_json');
+    if (mosqRaw != null) {
+      try {
+        mosqueTimes = (jsonDecode(mosqRaw) as Map<String, dynamic>).map((k, v) => MapEntry(k, v.toString()));
+      } catch (_) {}
+    }
+    prayerNotificationsEnabled = prefs.getBool('prayer_notifs_enabled') ?? false;
     recentlyViewed = prefs.getStringList('recently_viewed') ?? [];
     savedResearchTitles = prefs.getStringList('saved_research_titles') ?? [];
 
@@ -321,11 +363,51 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> setPrayerSettings({CityPreset? city, PrayerCalcMethod? method, bool? hanafi}) async {
+  DailyPrayerTimes currentPrayerTimes({DateTime? date}) {
+    return PrayerQiblaService.calculate(
+      date: date ?? DateTime.now(),
+      lat: selectedCity.lat,
+      lng: selectedCity.lng,
+      tzOffsetHours: selectedCity.tzOffsetHours,
+      method: prayerMethod,
+      hanafiAsr: hanafiAsr,
+      customFajrAngle: customFajrAngle,
+      customIshaAngle: customIshaAngle,
+      highLatRule: highLatRule,
+      offsets: prayerOffsets,
+    );
+  }
+
+  Future<void> setPrayerSettings({
+    CityPreset? city,
+    bool isCustomCity = false,
+    PrayerCalcMethod? method,
+    bool? hanafi,
+    double? fajrAngle,
+    double? ishaAngle,
+    HighLatitudeRule? highLat,
+    PrayerMinuteOffsets? offsets,
+    Map<String, String>? mosque,
+    bool? notificationsEnabled,
+  }) async {
     final prefs = await SharedPreferences.getInstance();
     if (city != null) {
       selectedCity = city;
-      await prefs.setInt('city_idx', PrayerQiblaService.presets.indexOf(city));
+      locationConfigured = true;
+      await prefs.setBool('location_configured', true);
+      final presetIdx = PrayerQiblaService.presets.indexWhere((c) => c.name == city.name && !isCustomCity);
+      if (presetIdx >= 0 && !isCustomCity) {
+        await prefs.setInt('city_idx', presetIdx);
+        await prefs.remove('custom_lat');
+        await prefs.remove('custom_lng');
+        await prefs.remove('custom_city_name');
+      } else {
+        await prefs.setString('custom_city_name', city.name);
+        await prefs.setDouble('custom_lat', city.lat);
+        await prefs.setDouble('custom_lng', city.lng);
+        await prefs.setDouble('custom_tz_offset', city.tzOffsetHours);
+        await prefs.setString('custom_tz_name', city.tzName);
+      }
     }
     if (method != null) {
       prayerMethod = method;
@@ -334,6 +416,39 @@ class AppState extends ChangeNotifier {
     if (hanafi != null) {
       hanafiAsr = hanafi;
       await prefs.setBool('hanafi_asr', hanafi);
+    }
+    if (fajrAngle != null) {
+      customFajrAngle = fajrAngle.clamp(10.0, 22.0);
+      await prefs.setDouble('custom_fajr_angle', customFajrAngle);
+    }
+    if (ishaAngle != null) {
+      customIshaAngle = ishaAngle.clamp(10.0, 22.0);
+      await prefs.setDouble('custom_isha_angle', customIshaAngle);
+    }
+    if (highLat != null) {
+      highLatRule = highLat;
+      await prefs.setInt('high_lat_rule', highLat.index);
+    }
+    if (offsets != null) {
+      prayerOffsets = offsets;
+      await prefs.setString('prayer_offsets_json', jsonEncode(offsets.toJson()));
+    }
+    if (mosque != null) {
+      mosqueTimes = mosque;
+      await prefs.setString('mosque_times_json', jsonEncode(mosque));
+    }
+    if (notificationsEnabled != null) {
+      prayerNotificationsEnabled = notificationsEnabled;
+      await prefs.setBool('prayer_notifs_enabled', notificationsEnabled);
+    }
+    if (prayerNotificationsEnabled) {
+      try {
+        await PrayerNativeBridge.schedulePrayerAlarms(currentPrayerTimes(), selectedCity.name);
+      } catch (_) {}
+    } else if (notificationsEnabled == false) {
+      try {
+        await PrayerNativeBridge.cancelPrayerAlarms();
+      } catch (_) {}
     }
     notifyListeners();
   }

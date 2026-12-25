@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import '../models/provenance.dart';
 import '../theme/bayt_theme.dart';
+import 'bayt_icon.dart';
 
 /// Subtle Islamic 8-pointed star (Khatam) geometric pattern painter.
 class IslamicPatternBackground extends StatelessWidget {
@@ -105,7 +106,7 @@ class StatusBadge extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(status.icon, size: compact ? 12 : 13, color: status.color),
+            BaytIcon(status.icon, size: compact ? 12 : 13, color: status.color),
             const SizedBox(width: 4),
             Text(
               status.label,

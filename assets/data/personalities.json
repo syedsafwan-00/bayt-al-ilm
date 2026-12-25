@@ -4,54 +4,203 @@
   "lastVerified": "2026-12-25",
   "personalities": [
     {
+      "id": "prophet_adam",
+      "name": "Prophet Adam (AS)",
+      "nameAr": "آدم عليه السلام",
+      "fullName": "Adam — Father of Humankind (Abu al-Bashar)",
+      "titles": [
+        "Abu al-Bashar (Father of Humankind)",
+        "Safiyyullah (Chosen One of Allah)"
+      ],
+      "category": "Prophets",
+      "birthDeath": "Beginning of human history (exact terrestrial era not specified in Qur'an or authentic Hadith)",
+      "family": "Spouse: Hawwa (Eve, created from the same soul per Qur'an 4:1); Sons include Habil and Qabil (referenced in Qur'an 5:27–31); classical scholars record Shith (Seth) in historical reports.",
+      "birthplace": "Created directly by Allah from clay/earth (Qur'an 3:59, 15:26, 38:71); placed in Paradise (al-Jannah) and later descended to Earth (Qur'an 2:36–38).",
+      "teachers": [
+        "Directly taught the names of all things by Allah (Qur'an 2:31)"
+      ],
+      "students": [
+        "His children and the first human community"
+      ],
+      "achievements": [
+        "First human being and first prophet in Islam (Qur'an 2:30–38)",
+        "Honoured by Allah who commanded the angels to prostrate to him (Qur'an 2:34, 7:11)",
+        "Directly taught the names (al-asma') demonstrating human capacity for knowledge (Qur'an 2:31–33)",
+        "Exemplar of sincere repentance (tawbah) after eating from the forbidden tree (Qur'an 2:37, 7:23)"
+      ],
+      "contributions": "Foundation of monotheism (Tawhid), human moral responsibility (khilafah), stewardship of earth, and the path of seeking forgiveness from Allah.",
+      "events": [],
+      "books": [],
+      "influence": "Foundational figure in Islamic theology, tafsir, ethics, and human dignity across all classical Sunni and wider Islamic scholarship.",
+      "significance": "In Islam, Adam (AS) and Hawwa both sought forgiveness and Allah accepted Adam's repentance (Qur'an 2:37, 7:23); Islam does NOT teach hereditary 'original sin'.",
+      "controversies": "Exact landing locations on Earth (e.g. Serendib/Sri Lanka or Arafat) and many expanded details about Hawwa, the forbidden tree's species, or Cain/Abel's names derive from Isra'iliyyat or weak historical reports rather than Qur'an or Sahih Hadith. Classical mufassirun (e.g. Ibn Kathir, al-Tabari) explicitly advise caution with Isra'iliyyat.",
+      "references": [
+        "Qur'an 2:30–38 (Vicegerency, names, prostration, Paradise, repentance)",
+        "Qur'an 3:59 (Created from dust)",
+        "Qur'an 7:11–25 (Dialogue with Iblis and prayer of repentance 7:23)",
+        "Qur'an 15:26–33, 20:115–123, 38:71–76",
+        "Sahih al-Bukhari #3326 (Book 60, Creation of Adam, 60 cubits tall, greeting angels)",
+        "Tafsir Ibn Kathir (Surah al-Baqarah 2:30–38)",
+        "Tafsir al-Tabari (Jami' al-Bayan, Surah 2:30–38)",
+        "Tafsir al-Qurtubi (Al-Jami' li-Ahkam al-Quran, Surah 2:30–38)"
+      ],
+      "places": [
+        "Al-Jannah (Paradise)",
+        "Earth (exact landing place unverified in primary texts)"
+      ],
+      "relatedIds": [
+        "prophet_ibrahim",
+        "prophet_muhammad"
+      ],
+      "quranRefs": [
+        "2:30",
+        "2:31",
+        "2:34",
+        "2:35",
+        "2:37",
+        "3:59",
+        "4:1",
+        "5:27",
+        "7:11",
+        "7:23",
+        "15:28",
+        "20:115",
+        "38:71"
+      ],
+      "status": "verified",
+      "sourceTier": "primary"
+    },
+    {
       "id": "prophet_muhammad",
       "name": "Prophet Muhammad ﷺ",
       "nameAr": "محمد بن عبد الله ﷺ",
       "fullName": "Muhammad ibn Abdullah ibn Abd al-Muttalib al-Hashimi al-Qurashi",
-      "titles": ["Seal of the Prophets", "Al-Amin (The Trustworthy)", "Rahmatan lil-'Alamin"],
+      "titles": [
+        "Seal of the Prophets",
+        "Al-Amin (The Trustworthy)",
+        "Rahmatan lil-'Alamin"
+      ],
       "category": "Prophets",
       "birthDeath": "c. 570 CE – 11 AH / 632 CE",
       "family": "Father: Abdullah ibn Abd al-Muttalib; Mother: Aminah bint Wahb; Wives: Khadijah, Aisha, Hafsah, Umm Salamah, and others; Children incl. Fatimah, Zaynab, Ruqayyah, Umm Kulthum, al-Qasim, Abdullah, Ibrahim.",
       "birthplace": "Mecca, Hejaz",
-      "teachers": ["Direct divine revelation (Wahy) via Angel Jibril"],
-      "students": ["The Companions (Sahabah) — incl. Abu Bakr, Umar, Uthman, Ali, Ibn Abbas, Ibn Mas'ud, Aisha, Abu Hurayrah"],
-      "achievements": ["Conveyed the Holy Quran verbatim", "Established the ethical community & Constitution of Medina", "Peaceful Opening of Mecca (8 AH)", "Farewell Sermon affirming universal human dignity"],
+      "teachers": [
+        "Direct divine revelation (Wahy) via Angel Jibril"
+      ],
+      "students": [
+        "The Companions (Sahabah) — incl. Abu Bakr, Umar, Uthman, Ali, Ibn Abbas, Ibn Mas'ud, Aisha, Abu Hurayrah"
+      ],
+      "achievements": [
+        "Conveyed the Holy Quran verbatim",
+        "Established the ethical community & Constitution of Medina",
+        "Peaceful Opening of Mecca (8 AH)",
+        "Farewell Sermon affirming universal human dignity"
+      ],
       "contributions": "Foundation of Islamic monotheism, scripture, prophetic tradition (Sunnah), social welfare, law, and mercy-centred ethics.",
-      "events": ["hijrah", "badr", "uhud", "trench", "hudaybiyyah", "conquest_makkah"],
-      "books": ["The Holy Quran (revealed Scripture — NOT authored by Prophet ﷺ)"],
+      "events": [
+        "hijrah",
+        "badr",
+        "uhud",
+        "trench",
+        "hudaybiyyah",
+        "conquest_makkah"
+      ],
+      "books": [
+        "The Holy Quran (revealed Scripture — NOT authored by Prophet ﷺ)"
+      ],
       "influence": "Over 1.9 billion Muslims worldwide and transformative global civilisational heritage.",
       "significance": "Final Messenger in Islam; exemplar of mercy, justice, truthfulness, and worship (Quran 33:21, 68:4).",
       "controversies": "Exact birth day in Rabi' al-Awwal varies across early historians (12th, 9th, and 8th cited).",
-      "references": ["Quran 21:107, 33:21, 68:4, 5:3", "Sahih al-Bukhari #1–7 (Revelation)", "Ibn Hisham, Al-Sirah al-Nabawiyyah"],
-      "places": ["Mecca", "Medina"],
-      "relatedIds": ["abu_bakr", "umar", "uthman", "ali", "khadijah", "aisha", "fatimah", "seerah"],
-      "quranRefs": ["21:107", "33:21", "68:4", "96:1"],
+      "references": [
+        "Quran 21:107, 33:21, 68:4, 5:3",
+        "Sahih al-Bukhari #1–7 (Revelation)",
+        "Ibn Hisham, Al-Sirah al-Nabawiyyah"
+      ],
+      "places": [
+        "Mecca",
+        "Medina"
+      ],
+      "relatedIds": [
+        "abu_bakr",
+        "umar",
+        "uthman",
+        "ali",
+        "khadijah",
+        "aisha",
+        "fatimah",
+        "seerah"
+      ],
+      "quranRefs": [
+        "21:107",
+        "33:21",
+        "68:4",
+        "96:1"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
     {
       "id": "prophet_ibrahim",
-      "name": "Prophet Ibrahim (Abraham)",
+      "name": "Prophet Ibrahim (AS)",
       "nameAr": "إبراهيم عليه السلام",
-      "fullName": "Ibrahim ibn Azar (Terah)",
-      "titles": ["Khalilullah (Friend of Allah)", "Father of the Prophets"],
+      "fullName": "Ibrahim — Khalilullah (Friend of Allah)",
+      "titles": [
+        "Khalilullah (Friend of Allah)",
+        "Father of the Prophets"
+      ],
       "category": "Prophets",
       "birthDeath": "Ancient Near East (exact dates unverified archaeologically)",
-      "family": "Sons: Ismail (Ishmael) and Ishaq (Isaac); Wives: Sarah and Hajar.",
-      "birthplace": "Mesopotamia (traditionally Ur / Babylon region)",
-      "teachers": ["Divine revelation"],
-      "students": ["Prophets Ismail, Ishaq, Lut"],
-      "achievements": ["Rebuilt the Kaaba in Mecca with Ismail (2:127)", "Steadfastness against idol worship", "Established foundational rites of Hajj"],
+      "family": "Azar is named in Qur'an 6:74 (classical scholars discuss whether Azar was his biological father or paternal uncle/guardian). Sons: Prophets Ismail (AS) and Ishaq (AS). Wives: Sarah and Hajar (as documented in Sahih al-Bukhari #3364).",
+      "birthplace": "Ancient Mesopotamia (classical Islamic historians mention the region of Babylon / Ur; exact chronology is not fixed in the Qur'an)",
+      "teachers": [
+        "Divine revelation"
+      ],
+      "students": [
+        "Prophets Ismail, Ishaq, Lut"
+      ],
+      "achievements": [
+        "Rebuilt the Kaaba in Mecca with Ismail (2:127)",
+        "Steadfastness against idol worship",
+        "Established foundational rites of Hajj"
+      ],
       "contributions": "Pure monotheism (Hanifiyyah) uniting Abrahamic heritage across Quranic revelation.",
       "events": [],
-      "books": ["Suhuf Ibrahim (Scrolls of Abraham — referenced in Quran 87:19; extant text unavailable)"],
-      "influence": "Central revered patriarch across Islam, Judaism, and Christianity.",
+      "books": [
+        "Suhuf Ibrahim (Scrolls of Abraham — referenced in Quran 87:19; extant text unavailable)"
+      ],
+      "influence": "Central prophet of pure monotheism (Hanifiyyah) in Islam; honoured in every daily Salah (Salat al-Ibrahimiyyah) and in the rites of Hajj.",
       "significance": "Model of unwavering faith, hospitality, and principled courage.",
-      "controversies": "Quranic scholarship notes differing exegetical reports on the exact ancient Mesopotamian city and specific timeline.",
-      "references": ["Quran 2:124–129, 14:35–41, 16:120, 87:19", "Tafsir Ibn Kathir"],
-      "places": ["Mecca", "Hebron", "Mesopotamia"],
-      "relatedIds": ["prophet_muhammad", "prophet_musa", "prophet_isa"],
-      "quranRefs": ["2:127", "16:120", "87:19"],
+      "controversies": "Classical tafsir scholars (Ibn Kathir, al-Tabari, al-Qurtubi) note scholarly discussion regarding the exact lineage name Azar in Qur'an 6:74 vs historical genealogies, and distinguish Qur'anic facts from Isra'iliyyat reports.",
+      "references": [
+        "Qur'an 2:124–129 (Imamate, raising foundations of the Kaaba with Ismail)",
+        "Qur'an 6:74–83 (Rejection of idols, pure monotheism)",
+        "Qur'an 14:35–41 (Supplication for Makkah and offspring)",
+        "Qur'an 21:51–73 (Debate with idolators and deliverance from fire)",
+        "Qur'an 37:99–113 (Trial of sacrifice and tidings of Ishaq)",
+        "Qur'an 4:125 (Allah took Ibrahim as Khalil)",
+        "Sahih al-Bukhari #3350, #3364 (Prophet Ibrahim, Hajar, Ismail, and Zamzam)",
+        "Tafsir Ibn Kathir (Surah 2:124–129, 6:74)"
+      ],
+      "places": [
+        "Mecca",
+        "Hebron",
+        "Mesopotamia"
+      ],
+      "relatedIds": [
+        "prophet_muhammad",
+        "prophet_musa",
+        "prophet_isa"
+      ],
+      "quranRefs": [
+        "2:124",
+        "2:127",
+        "4:125",
+        "6:74",
+        "14:37",
+        "21:69",
+        "37:102",
+        "87:19"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
@@ -60,24 +209,48 @@
       "name": "Prophet Musa (Moses)",
       "nameAr": "موسى عليه السلام",
       "fullName": "Musa ibn Imran",
-      "titles": ["Kalimullah (He to whom Allah spoke)"],
+      "titles": [
+        "Kalimullah (He to whom Allah spoke)"
+      ],
       "category": "Prophets",
       "birthDeath": "Ancient Egypt / Sinai (exact century debated among historians)",
       "family": "Brother: Prophet Harun (Aaron); Sister: Miriam.",
       "birthplace": "Egypt",
-      "teachers": ["Divine revelation"],
-      "students": ["Prophet Harun, Joshua (Yusha' ibn Nun)"],
-      "achievements": ["Delivered the Children of Israel from Pharaoh", "Received the Tawrat (Torah) at Mount Sinai"],
+      "teachers": [
+        "Divine revelation"
+      ],
+      "students": [
+        "Prophet Harun, Joshua (Yusha' ibn Nun)"
+      ],
+      "achievements": [
+        "Delivered the Children of Israel from Pharaoh",
+        "Received the Tawrat (Torah) at Mount Sinai"
+      ],
       "contributions": "Most frequently mentioned prophet in the Holy Quran; enduring exemplar of justice against tyranny.",
       "events": [],
-      "books": ["Al-Tawrat (original revelation referenced in Quran 5:44)"],
+      "books": [
+        "Al-Tawrat (original revelation referenced in Quran 5:44)"
+      ],
       "influence": "Central prophetic figure in Islam, Judaism, and Christianity.",
       "significance": "Model of courage, perseverance, and reliance on divine guidance.",
       "controversies": "Modern historians debate the exact Egyptian dynastic identification of Pharaoh; Quran identifies him by title 'Fir'awn' without personal name.",
-      "references": ["Quran 2:49–53, 5:44, 7:103–160, 20:9–98", "Sahih al-Bukhari #3407"],
-      "places": ["Egypt", "Sinai"],
-      "relatedIds": ["prophet_ibrahim", "prophet_isa", "prophet_muhammad"],
-      "quranRefs": ["20:9", "5:44"],
+      "references": [
+        "Quran 2:49–53, 5:44, 7:103–160, 20:9–98",
+        "Sahih al-Bukhari #3407"
+      ],
+      "places": [
+        "Egypt",
+        "Sinai"
+      ],
+      "relatedIds": [
+        "prophet_ibrahim",
+        "prophet_isa",
+        "prophet_muhammad"
+      ],
+      "quranRefs": [
+        "20:9",
+        "5:44"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
@@ -86,24 +259,50 @@
       "name": "Prophet Isa (Jesus)",
       "nameAr": "عيسى بن مريم عليه السلام",
       "fullName": "Isa ibn Maryam",
-      "titles": ["Al-Masih (The Messiah)", "Ruhullah", "Kalimatullah"],
+      "titles": [
+        "Al-Masih (The Messiah)",
+        "Ruhullah",
+        "Kalimatullah"
+      ],
       "category": "Prophets",
       "birthDeath": "c. 1st century CE (Islamic theology affirms miraculous ascent)",
       "family": "Mother: Maryam bint Imran (Mary); miraculous birth without a human father.",
       "birthplace": "Bethlehem / Judea (traditional)",
-      "teachers": ["Divine revelation"],
-      "students": ["Al-Hawariyyun (the Disciples)"],
-      "achievements": ["Conveyed the original Injil (Gospel)", "Granted miracles by Allah's permission (3:49, 5:110)"],
+      "teachers": [
+        "Divine revelation"
+      ],
+      "students": [
+        "Al-Hawariyyun (the Disciples)"
+      ],
+      "achievements": [
+        "Conveyed the original Injil (Gospel)",
+        "Granted miracles by Allah's permission (3:49, 5:110)"
+      ],
       "contributions": "Confirmed prior revelation while calling to mercy, humility, and pure worship of One God.",
       "events": [],
-      "books": ["Al-Injil (original revelation referenced in Quran 5:46)"],
+      "books": [
+        "Al-Injil (original revelation referenced in Quran 5:46)"
+      ],
       "influence": "Deeply revered in Islam alongside global significance in Christianity.",
       "significance": "One of the five Prophets of Strong Resolve (Ulu'l-'Azm).",
       "controversies": "Islamic theology distinctly rejects trinity and crucifixion (Quran 4:157, 5:72–75) in contrast to orthodox Christian doctrine.",
-      "references": ["Quran 3:45–59, 4:157, 5:46, 19:16–36"],
-      "places": ["Jerusalem", "Palestine"],
-      "relatedIds": ["prophet_musa", "prophet_ibrahim", "prophet_muhammad"],
-      "quranRefs": ["3:45", "19:30", "4:157"],
+      "references": [
+        "Quran 3:45–59, 4:157, 5:46, 19:16–36"
+      ],
+      "places": [
+        "Jerusalem",
+        "Palestine"
+      ],
+      "relatedIds": [
+        "prophet_musa",
+        "prophet_ibrahim",
+        "prophet_muhammad"
+      ],
+      "quranRefs": [
+        "3:45",
+        "19:30",
+        "4:157"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
@@ -112,24 +311,61 @@
       "name": "Abu Bakr al-Siddiq",
       "nameAr": "أبو بكر الصديق رضي الله عنه",
       "fullName": "Abdullah ibn Abi Quhafah Uthman al-Taymi al-Qurashi",
-      "titles": ["Al-Siddiq (The Truthful)", "First Caliph", "Ashara Mubashara"],
+      "titles": [
+        "Al-Siddiq (The Truthful)",
+        "First Caliph",
+        "Ashara Mubashara"
+      ],
       "category": "Sahabah & Caliphs",
       "birthDeath": "c. 573 CE – 13 AH / 634 CE",
       "family": "Daughter: Aisha (wife of Prophet ﷺ), Asma; Sons: Abd al-Rahman, Muhammad.",
       "birthplace": "Mecca, Hejaz",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Umar, Uthman, Aisha, Anas ibn Malik"],
-      "achievements": ["Companion of the Hijrah cave (Quran 9:40)", "Unified the Muslim community after 11 AH", "Commissioned first unified written Quran compilation"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Umar, Uthman, Aisha, Anas ibn Malik"
+      ],
+      "achievements": [
+        "Companion of the Hijrah cave (Quran 9:40)",
+        "Unified the Muslim community after 11 AH",
+        "Commissioned first unified written Quran compilation"
+      ],
       "contributions": "Freed persecuted enslaved believers; safeguarded scripture & political stability.",
-      "events": ["hijrah", "badr", "uhud", "hudaybiyyah", "conquest_makkah", "rashidun"],
-      "books": ["Transmitted 142 Hadith (select narrations in Sahihayn)"],
+      "events": [
+        "hijrah",
+        "badr",
+        "uhud",
+        "hudaybiyyah",
+        "conquest_makkah",
+        "rashidun"
+      ],
+      "books": [
+        "Transmitted 142 Hadith (select narrations in Sahihayn)"
+      ],
       "influence": "Model of sincere devotion, calm resolve, and humble governance.",
       "significance": "First of the Ten Promised Paradise (Ashara Mubashara) and First Rightly Guided Caliph.",
       "controversies": "Succession events at Saqifah Bani Sa'idah are interpreted differently between Sunni and Shia traditions.",
-      "references": ["Quran 9:40", "Sahih al-Bukhari #3654, #4986", "Al-Tabari, Tarikh"],
-      "places": ["Mecca", "Medina"],
-      "relatedIds": ["prophet_muhammad", "umar", "uthman", "ali", "aisha", "zaid_ibn_thabit"],
-      "quranRefs": ["9:40"],
+      "references": [
+        "Quran 9:40",
+        "Sahih al-Bukhari #3654, #4986",
+        "Al-Tabari, Tarikh"
+      ],
+      "places": [
+        "Mecca",
+        "Medina"
+      ],
+      "relatedIds": [
+        "prophet_muhammad",
+        "umar",
+        "uthman",
+        "ali",
+        "aisha",
+        "zaid_ibn_thabit"
+      ],
+      "quranRefs": [
+        "9:40"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
@@ -138,24 +374,63 @@
       "name": "Umar ibn al-Khattab",
       "nameAr": "عمر بن الخطاب رضي الله عنه",
       "fullName": "Umar ibn al-Khattab ibn Nufayl al-Adawi al-Qurashi",
-      "titles": ["Al-Faruq (Distinguisher of Truth)", "Amir al-Mu'minin", "Ashara Mubashara"],
+      "titles": [
+        "Al-Faruq (Distinguisher of Truth)",
+        "Amir al-Mu'minin",
+        "Ashara Mubashara"
+      ],
       "category": "Sahabah & Caliphs",
       "birthDeath": "c. 584 CE – 23 AH / 644 CE",
       "family": "Daughter: Hafsah (wife of Prophet ﷺ); Son: Abdullah ibn Umar (eminent jurist/Hadith scholar).",
       "birthplace": "Mecca, Hejaz",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Abdullah ibn Umar, Ibn Abbas, Abu Hurayrah"],
-      "achievements": ["Established the Hijri calendar", "Created public welfare diwan & independent judiciary", "Signed Covenant of Jerusalem protecting churches & inhabitants"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Abdullah ibn Umar, Ibn Abbas, Abu Hurayrah"
+      ],
+      "achievements": [
+        "Established the Hijri calendar",
+        "Created public welfare diwan & independent judiciary",
+        "Signed Covenant of Jerusalem protecting churches & inhabitants"
+      ],
       "contributions": "Pioneering Islamic public administration, rule of law, and justice.",
-      "events": ["badr", "uhud", "trench", "hudaybiyyah", "yarmouk", "qadisiyyah", "conquest_jerusalem_15ah"],
-      "books": ["Documented legal epistles (e.g. judicial principles to Abu Musa al-Ash'ari — authenticity discussed in parts)"],
+      "events": [
+        "badr",
+        "uhud",
+        "trench",
+        "hudaybiyyah",
+        "yarmouk",
+        "qadisiyyah",
+        "conquest_jerusalem_15ah"
+      ],
+      "books": [
+        "Documented legal epistles (e.g. judicial principles to Abu Musa al-Ash'ari — authenticity discussed in parts)"
+      ],
       "influence": "Enduring benchmark for accountable, austere civic leadership.",
       "significance": "Second Rightly Guided Caliph and among the Ten Promised Paradise.",
       "controversies": "Exact wording of some later administrative letters differs across classical chronicles.",
-      "references": ["Sahih al-Bukhari #3680–3696", "Ibn Kathir, Al-Bidayah wa'l-Nihayah"],
-      "places": ["Mecca", "Medina", "Jerusalem"],
-      "relatedIds": ["prophet_muhammad", "abu_bakr", "uthman", "ali", "khalid_walid", "yarmouk", "qadisiyyah"],
-      "quranRefs": ["2:125"],
+      "references": [
+        "Sahih al-Bukhari #3680–3696",
+        "Ibn Kathir, Al-Bidayah wa'l-Nihayah"
+      ],
+      "places": [
+        "Mecca",
+        "Medina",
+        "Jerusalem"
+      ],
+      "relatedIds": [
+        "prophet_muhammad",
+        "abu_bakr",
+        "uthman",
+        "ali",
+        "khalid_walid",
+        "yarmouk",
+        "qadisiyyah"
+      ],
+      "quranRefs": [
+        "2:125"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
@@ -164,24 +439,54 @@
       "name": "Uthman ibn Affan",
       "nameAr": "عثمان بن عفان رضي الله عنه",
       "fullName": "Uthman ibn Affan ibn Abi al-'As al-Umawi al-Qurashi",
-      "titles": ["Dhu al-Nurayn (Possessor of Two Lights)", "Ashara Mubashara"],
+      "titles": [
+        "Dhu al-Nurayn (Possessor of Two Lights)",
+        "Ashara Mubashara"
+      ],
       "category": "Sahabah & Caliphs",
       "birthDeath": "c. 576 CE – 35 AH / 656 CE",
       "family": "Married two daughters of Prophet ﷺ consecutively: Ruqayyah and Umm Kulthum.",
       "birthplace": "Ta'if / Mecca",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Zayd ibn Thabit, Abdullah ibn Umar, Anas"],
-      "achievements": ["Standardised the Uthmani Quran codices (rasm uthmani)", "Financed the Well of Rumah (public water) & Army of Hardship"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Zayd ibn Thabit, Abdullah ibn Umar, Anas"
+      ],
+      "achievements": [
+        "Standardised the Uthmani Quran codices (rasm uthmani)",
+        "Financed the Well of Rumah (public water) & Army of Hardship"
+      ],
       "contributions": "Preserved textual unity of the Quranic manuscript worldwide.",
-      "events": ["hudaybiyyah", "rashidun", "quran_compilation"],
-      "books": ["Patron of the Uthmani Mushaf codices"],
+      "events": [
+        "hudaybiyyah",
+        "rashidun",
+        "quran_compilation"
+      ],
+      "books": [
+        "Patron of the Uthmani Mushaf codices"
+      ],
       "influence": "Every printed Mushaf today traces consonantal orthography to his commission.",
       "significance": "Third Rightly Guided Caliph and among the Ten Promised Paradise.",
       "controversies": "Political grievances culminating in his assassination in 35 AH are analysed differently across classical historical reports.",
-      "references": ["Sahih al-Bukhari #4987, #3697", "Al-Tabari, Tarikh"],
-      "places": ["Mecca", "Medina"],
-      "relatedIds": ["prophet_muhammad", "abu_bakr", "umar", "ali", "zaid_ibn_thabit"],
-      "quranRefs": ["15:9"],
+      "references": [
+        "Sahih al-Bukhari #4987, #3697",
+        "Al-Tabari, Tarikh"
+      ],
+      "places": [
+        "Mecca",
+        "Medina"
+      ],
+      "relatedIds": [
+        "prophet_muhammad",
+        "abu_bakr",
+        "umar",
+        "ali",
+        "zaid_ibn_thabit"
+      ],
+      "quranRefs": [
+        "15:9"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
@@ -190,24 +495,62 @@
       "name": "Ali ibn Abi Talib",
       "nameAr": "علي بن أبي طالب رضي الله عنه",
       "fullName": "Ali ibn Abi Talib ibn Abd al-Muttalib al-Hashimi al-Qurashi",
-      "titles": ["Asadullah", "Abu Turab", "Bab Madinat al-'Ilm (popularly cited)", "Ashara Mubashara"],
+      "titles": [
+        "Asadullah",
+        "Abu Turab",
+        "Bab Madinat al-'Ilm (popularly cited)",
+        "Ashara Mubashara"
+      ],
       "category": "Ahl al-Bayt & Caliphs",
       "birthDeath": "c. 600 CE – 40 AH / 661 CE",
       "family": "Cousin and son-in-law of Prophet ﷺ; Wife: Fatimah bint Muhammad; Sons: Hasan and Husayn.",
       "birthplace": "Mecca (inside the Sacred Sanctuary in widely reported accounts)",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Hasan, Husayn, Ibn Abbas, al-Aswad al-Du'ali"],
-      "achievements": ["Scribe of the Treaty of Hudaybiyyah", "Renowned judge, jurist, and eloquent speaker", "Fourth Rightly Guided Caliph"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Hasan, Husayn, Ibn Abbas, al-Aswad al-Du'ali"
+      ],
+      "achievements": [
+        "Scribe of the Treaty of Hudaybiyyah",
+        "Renowned judge, jurist, and eloquent speaker",
+        "Fourth Rightly Guided Caliph"
+      ],
       "contributions": "Cornerstone of early jurisprudence, Arabic grammar origins, spirituality, and Ahl al-Bayt heritage.",
-      "events": ["badr", "uhud", "trench", "hudaybiyyah", "conquest_makkah"],
-      "books": ["Sermons/letters later compiled in Nahj al-Balaghah (compiled 4th c. AH by al-Sharif al-Radi; authenticity of individual items debated among scholars)"],
+      "events": [
+        "badr",
+        "uhud",
+        "trench",
+        "hudaybiyyah",
+        "conquest_makkah"
+      ],
+      "books": [
+        "Sermons/letters later compiled in Nahj al-Balaghah (compiled 4th c. AH by al-Sharif al-Radi; authenticity of individual items debated among scholars)"
+      ],
       "influence": "Revered deeply across both Sunni and Shia Islam.",
       "significance": "Fourth Rightly Guided Caliph, member of Ahl al-Bayt, and among the Ten Promised Paradise.",
       "controversies": "Disputed reports around First Fitnah events and Sunni vs Shia views on succession/Imamah.",
-      "references": ["Sahih al-Bukhari #3701–3710", "Sahih Muslim #2404"],
-      "places": ["Mecca", "Medina", "Kufa"],
-      "relatedIds": ["prophet_muhammad", "fatimah", "abu_bakr", "umar", "uthman", "badr", "hudaybiyyah"],
-      "quranRefs": ["33:33"],
+      "references": [
+        "Sahih al-Bukhari #3701–3710",
+        "Sahih Muslim #2404"
+      ],
+      "places": [
+        "Mecca",
+        "Medina",
+        "Kufa"
+      ],
+      "relatedIds": [
+        "prophet_muhammad",
+        "fatimah",
+        "abu_bakr",
+        "umar",
+        "uthman",
+        "badr",
+        "hudaybiyyah"
+      ],
+      "quranRefs": [
+        "33:33"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
@@ -216,24 +559,50 @@
       "name": "Talhah ibn Ubaydullah",
       "nameAr": "طلحة بن عبيد الله رضي الله عنه",
       "fullName": "Talhah ibn Ubaydullah al-Taymi al-Qurashi",
-      "titles": ["Al-Fayyad (The Generous)", "The Living Martyr", "Ashara Mubashara"],
+      "titles": [
+        "Al-Fayyad (The Generous)",
+        "The Living Martyr",
+        "Ashara Mubashara"
+      ],
       "category": "Sahabah",
       "birthDeath": "c. 594 CE – 36 AH / 656 CE",
       "family": "Qurayshi tribe of Banu Taym.",
       "birthplace": "Mecca",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["His sons Muhammad, Musa, Isa"],
-      "achievements": ["Shielded Prophet ﷺ with his own body at Battle of Uhud", "Among the Ten Promised Paradise"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "His sons Muhammad, Musa, Isa"
+      ],
+      "achievements": [
+        "Shielded Prophet ﷺ with his own body at Battle of Uhud",
+        "Among the Ten Promised Paradise"
+      ],
       "contributions": "Exemplary bravery and philanthropy.",
-      "events": ["uhud"],
+      "events": [
+        "uhud"
+      ],
       "books": [],
       "influence": "Celebrated for sacrifice at Uhud.",
       "significance": "Member of the Ashara Mubashara (Ten Promised Paradise).",
       "controversies": "Killed during the Battle of the Camel (36 AH).",
-      "references": ["Jami' at-Tirmidhi #3747", "Sahih al-Bukhari #3724"],
-      "places": ["Mecca", "Medina", "Basra"],
-      "relatedIds": ["prophet_muhammad", "zubayr", "uhud"],
-      "quranRefs": ["33:23"],
+      "references": [
+        "Jami' at-Tirmidhi #3747",
+        "Sahih al-Bukhari #3724"
+      ],
+      "places": [
+        "Mecca",
+        "Medina",
+        "Basra"
+      ],
+      "relatedIds": [
+        "prophet_muhammad",
+        "zubayr",
+        "uhud"
+      ],
+      "quranRefs": [
+        "33:23"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
@@ -242,23 +611,49 @@
       "name": "Al-Zubayr ibn al-Awwam",
       "nameAr": "الزبير بن العوام رضي الله عنه",
       "fullName": "Al-Zubayr ibn al-Awwam al-Asadi al-Qurashi",
-      "titles": ["Hawari Rasulillah (Disciple of the Messenger)", "Ashara Mubashara"],
+      "titles": [
+        "Hawari Rasulillah (Disciple of the Messenger)",
+        "Ashara Mubashara"
+      ],
       "category": "Sahabah",
       "birthDeath": "c. 594 CE – 36 AH / 656 CE",
       "family": "Son of Safiyyah bint Abd al-Muttalib (aunt of Prophet ﷺ); Wife: Asma bint Abi Bakr.",
       "birthplace": "Mecca",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Abdullah ibn al-Zubayr, Urwah ibn al-Zubayr (eminent Tabi'i historian)"],
-      "achievements": ["Early convert, migrated to Abyssinia & Medina", "Key defender at Badr, Uhud & Trench"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Abdullah ibn al-Zubayr, Urwah ibn al-Zubayr (eminent Tabi'i historian)"
+      ],
+      "achievements": [
+        "Early convert, migrated to Abyssinia & Medina",
+        "Key defender at Badr, Uhud & Trench"
+      ],
       "contributions": "Father of Urwah ibn al-Zubayr, one of the earliest recorded Seerah historians.",
-      "events": ["badr", "uhud", "trench", "yarmouk"],
+      "events": [
+        "badr",
+        "uhud",
+        "trench",
+        "yarmouk"
+      ],
       "books": [],
       "influence": "Major figure in early military and scholarly lineage.",
       "significance": "Member of the Ashara Mubashara (Ten Promised Paradise).",
       "controversies": "Withdrew from fighting before his martyrdom near Basra in 36 AH.",
-      "references": ["Sahih al-Bukhari #3719", "Jami' at-Tirmidhi #3747"],
-      "places": ["Mecca", "Medina", "Basra"],
-      "relatedIds": ["prophet_muhammad", "talhah", "aisha"],
+      "references": [
+        "Sahih al-Bukhari #3719",
+        "Jami' at-Tirmidhi #3747"
+      ],
+      "places": [
+        "Mecca",
+        "Medina",
+        "Basra"
+      ],
+      "relatedIds": [
+        "prophet_muhammad",
+        "talhah",
+        "aisha"
+      ],
       "quranRefs": [],
       "status": "verified",
       "sourceTier": "primary"
@@ -268,23 +663,46 @@
       "name": "Abd al-Rahman ibn Awf",
       "nameAr": "عبد الرحمن بن عوف رضي الله عنه",
       "fullName": "Abd al-Rahman ibn Awf al-Zuhri al-Qurashi",
-      "titles": ["Amin Hazihi al-Ummah", "Ashara Mubashara"],
+      "titles": [
+        "Amin Hazihi al-Ummah",
+        "Ashara Mubashara"
+      ],
       "category": "Sahabah",
       "birthDeath": "c. 581 CE – 32 AH / 652 CE",
       "family": "Banu Zuhrah of Quraysh.",
       "birthplace": "Mecca",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Ibn Abbas, Anas ibn Malik, Ibrahim ibn Abd al-Rahman"],
-      "achievements": ["Built Medinan economic self-reliance through honest trade", "Chaired the six-member shura council after Umar"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Ibn Abbas, Anas ibn Malik, Ibrahim ibn Abd al-Rahman"
+      ],
+      "achievements": [
+        "Built Medinan economic self-reliance through honest trade",
+        "Chaired the six-member shura council after Umar"
+      ],
       "contributions": "Model of ethical commerce and massive charitable endowment.",
-      "events": ["badr", "uhud"],
+      "events": [
+        "badr",
+        "uhud"
+      ],
       "books": [],
       "influence": "Iconic exemplar of entrepreneurship paired with philanthropy.",
       "significance": "Member of the Ashara Mubashara (Ten Promised Paradise).",
       "controversies": "No major doctrinal disputes; historical accounts emphasise his generosity.",
-      "references": ["Sahih al-Bukhari #2048", "Jami' at-Tirmidhi #3747"],
-      "places": ["Mecca", "Medina"],
-      "relatedIds": ["umar", "uthman", "badr"],
+      "references": [
+        "Sahih al-Bukhari #2048",
+        "Jami' at-Tirmidhi #3747"
+      ],
+      "places": [
+        "Mecca",
+        "Medina"
+      ],
+      "relatedIds": [
+        "umar",
+        "uthman",
+        "badr"
+      ],
       "quranRefs": [],
       "status": "verified",
       "sourceTier": "primary"
@@ -294,24 +712,51 @@
       "name": "Sa'd ibn Abi Waqqas",
       "nameAr": "سعد بن أبي وقاص رضي الله عنه",
       "fullName": "Sa'd ibn Malik ibn Uhayb al-Zuhri al-Qurashi",
-      "titles": ["First to shoot an arrow in Islam", "Ashara Mubashara"],
+      "titles": [
+        "First to shoot an arrow in Islam",
+        "Ashara Mubashara"
+      ],
       "category": "Sahabah & Commanders",
       "birthDeath": "c. 595 CE – 55 AH / 674 CE",
       "family": "Maternal uncle lineage to Prophet ﷺ (Banu Zuhrah).",
       "birthplace": "Mecca",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["His son Amir, Qays ibn Abi Hazim"],
-      "achievements": ["Commander of Muslim forces at Battle of Qadisiyyah (15 AH)", "Founded the garrison city of Kufa"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "His son Amir, Qays ibn Abi Hazim"
+      ],
+      "achievements": [
+        "Commander of Muslim forces at Battle of Qadisiyyah (15 AH)",
+        "Founded the garrison city of Kufa"
+      ],
       "contributions": "Steadfastness during Uhud and neutrality during later civil conflict.",
-      "events": ["badr", "uhud", "qadisiyyah"],
+      "events": [
+        "badr",
+        "uhud",
+        "qadisiyyah"
+      ],
       "books": [],
       "influence": "Key figure in early Islamic expansion into Mesopotamia & Persia.",
       "significance": "Member of the Ashara Mubashara (Ten Promised Paradise).",
       "controversies": "Classical sources debate exact year of death (50–58 AH).",
-      "references": ["Sahih al-Bukhari #3728", "Al-Tabari, Tarikh (Qadisiyyah)"],
-      "places": ["Mecca", "Medina", "Kufa"],
-      "relatedIds": ["umar", "qadisiyyah", "uhud"],
-      "quranRefs": ["31:15"],
+      "references": [
+        "Sahih al-Bukhari #3728",
+        "Al-Tabari, Tarikh (Qadisiyyah)"
+      ],
+      "places": [
+        "Mecca",
+        "Medina",
+        "Kufa"
+      ],
+      "relatedIds": [
+        "umar",
+        "qadisiyyah",
+        "uhud"
+      ],
+      "quranRefs": [
+        "31:15"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
@@ -320,23 +765,45 @@
       "name": "Sa'id ibn Zayd",
       "nameAr": "سعيد بن زيد رضي الله عنه",
       "fullName": "Sa'id ibn Zayd ibn Amr ibn Nufayl al-Adawi",
-      "titles": ["Ashara Mubashara"],
+      "titles": [
+        "Ashara Mubashara"
+      ],
       "category": "Sahabah",
       "birthDeath": "c. 593 CE – 51 AH / 671 CE",
       "family": "Son of Zayd ibn Amr (pre-Islamic monotheist/Hanif); husband of Fatimah bint al-Khattab.",
       "birthplace": "Mecca",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Ibn Umar, Qays ibn Abi Hazim"],
-      "achievements": ["Early convert whose household hosted Umar's conversion", "Participated in Damascus & Yarmouk campaigns"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Ibn Umar, Qays ibn Abi Hazim"
+      ],
+      "achievements": [
+        "Early convert whose household hosted Umar's conversion",
+        "Participated in Damascus & Yarmouk campaigns"
+      ],
       "contributions": "Narrated the canonical Hadith listing the Ten Promised Paradise.",
-      "events": ["yarmouk"],
+      "events": [
+        "yarmouk"
+      ],
       "books": [],
       "influence": "Key early Companion witness.",
       "significance": "Member of the Ashara Mubashara (Ten Promised Paradise).",
       "controversies": "Missed Badr solely because he was sent on reconnaissance; assigned a full share by Prophet ﷺ.",
-      "references": ["Sunan Abu Dawud #4649", "Jami' at-Tirmidhi #3757"],
-      "places": ["Mecca", "Medina", "Damascus"],
-      "relatedIds": ["umar", "abu_ubaydah", "yarmouk"],
+      "references": [
+        "Sunan Abu Dawud #4649",
+        "Jami' at-Tirmidhi #3757"
+      ],
+      "places": [
+        "Mecca",
+        "Medina",
+        "Damascus"
+      ],
+      "relatedIds": [
+        "umar",
+        "abu_ubaydah",
+        "yarmouk"
+      ],
       "quranRefs": [],
       "status": "verified",
       "sourceTier": "primary"
@@ -346,23 +813,51 @@
       "name": "Abu Ubaydah ibn al-Jarrah",
       "nameAr": "أبو عبيدة بن الجراح رضي الله عنه",
       "fullName": "Amir ibn Abdullah ibn al-Jarrah al-Fihri",
-      "titles": ["Amin Hazihi al-Ummah (Trustworthy One of this Nation)", "Ashara Mubashara"],
+      "titles": [
+        "Amin Hazihi al-Ummah (Trustworthy One of this Nation)",
+        "Ashara Mubashara"
+      ],
       "category": "Sahabah & Commanders",
       "birthDeath": "c. 583 CE – 18 AH / 639 CE",
       "family": "Banu al-Harith ibn Fihr of Quraysh.",
       "birthplace": "Mecca",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Companions & early Syrian scholars"],
-      "achievements": ["Overall commander in the Levant during Yarmouk & Jerusalem", "Governor of Syria under Caliph Umar"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Companions & early Syrian scholars"
+      ],
+      "achievements": [
+        "Overall commander in the Levant during Yarmouk & Jerusalem",
+        "Governor of Syria under Caliph Umar"
+      ],
       "contributions": "Humility, integrity, and selfless leadership during the Plague of Amwas.",
-      "events": ["badr", "uhud", "yarmouk", "conquest_jerusalem_15ah"],
+      "events": [
+        "badr",
+        "uhud",
+        "yarmouk",
+        "conquest_jerusalem_15ah"
+      ],
       "books": [],
       "influence": "Celebrated for pairing military command with gentleness.",
       "significance": "Member of the Ashara Mubashara (Ten Promised Paradise).",
       "controversies": "None significant on his integrity; exact troop figures at Yarmouk vary across chronicles.",
-      "references": ["Sahih al-Bukhari #3744", "Sahih Muslim #2419"],
-      "places": ["Mecca", "Medina", "Damascus", "Jerusalem"],
-      "relatedIds": ["umar", "khalid_walid", "yarmouk", "conquest_jerusalem_15ah"],
+      "references": [
+        "Sahih al-Bukhari #3744",
+        "Sahih Muslim #2419"
+      ],
+      "places": [
+        "Mecca",
+        "Medina",
+        "Damascus",
+        "Jerusalem"
+      ],
+      "relatedIds": [
+        "umar",
+        "khalid_walid",
+        "yarmouk",
+        "conquest_jerusalem_15ah"
+      ],
       "quranRefs": [],
       "status": "verified",
       "sourceTier": "primary"
@@ -372,23 +867,43 @@
       "name": "Khadijah bint Khuwaylid",
       "nameAr": "خديجة بنت خويلد رضي الله عنها",
       "fullName": "Khadijah bint Khuwaylid ibn Asad al-Qurashiyyah",
-      "titles": ["Umm al-Mu'minin", "Al-Tahirah (The Pure)"],
+      "titles": [
+        "Umm al-Mu'minin",
+        "Al-Tahirah (The Pure)"
+      ],
       "category": "Sahabiyat & Ahl al-Bayt",
       "birthDeath": "c. 555 CE – 619 CE (Year of Sorrow)",
       "family": "First wife of Prophet Muhammad ﷺ; mother of Fatimah, Zaynab, Ruqayyah, Umm Kulthum.",
       "birthplace": "Mecca",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Early Meccan household"],
-      "achievements": ["Successful merchant leader", "First person to believe in Prophet Muhammad ﷺ", "Financially & emotionally sustained the early mission"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Early Meccan household"
+      ],
+      "achievements": [
+        "Successful merchant leader",
+        "First person to believe in Prophet Muhammad ﷺ",
+        "Financially & emotionally sustained the early mission"
+      ],
       "contributions": "Foundational pillar of early Islam.",
       "events": [],
       "books": [],
       "influence": "Enduring exemplar of female leadership, dignity, wisdom, and faith.",
       "significance": "Honoured as the foremost woman of her era (Sahih al-Bukhari #3816).",
       "controversies": "Her exact age at marriage (commonly 40; some early reports cite 28 or 35) is discussed by historians.",
-      "references": ["Sahih al-Bukhari #3816–3821", "Sahih Muslim #2430"],
-      "places": ["Mecca"],
-      "relatedIds": ["prophet_muhammad", "fatimah", "ali"],
+      "references": [
+        "Sahih al-Bukhari #3816–3821",
+        "Sahih Muslim #2430"
+      ],
+      "places": [
+        "Mecca"
+      ],
+      "relatedIds": [
+        "prophet_muhammad",
+        "fatimah",
+        "ali"
+      ],
       "quranRefs": [],
       "status": "verified",
       "sourceTier": "primary"
@@ -398,24 +913,50 @@
       "name": "Fatimah bint Muhammad",
       "nameAr": "فاطمة الزهراء رضي الله عنها",
       "fullName": "Fatimah bint Muhammad ibn Abdullah",
-      "titles": ["Al-Zahra", "Al-Batul", "Sayyidat Nisa' al-Jannah"],
+      "titles": [
+        "Al-Zahra",
+        "Al-Batul",
+        "Sayyidat Nisa' al-Jannah"
+      ],
       "category": "Sahabiyat & Ahl al-Bayt",
       "birthDeath": "c. 605/615 CE – 11 AH / 632 CE",
       "family": "Youngest daughter of Prophet ﷺ & Khadijah; Wife of Ali ibn Abi Talib; Mother of Hasan, Husayn, Zaynab.",
       "birthplace": "Mecca",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Hasan, Husayn, Zaynab bint Ali"],
-      "achievements": ["Preserved prophetic family lineage", "Devotion, humility, and charity"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Hasan, Husayn, Zaynab bint Ali"
+      ],
+      "achievements": [
+        "Preserved prophetic family lineage",
+        "Devotion, humility, and charity"
+      ],
       "contributions": "Central revered figure of Ahl al-Bayt across all Muslim traditions.",
-      "events": ["uhud", "conquest_makkah"],
+      "events": [
+        "uhud",
+        "conquest_makkah"
+      ],
       "books": [],
       "influence": "Universally honoured across Sunni and Shia communities.",
       "significance": "Passing roughly six months after Prophet ﷺ.",
       "controversies": "Sunni and Shia accounts differ regarding the Fadak inheritance dispute following 11 AH.",
-      "references": ["Sahih al-Bukhari #3714, #3767", "Sahih Muslim #2449"],
-      "places": ["Mecca", "Medina"],
-      "relatedIds": ["prophet_muhammad", "khadijah", "ali"],
-      "quranRefs": ["33:33"],
+      "references": [
+        "Sahih al-Bukhari #3714, #3767",
+        "Sahih Muslim #2449"
+      ],
+      "places": [
+        "Mecca",
+        "Medina"
+      ],
+      "relatedIds": [
+        "prophet_muhammad",
+        "khadijah",
+        "ali"
+      ],
+      "quranRefs": [
+        "33:33"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
@@ -424,24 +965,48 @@
       "name": "Aisha bint Abi Bakr",
       "nameAr": "عائشة بنت أبي بكر رضي الله عنها",
       "fullName": "Aisha bint Abi Bakr al-Taymiyyah",
-      "titles": ["Umm al-Mu'minin", "Al-Siddiqah"],
+      "titles": [
+        "Umm al-Mu'minin",
+        "Al-Siddiqah"
+      ],
       "category": "Sahabiyat & Scholars",
       "birthDeath": "c. 613 CE – 58 AH / 678 CE",
       "family": "Daughter of Abu Bakr al-Siddiq; Wife of Prophet ﷺ.",
       "birthplace": "Mecca",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Urwah ibn al-Zubayr, Qasim ibn Muhammad, Amrah bint Abd al-Rahman, Abu Musa al-Ash'ari"],
-      "achievements": ["Transmitted 2,210 Hadith", "Foremost jurist, exegete, poet, and medical/literary authority among Companions"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Urwah ibn al-Zubayr, Qasim ibn Muhammad, Amrah bint Abd al-Rahman, Abu Musa al-Ash'ari"
+      ],
+      "achievements": [
+        "Transmitted 2,210 Hadith",
+        "Foremost jurist, exegete, poet, and medical/literary authority among Companions"
+      ],
       "contributions": "One of the primary sources for prophetic domestic life, jurisprudence, and Seerah.",
       "events": [],
-      "books": ["Transmitted 2,210 narrations preserved across Kutub al-Sittah"],
+      "books": [
+        "Transmitted 2,210 narrations preserved across Kutub al-Sittah"
+      ],
       "influence": "Profound foundational impact on Sunni Hadith & Fiqh.",
       "significance": "Demonstrates the central intellectual leadership of women in early Islamic scholarship.",
       "controversies": "Historical debates exist regarding her exact age at marriage (classical Hadith vs revisionist chronological assessments) and her involvement in the Battle of the Camel.",
-      "references": ["Sahih al-Bukhari #3768–3775", "Al-Zarkashi, Al-Ijabah"],
-      "places": ["Mecca", "Medina"],
-      "relatedIds": ["prophet_muhammad", "abu_bakr", "bukhari"],
-      "quranRefs": ["24:11"],
+      "references": [
+        "Sahih al-Bukhari #3768–3775",
+        "Al-Zarkashi, Al-Ijabah"
+      ],
+      "places": [
+        "Mecca",
+        "Medina"
+      ],
+      "relatedIds": [
+        "prophet_muhammad",
+        "abu_bakr",
+        "bukhari"
+      ],
+      "quranRefs": [
+        "24:11"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
@@ -450,24 +1015,49 @@
       "name": "Zayd ibn Thabit",
       "nameAr": "زيد بن ثابت رضي الله عنه",
       "fullName": "Zayd ibn Thabit ibn al-Dahhak al-Khazraji al-Ansari",
-      "titles": ["Katib al-Wahy (Chief Scribe of Revelation)", "Head of Quran Compilation"],
+      "titles": [
+        "Katib al-Wahy (Chief Scribe of Revelation)",
+        "Head of Quran Compilation"
+      ],
       "category": "Sahabah & Quran Scholars",
       "birthDeath": "c. 611 CE – 45 AH / 665 CE",
       "family": "Khazraj tribe of Medina (Ansar).",
       "birthplace": "Medina",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Ibn Abbas, Ibn Umar, Abu Hurayrah, Kharijah ibn Zayd"],
-      "achievements": ["Mastered Hebrew/Syriac writing swiftly at Prophet ﷺ's request", "Chaired BOTH Abu Bakr's and Uthman's Quran compilation committees", "Leading expert in inheritance law (fara'id)"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Ibn Abbas, Ibn Umar, Abu Hurayrah, Kharijah ibn Zayd"
+      ],
+      "achievements": [
+        "Mastered Hebrew/Syriac writing swiftly at Prophet ﷺ's request",
+        "Chaired BOTH Abu Bakr's and Uthman's Quran compilation committees",
+        "Leading expert in inheritance law (fara'id)"
+      ],
       "contributions": "Primary human custodian of the written Quranic manuscript.",
-      "events": ["trench"],
-      "books": ["Standard Uthmani Mushaf compilation"],
+      "events": [
+        "trench"
+      ],
+      "books": [
+        "Standard Uthmani Mushaf compilation"
+      ],
       "influence": "Cornerstone of Quranic preservation sciences.",
       "significance": "Trusted across three caliphates for absolute accuracy and memory.",
       "controversies": "None on his textual integrity.",
-      "references": ["Sahih al-Bukhari #4986–4987"],
-      "places": ["Medina"],
-      "relatedIds": ["abu_bakr", "uthman", "prophet_muhammad"],
-      "quranRefs": ["15:9"],
+      "references": [
+        "Sahih al-Bukhari #4986–4987"
+      ],
+      "places": [
+        "Medina"
+      ],
+      "relatedIds": [
+        "abu_bakr",
+        "uthman",
+        "prophet_muhammad"
+      ],
+      "quranRefs": [
+        "15:9"
+      ],
       "status": "verified",
       "sourceTier": "primary"
     },
@@ -476,23 +1066,49 @@
       "name": "Khalid ibn al-Walid",
       "nameAr": "خالد بن الوليد رضي الله عنه",
       "fullName": "Khalid ibn al-Walid ibn al-Mughirah al-Makhzumi",
-      "titles": ["Sayfullah al-Maslul (The Drawn Sword of Allah)"],
+      "titles": [
+        "Sayfullah al-Maslul (The Drawn Sword of Allah)"
+      ],
       "category": "Sahabah & Commanders",
       "birthDeath": "c. 585 CE – 21 AH / 642 CE",
       "family": "Banu Makhzum of Quraysh.",
       "birthplace": "Mecca",
-      "teachers": ["Prophet Muhammad ﷺ"],
-      "students": ["Early Muslim military leadership"],
-      "achievements": ["Undefeated military commander across dozens of engagements", "Master strategist at Mu'tah, Yamama, Iraq, and Yarmouk"],
+      "teachers": [
+        "Prophet Muhammad ﷺ"
+      ],
+      "students": [
+        "Early Muslim military leadership"
+      ],
+      "achievements": [
+        "Undefeated military commander across dozens of engagements",
+        "Master strategist at Mu'tah, Yamama, Iraq, and Yarmouk"
+      ],
       "contributions": "Preserved early Muslim frontiers and famously accepted Caliph Umar's dismissal from command with humble obedience.",
-      "events": ["uhud", "conquest_makkah", "yarmouk"],
+      "events": [
+        "uhud",
+        "conquest_makkah",
+        "yarmouk"
+      ],
       "books": [],
       "influence": "Studied globally in military history curricula.",
       "significance": "Fought against Muslims at Uhud before embracing Islam in 8 AH and dedicating his life to its defence.",
       "controversies": "Classical sources discuss the Malik ibn Nuwayrah incident (11 AH) and Umar's decision to transfer command to Abu Ubaydah.",
-      "references": ["Sahih al-Bukhari #3757 (Title: Sword of Allah)", "Al-Tabari, Tarikh"],
-      "places": ["Mecca", "Medina", "Damascus", "Homs"],
-      "relatedIds": ["umar", "abu_ubaydah", "yarmouk", "uhud"],
+      "references": [
+        "Sahih al-Bukhari #3757 (Title: Sword of Allah)",
+        "Al-Tabari, Tarikh"
+      ],
+      "places": [
+        "Mecca",
+        "Medina",
+        "Damascus",
+        "Homs"
+      ],
+      "relatedIds": [
+        "umar",
+        "abu_ubaydah",
+        "yarmouk",
+        "uhud"
+      ],
       "quranRefs": [],
       "status": "reviewed",
       "sourceTier": "classical"
@@ -502,23 +1118,54 @@
       "name": "Salahuddin Ayyubi (Saladin)",
       "nameAr": "صلاح الدين الأيوبي",
       "fullName": "Al-Malik al-Nasir Salah al-Din Yusuf ibn Ayyub",
-      "titles": ["Sultan of Egypt & Syria", "Liberator of Jerusalem"],
+      "titles": [
+        "Sultan of Egypt & Syria",
+        "Liberator of Jerusalem"
+      ],
       "category": "Sultans & Commanders",
       "birthDeath": "532 AH / 1137 CE – 589 AH / 1193 CE",
       "family": "Kurdish Ayyubid family from Tikrit; son of Najm al-Din Ayyub.",
       "birthplace": "Tikrit, Iraq",
-      "teachers": ["Nur ad-Din Zangi (political mentor)", "Damascene Hadith & Shafi'i scholars"],
-      "students": ["His sons al-Afdal, al-Aziz, al-Zahir"],
-      "achievements": ["Founded the Ayyubid Dynasty", "Unified Egypt, Syria & Levant", "Victory at Battle of Hattin (583 AH / 1187 CE)", "Merciful Liberation of Jerusalem (1187 CE)"],
+      "teachers": [
+        "Nur ad-Din Zangi (political mentor)",
+        "Damascene Hadith & Shafi'i scholars"
+      ],
+      "students": [
+        "His sons al-Afdal, al-Aziz, al-Zahir"
+      ],
+      "achievements": [
+        "Founded the Ayyubid Dynasty",
+        "Unified Egypt, Syria & Levant",
+        "Victory at Battle of Hattin (583 AH / 1187 CE)",
+        "Merciful Liberation of Jerusalem (1187 CE)"
+      ],
       "contributions": "Restored Sunni scholarship institutions (madrasas), abolished Fatimid division peacefully, and modeled chivalry respected across both Muslim and European chronicles.",
-      "events": ["hattin", "conquest_jerusalem_583ah"],
-      "books": ["Patron of scholars including Baha al-Din ibn Shaddad & al-Qadi al-Fadil"],
+      "events": [
+        "hattin",
+        "conquest_jerusalem_583ah"
+      ],
+      "books": [
+        "Patron of scholars including Baha al-Din ibn Shaddad & al-Qadi al-Fadil"
+      ],
       "influence": "Symbol of justice, unity, and magnanimity in both Islamic and world history.",
       "significance": "Transformed the Crusader-era Levant and died famously leaving virtually no personal wealth.",
       "controversies": "Historians note complex dynastic politics after Nur ad-Din Zangi's death while generally admiring his restraint in victory.",
-      "references": ["Baha al-Din ibn Shaddad, Al-Nawadir al-Sultaniyyah", "Ibn al-Athir, Al-Kamil fi'l-Tarikh"],
-      "places": ["Tikrit", "Damascus", "Cairo", "Jerusalem"],
-      "relatedIds": ["nur_ad_din", "hattin", "conquest_jerusalem_583ah", "ayyubid"],
+      "references": [
+        "Baha al-Din ibn Shaddad, Al-Nawadir al-Sultaniyyah",
+        "Ibn al-Athir, Al-Kamil fi'l-Tarikh"
+      ],
+      "places": [
+        "Tikrit",
+        "Damascus",
+        "Cairo",
+        "Jerusalem"
+      ],
+      "relatedIds": [
+        "nur_ad_din",
+        "hattin",
+        "conquest_jerusalem_583ah",
+        "ayyubid"
+      ],
       "quranRefs": [],
       "status": "reviewed",
       "sourceTier": "classical"
@@ -528,23 +1175,42 @@
       "name": "Nur ad-Din Mahmud Zangi",
       "nameAr": "نور الدين محمود زنكي",
       "fullName": "Al-Malik al-'Adil Nur al-Din Mahmud ibn Imad al-Din Zangi",
-      "titles": ["Al-Malik al-'Adil (The Just King)"],
+      "titles": [
+        "Al-Malik al-'Adil (The Just King)"
+      ],
       "category": "Sultans & Rulers",
       "birthDeath": "511 AH / 1118 CE – 569 AH / 1174 CE",
       "family": "Zengid dynasty of Aleppo and Mosul.",
       "birthplace": "Mosul / Aleppo",
-      "teachers": ["Classical Hanafi & Hadith scholars of Syria"],
-      "students": ["Mentored Salahuddin Ayyubi"],
-      "achievements": ["Unified northern Syria & Edessa", "Commissioned the famed minbar destined for Al-Aqsa Mosque", "Built hospitals, madrasas, and justice courts (dar al-'adl)"],
+      "teachers": [
+        "Classical Hanafi & Hadith scholars of Syria"
+      ],
+      "students": [
+        "Mentored Salahuddin Ayyubi"
+      ],
+      "achievements": [
+        "Unified northern Syria & Edessa",
+        "Commissioned the famed minbar destined for Al-Aqsa Mosque",
+        "Built hospitals, madrasas, and justice courts (dar al-'adl)"
+      ],
       "contributions": "Laid the moral, institutional, and strategic foundation for Salahuddin's liberation of Jerusalem.",
       "events": [],
       "books": [],
       "influence": "Revered by Ibn Kathir & Ibn al-Athir as one of history's most just rulers.",
       "significance": "Prepared the Levantine intellectual and political revival.",
       "controversies": "Brief late tensions with Salahuddin over Egyptian coordination before his passing in 1174 CE.",
-      "references": ["Ibn al-Athir, Al-Kamil", "Ibn Kathir, Al-Bidayah wa'l-Nihayah"],
-      "places": ["Aleppo", "Damascus"],
-      "relatedIds": ["salahuddin", "ayyubid"],
+      "references": [
+        "Ibn al-Athir, Al-Kamil",
+        "Ibn Kathir, Al-Bidayah wa'l-Nihayah"
+      ],
+      "places": [
+        "Aleppo",
+        "Damascus"
+      ],
+      "relatedIds": [
+        "salahuddin",
+        "ayyubid"
+      ],
       "quranRefs": [],
       "status": "reviewed",
       "sourceTier": "classical"
@@ -554,23 +1220,48 @@
       "name": "Sultan Mehmed II (Al-Fatih)",
       "nameAr": "السلطان محمد الفاتح",
       "fullName": "Mehmed II ibn Murad II (Ottoman Dynasty)",
-      "titles": ["Al-Fatih (The Conqueror)", "Kayser-i Rum"],
+      "titles": [
+        "Al-Fatih (The Conqueror)",
+        "Kayser-i Rum"
+      ],
       "category": "Sultans & Commanders",
       "birthDeath": "835 AH / 1432 CE – 886 AH / 1481 CE",
       "family": "Son of Sultan Murad II.",
       "birthplace": "Edirne (Adrianople)",
-      "teachers": ["Akshamsaddin", "Molla Gurani"],
-      "students": ["Ottoman imperial court"],
-      "achievements": ["Conquest of Constantinople (29 May 1453 CE / 857 AH)", "Founded the Sahn-i Seman madrasa complex", "Rebuilt Istanbul as a multicultural imperial capital"],
+      "teachers": [
+        "Akshamsaddin",
+        "Molla Gurani"
+      ],
+      "students": [
+        "Ottoman imperial court"
+      ],
+      "achievements": [
+        "Conquest of Constantinople (29 May 1453 CE / 857 AH)",
+        "Founded the Sahn-i Seman madrasa complex",
+        "Rebuilt Istanbul as a multicultural imperial capital"
+      ],
       "contributions": "Protected Greek Orthodox religious autonomy under the millet framework; patron of astronomy, engineering, and arts.",
-      "events": ["constantinople_1453"],
-      "books": ["Poetic diwan under pen-name 'Avni'"],
+      "events": [
+        "constantinople_1453"
+      ],
+      "books": [
+        "Poetic diwan under pen-name 'Avni'"
+      ],
       "influence": "Reshaped European and Mediterranean geopolitical history.",
       "significance": "Concluded the Byzantine Empire and initiated the classical Ottoman zenith.",
       "controversies": "Historical accounts vary on pillage limits during the initial hours following the breach of the walls.",
-      "references": ["Halil Inalcik, The Ottoman Empire", "Ibn Kemal / Tursun Beg chronicles"],
-      "places": ["Edirne", "Istanbul"],
-      "relatedIds": ["constantinople_1453", "ottoman"],
+      "references": [
+        "Halil Inalcik, The Ottoman Empire",
+        "Ibn Kemal / Tursun Beg chronicles"
+      ],
+      "places": [
+        "Edirne",
+        "Istanbul"
+      ],
+      "relatedIds": [
+        "constantinople_1453",
+        "ottoman"
+      ],
       "quranRefs": [],
       "status": "reviewed",
       "sourceTier": "modern_academic"
@@ -580,23 +1271,50 @@
       "name": "Ibn Sina (Avicenna)",
       "nameAr": "ابن سينا",
       "fullName": "Abu Ali al-Husayn ibn Abdullah ibn Sina",
-      "titles": ["Al-Shaykh al-Ra'is", "Prince of Physicians"],
+      "titles": [
+        "Al-Shaykh al-Ra'is",
+        "Prince of Physicians"
+      ],
       "category": "Scientists & Philosophers",
       "birthDeath": "370 AH / 980 CE – 428 AH / 1037 CE",
       "family": "Persian scholarly family from Balkh/Bukhara.",
       "birthplace": "Afshana, near Bukhara (Uzbekistan)",
-      "teachers": ["Abu Abdullah al-Natili", "Extensive self-study of al-Farabi"],
-      "students": ["Abu Ubayd al-Juzjani", "Bahmanyar"],
-      "achievements": ["Authored Al-Qanun fi'l-Tibb (Canon of Medicine), standard textbook in Europe & Asia for ~600 years", "Authored Kitab al-Shifa'"],
+      "teachers": [
+        "Abu Abdullah al-Natili",
+        "Extensive self-study of al-Farabi"
+      ],
+      "students": [
+        "Abu Ubayd al-Juzjani",
+        "Bahmanyar"
+      ],
+      "achievements": [
+        "Authored Al-Qanun fi'l-Tibb (Canon of Medicine), standard textbook in Europe & Asia for ~600 years",
+        "Authored Kitab al-Shifa'"
+      ],
       "contributions": "Foundational synthesis of medicine, pharmacology, logic, and classical philosophy.",
       "events": [],
-      "books": ["Al-Qanun fi'l-Tibb", "Kitab al-Shifa'"],
+      "books": [
+        "Al-Qanun fi'l-Tibb",
+        "Kitab al-Shifa'"
+      ],
       "influence": "Monumental bridge between classical Greek, Islamic Golden Age, and European Renaissance medicine.",
       "significance": "Central figure of Central Asian & Persian Islamic Golden Age science.",
       "controversies": "His metaphysical positions (e.g. eternity of the world) were sharply critiqued by Imam al-Ghazali in Tahafut al-Falasifah.",
-      "references": ["Stanford Encyclopedia of Philosophy (Ibn Sina)", "Al-Ghazali, Tahafut al-Falasifah"],
-      "places": ["Bukhara", "Isfahan", "Hamadan"],
-      "relatedIds": ["ghazali", "al_khwarizmi", "central_asia", "persia"],
+      "references": [
+        "Stanford Encyclopedia of Philosophy (Ibn Sina)",
+        "Al-Ghazali, Tahafut al-Falasifah"
+      ],
+      "places": [
+        "Bukhara",
+        "Isfahan",
+        "Hamadan"
+      ],
+      "relatedIds": [
+        "ghazali",
+        "al_khwarizmi",
+        "central_asia",
+        "persia"
+      ],
       "quranRefs": [],
       "status": "reviewed",
       "sourceTier": "modern_academic"
@@ -606,23 +1324,47 @@
       "name": "Muhammad ibn Musa al-Khwarizmi",
       "nameAr": "محمد بن موسى الخوارزمي",
       "fullName": "Abu Abdullah Muhammad ibn Musa al-Khwarizmi",
-      "titles": ["Father of Algebra", "Eponym of 'Algorithm'"],
+      "titles": [
+        "Father of Algebra",
+        "Eponym of 'Algorithm'"
+      ],
       "category": "Scientists",
       "birthDeath": "c. 780 CE – c. 850 CE",
       "family": "Persian/Khwarazmian heritage.",
       "birthplace": "Khwarazm (Central Asia)",
-      "teachers": ["House of Wisdom (Bayt al-Hikmah) circle, Baghdad"],
-      "students": ["Abbasid mathematical school"],
-      "achievements": ["Authored Al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabalah (origin of 'algebra')", "Popularised Hindu-Arabic decimal numerals & zero", "World geography & astronomical tables (Zij al-Sindhind)"],
+      "teachers": [
+        "House of Wisdom (Bayt al-Hikmah) circle, Baghdad"
+      ],
+      "students": [
+        "Abbasid mathematical school"
+      ],
+      "achievements": [
+        "Authored Al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabalah (origin of 'algebra')",
+        "Popularised Hindu-Arabic decimal numerals & zero",
+        "World geography & astronomical tables (Zij al-Sindhind)"
+      ],
       "contributions": "Directly coined algebra and inspired the Latin word 'algorithm' (Algoritmi).",
       "events": [],
-      "books": ["Al-Jabr wal-Muqabalah", "Kitab Surat al-Ard"],
+      "books": [
+        "Al-Jabr wal-Muqabalah",
+        "Kitab Surat al-Ard"
+      ],
       "influence": "Foundation of modern mathematics, engineering, and computing.",
       "significance": "Flagship scholar of the Abbasid House of Wisdom.",
       "controversies": "Exact birth/death years remain approximate in historical records.",
-      "references": ["Dictionary of Scientific Biography", "Al-Jabr critical editions"],
-      "places": ["Baghdad", "Khwarazm"],
-      "relatedIds": ["abbasid", "ibn_sina", "central_asia"],
+      "references": [
+        "Dictionary of Scientific Biography",
+        "Al-Jabr critical editions"
+      ],
+      "places": [
+        "Baghdad",
+        "Khwarazm"
+      ],
+      "relatedIds": [
+        "abbasid",
+        "ibn_sina",
+        "central_asia"
+      ],
       "quranRefs": [],
       "status": "reviewed",
       "sourceTier": "modern_academic"
@@ -632,23 +1374,44 @@
       "name": "Ibn Battuta",
       "nameAr": "ابن بطوطة",
       "fullName": "Abu Abdullah Muhammad ibn Abdullah al-Lawati al-Tanji",
-      "titles": ["Shams al-Din", "Greatest Pre-Modern Traveller"],
+      "titles": [
+        "Shams al-Din",
+        "Greatest Pre-Modern Traveller"
+      ],
       "category": "Historians & Travellers",
       "birthDeath": "703 AH / 1304 CE – 769/770 AH / 1368–1369 CE",
       "family": "Berber Maliki legal family of Tangier.",
       "birthplace": "Tangier, Morocco",
-      "teachers": ["Maliki scholars of North Africa & Damascus"],
-      "students": ["Dictated Rihlah to Ibn Juzayy"],
-      "achievements": ["Travelled over ~115,000 km across Africa, Middle East, India, Southeast Asia & China"],
+      "teachers": [
+        "Maliki scholars of North Africa & Damascus"
+      ],
+      "students": [
+        "Dictated Rihlah to Ibn Juzayy"
+      ],
+      "achievements": [
+        "Travelled over ~115,000 km across Africa, Middle East, India, Southeast Asia & China"
+      ],
       "contributions": "Irreplaceable first-hand 14th-century ethnographic & historical chronicle of the Muslim world.",
       "events": [],
-      "books": ["Tuhfat al-Nuzzar (Al-Rihlah)"],
+      "books": [
+        "Tuhfat al-Nuzzar (Al-Rihlah)"
+      ],
       "influence": "Essential primary travel source for medieval world history.",
       "significance": "Documented vibrant unity and diversity across Dar al-Islam.",
       "controversies": "Modern historians note certain far-east itineraries (e.g. parts of China) may combine personal travel with hearsay.",
-      "references": ["H. A. R. Gibb, The Travels of Ibn Battuta (Hakluyt Society)"],
-      "places": ["Tangier", "Cairo", "Delhi", "Damascus"],
-      "relatedIds": ["mamluk", "andalusia"],
+      "references": [
+        "H. A. R. Gibb, The Travels of Ibn Battuta (Hakluyt Society)"
+      ],
+      "places": [
+        "Tangier",
+        "Cairo",
+        "Delhi",
+        "Damascus"
+      ],
+      "relatedIds": [
+        "mamluk",
+        "andalusia"
+      ],
       "quranRefs": [],
       "status": "reviewed",
       "sourceTier": "classical"
@@ -658,23 +1421,43 @@
       "name": "Sheikh Nur-ud-Din Noorani (Nund Rishi)",
       "nameAr": "شيخ نور الدين نوراني (نند رشي)",
       "fullName": "Sheikh Nur-ud-Din Wali (Nund Rishi)",
-      "titles": ["Alamdar-e-Kashmir", "Sheikh-ul-Alam"],
+      "titles": [
+        "Alamdar-e-Kashmir",
+        "Sheikh-ul-Alam"
+      ],
       "category": "Regional Scholars & Spirituality",
       "birthDeath": "779 AH / 1377 CE – 842 AH / 1438 CE",
       "family": "Kashmiri heritage from Kaimoh.",
       "birthplace": "Kaimoh, Kashmir",
-      "teachers": ["Influenced by Mir Sayyid Ali Hamadani's spiritual legacy"],
-      "students": ["Baba Bamuddin Rishi, Baba Zain-ud-Din Rishi, Baba Latif-ud-Din Rishi"],
-      "achievements": ["Founder of the indigenous Kashmiri Rishi Sufi order", "Composed timeless Kashmiri poetry (Shruks) teaching compassion, ecology, humility & Tawhid"],
+      "teachers": [
+        "Influenced by Mir Sayyid Ali Hamadani's spiritual legacy"
+      ],
+      "students": [
+        "Baba Bamuddin Rishi, Baba Zain-ud-Din Rishi, Baba Latif-ud-Din Rishi"
+      ],
+      "achievements": [
+        "Founder of the indigenous Kashmiri Rishi Sufi order",
+        "Composed timeless Kashmiri poetry (Shruks) teaching compassion, ecology, humility & Tawhid"
+      ],
       "contributions": "Harmonised Quranic ethics with Kashmiri vernacular poetry and social harmony.",
       "events": [],
-      "books": ["Kulliyat-e-Sheikh-ul-Alam (poetry collections preserved orally and in manuscripts)"],
+      "books": [
+        "Kulliyat-e-Sheikh-ul-Alam (poetry collections preserved orally and in manuscripts)"
+      ],
       "influence": "Deeply revered pillar of Kashmiri cultural and spiritual history.",
       "significance": "Central figure in Islamic history of Kashmir.",
       "controversies": "Exact dates and attribution of individual Kashmiri Shruks vary across oral manuscripts.",
-      "references": ["Muhammad Ishaq Khan, Kashmir's Transition to Islam", "Kashmiri academic collections"],
-      "places": ["Kashmir", "Charar-e-Sharief"],
-      "relatedIds": ["kashmir"],
+      "references": [
+        "Muhammad Ishaq Khan, Kashmir's Transition to Islam",
+        "Kashmiri academic collections"
+      ],
+      "places": [
+        "Kashmir",
+        "Charar-e-Sharief"
+      ],
+      "relatedIds": [
+        "kashmir"
+      ],
       "quranRefs": [],
       "status": "reviewed",
       "sourceTier": "modern_academic"

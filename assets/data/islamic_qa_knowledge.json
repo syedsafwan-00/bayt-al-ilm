@@ -1,0 +1,342 @@
+{
+  "schemaVersion": "1.0",
+  "policy": "Grounded strictly in Qur'an (Tanzil v1.1), verified Hadith references, recognised classical Tafsir, and documented classical scholarship. Zero Biblical or Wikipedia authority.",
+  "lastVerified": "2026-12-25",
+  "topics": [
+    {
+      "id": "prophet_adam_dossier",
+      "title": "Prophet Adam (AS) — Islamic Perspective",
+      "titleAr": "النبي آدم عليه السلام",
+      "category": "Aqeedah & Prophets",
+      "aliases": [
+        "adam",
+        "prophet adam",
+        "adam as",
+        "adam alaihis salam",
+        "hawwa",
+        "creation of adam",
+        "first prophet",
+        "آدم"
+      ],
+      "sourceLabel": "PRIMARY ISLAMIC SOURCE",
+      "verificationStatus": "verified",
+      "summary": "In Islam, Prophet Adam (AS) is the first human being, the first prophet, and the father of humankind (Abu al-Bashar). Allah created him directly from clay/dust, breathed spirit into him, taught him the names of all things, and commanded the angels to prostrate to him in honour. When Adam and Hawwa ate from the forbidden tree, both repented sincerely and Allah forgave them (Qur'an 2:37, 7:23). Islam explicitly rejects hereditary 'original sin' (Qur'an 6:164, 53:38).",
+      "quranRefs": [
+        "2:30",
+        "2:31",
+        "2:34",
+        "2:35",
+        "2:37",
+        "3:59",
+        "7:11",
+        "7:23",
+        "15:28",
+        "20:115",
+        "38:71",
+        "6:164"
+      ],
+      "hadithRefs": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "reference": "Book 60, Hadith #3326",
+          "narrator": "Abu Hurairah (RA)",
+          "grade": "Sahih (Agreed upon in Sahih al-Bukhari)",
+          "authority": "Imam al-Bukhari",
+          "summary": "Allah created Adam sixty cubits tall, instructed him to greet a group of angels with Salam, and taught that Salam is the greeting of him and his descendants."
+        }
+      ],
+      "tafsirNotes": "Tafsir Ibn Kathir, al-Tabari, and al-Qurtubi explain Qur'an 2:30–38 as establishing human stewardship (khilafah), honour through knowledge, the enmity of Iblis, and Allah's mercy through repentance. They warn against treating unverified Isra'iliyyat reports (such as the type of forbidden fruit or exact landing place) as binding Islamic belief.",
+      "disputedPoints": [
+        "Exact earthly descent location (various classical reports mention Serendib/Sri Lanka or Arafat/Makkah — none are fixed in the Qur'an or Sahih Hadith).",
+        "Specific identity/species of the forbidden tree in Paradise (Qur'an intentionally leaves it unspecified).",
+        "Detailed chronology between Adam (AS) and later prophets (not specified in canonical texts)."
+      ],
+      "references": [
+        {
+          "title": "The Holy Qur'an — Surah al-Baqarah 2:30–38; al-A'raf 7:11–25; Ta-Ha 20:115–123",
+          "author": "Tanzil Uthmani v1.1",
+          "category": "Qur'an",
+          "label": "PRIMARY ISLAMIC SOURCE",
+          "url": "https://tanzil.net/#2:30"
+        },
+        {
+          "title": "Sahih al-Bukhari #3326",
+          "author": "Imam Muhammad ibn Ismail al-Bukhari",
+          "category": "Hadith",
+          "label": "HADITH REFERENCE",
+          "url": "https://sunnah.com/bukhari:3326"
+        },
+        {
+          "title": "Tafsir al-Quran al-'Azim (Surah 2:30–38)",
+          "author": "Hafiz Ibn Kathir (d. 774 AH)",
+          "category": "Tafsir",
+          "label": "CLASSICAL TAFSIR",
+          "url": "https://quran.com/2:30/tafsirs/en-tafisr-ibn-kathir"
+        }
+      ]
+    },
+    {
+      "id": "prophet_ibrahim_dossier",
+      "title": "Prophet Ibrahim (AS) — Khalilullah",
+      "titleAr": "النبي إبراهيم عليه السلام — خليل الله",
+      "category": "Aqeedah & Prophets",
+      "aliases": [
+        "ibrahim",
+        "prophet ibrahim",
+        "ibrahim as",
+        "khalilullah",
+        "abraham",
+        "kaaba",
+        "ismail",
+        "ishaq",
+        "إبراهيم"
+      ],
+      "sourceLabel": "PRIMARY ISLAMIC SOURCE",
+      "verificationStatus": "verified",
+      "summary": "Prophet Ibrahim (AS) holds the title Khalilullah (Friend of Allah, Qur'an 4:125) and is the foremost exemplar of pure monotheism (Hanifiyyah). He stood against idolatry, survived the fire by Allah's command (Qur'an 21:69), rebuilt the Kaaba in Makkah with his son Prophet Ismail (AS) (Qur'an 2:127), and established the foundations of Hajj. Muslims send blessings upon Ibrahim (AS) and his family in every obligatory prayer (Salat al-Ibrahimiyyah).",
+      "quranRefs": [
+        "2:124",
+        "2:127",
+        "4:125",
+        "6:74",
+        "14:37",
+        "21:69",
+        "37:102",
+        "87:19"
+      ],
+      "hadithRefs": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "reference": "Book 60, Hadith #3350",
+          "narrator": "Abu Hurairah (RA)",
+          "grade": "Sahih",
+          "authority": "Imam al-Bukhari",
+          "summary": "Narrates Ibrahim's (AS) intercession for his father Azar on the Day of Resurrection."
+        },
+        {
+          "collection": "Sahih al-Bukhari",
+          "reference": "Book 60, Hadith #3364",
+          "narrator": "Ibn Abbas (RA)",
+          "grade": "Sahih",
+          "authority": "Imam al-Bukhari",
+          "summary": "Relates the settling of Hajar and infant Ismail (AS) in the valley of Makkah, the miracle of Zamzam, and the raising of the Kaaba's foundations."
+        }
+      ],
+      "tafsirNotes": "Tafsir Ibn Kathir (2:124–129, 6:74) highlights Ibrahim's (AS) leadership in faith (imamah) following steadfast trials, his supplication for a messenger from among the descendants of Ismail (fulfilled in Prophet Muhammad ﷺ), and the Qur'anic distinction between his monotheistic lineage and polytheism.",
+      "disputedPoints": [
+        "Classical mufassirun discuss whether 'Azar' (Qur'an 6:74) was Ibrahim's biological father, his epithet, or a paternal uncle/guardian.",
+        "Regarding the sacrifice (al-dhabih, Qur'an 37:102), the majority of later Sunni scholars (incl. Ibn Kathir) identify Ismail (AS), while some earlier reports mention Ishaq (AS) — the Qur'an leaves the son unnamed at that verse."
+      ],
+      "references": [
+        {
+          "title": "The Holy Qur'an — Surah 2:124–129, 6:74–83, 21:51–73, 37:99–113",
+          "author": "Tanzil Uthmani v1.1",
+          "category": "Qur'an",
+          "label": "PRIMARY ISLAMIC SOURCE",
+          "url": "https://tanzil.net/#2:124"
+        },
+        {
+          "title": "Sahih al-Bukhari #3350 & #3364",
+          "author": "Imam al-Bukhari",
+          "category": "Hadith",
+          "label": "HADITH REFERENCE",
+          "url": "https://sunnah.com/bukhari:3364"
+        },
+        {
+          "title": "Tafsir al-Quran al-'Azim (Surah 2:124–129)",
+          "author": "Hafiz Ibn Kathir",
+          "category": "Tafsir",
+          "label": "CLASSICAL TAFSIR",
+          "url": "https://quran.com/2:124/tafsirs/en-tafisr-ibn-kathir"
+        }
+      ]
+    },
+    {
+      "id": "surah_al_kahf_tafsir",
+      "title": "Surah Al-Kahf (Chapter 18) — Context & Classical Tafsir",
+      "titleAr": "سورة الكهف وتفسيرها",
+      "category": "Tafsir",
+      "aliases": [
+        "surah al-kahf",
+        "surah kahf",
+        "al-kahf",
+        "kahf",
+        "18:1",
+        "companions of the cave",
+        "ashab al-kahf",
+        "dhul qarnayn",
+        "khidr",
+        "الكهف"
+      ],
+      "sourceLabel": "CLASSICAL TAFSIR",
+      "verificationStatus": "verified",
+      "summary": "Surah al-Kahf (Surah 18, 110 verses, Meccan) opens with praise to Allah for revealing the uncrooked Book (18:1) and addresses four central trials of human life highlighted by classical scholars: trial of Faith (Companions of the Cave, 18:9–26), trial of Wealth (Owner of the Two Gardens, 18:32–44), trial of Knowledge (Musa and al-Khidr, 18:60–82), and trial of Power (Dhul-Qarnayn, 18:83–98).",
+      "quranRefs": [
+        "18:1",
+        "18:9",
+        "18:10",
+        "18:28",
+        "18:39",
+        "18:65",
+        "18:83",
+        "18:109",
+        "18:110"
+      ],
+      "hadithRefs": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "reference": "Book 66, Hadith #5011",
+          "narrator": "Al-Bara' (RA)",
+          "grade": "Sahih",
+          "authority": "Imam al-Bukhari",
+          "summary": "A companion recited Surah al-Kahf and a tranquil cloud (sakinah) descended because of the Qur'an's recitation."
+        }
+      ],
+      "tafsirNotes": "Tafsir Ibn Kathir's introduction to Surah 18 recounts classical seerah reports (from Ibn Ishaq) that Quraysh sent envoys to ask learned rabbis in Yathrib for test questions to put to the Prophet ﷺ (the youths, the traveller across the earth, and the soul). Ibn Kathir also gathers the Sahih narrations regarding reciting the opening ten verses for protection against the trial of Dajjal.",
+      "disputedPoints": [
+        "Exact number of the Companions of the Cave and their names (Qur'an 18:22 explicitly discourages speculation and leaves their count to Allah).",
+        "Exact historical identity of Dhul-Qarnayn (classical and modern scholars debate multiple hypotheses; none is definitively fixed in the Qur'an).",
+        "Whether al-Khidr was a prophet (majority scholarly view) or a righteous saint (wali)."
+      ],
+      "references": [
+        {
+          "title": "The Holy Qur'an — Surah al-Kahf 18:1–110",
+          "author": "Tanzil Uthmani v1.1",
+          "category": "Qur'an",
+          "label": "PRIMARY ISLAMIC SOURCE",
+          "url": "https://tanzil.net/#18:1"
+        },
+        {
+          "title": "Sahih al-Bukhari #5011",
+          "author": "Imam al-Bukhari",
+          "category": "Hadith",
+          "label": "HADITH REFERENCE",
+          "url": "https://sunnah.com/bukhari:5011"
+        },
+        {
+          "title": "Tafsir al-Quran al-'Azim (Surah al-Kahf)",
+          "author": "Hafiz Ibn Kathir",
+          "category": "Tafsir",
+          "label": "CLASSICAL TAFSIR",
+          "url": "https://quran.com/18:1/tafsirs/en-tafisr-ibn-kathir"
+        }
+      ]
+    },
+    {
+      "id": "sahih_vs_hasan_hadith",
+      "title": "Difference Between Sahih and Hasan Hadith (Mustalah al-Hadith)",
+      "titleAr": "الفرق بين الحديث الصحيح والحسن",
+      "category": "Hadith Sciences",
+      "aliases": [
+        "sahih",
+        "hasan",
+        "sahih and hasan",
+        "sahih vs hasan",
+        "difference between sahih and hasan",
+        "mustalah",
+        "hadith grading",
+        "hadith classification",
+        "authenticity grade"
+      ],
+      "sourceLabel": "ISLAMIC HISTORICAL SOURCE",
+      "verificationStatus": "verified",
+      "summary": "In classical Sunni Hadith sciences (Mustalah al-Hadith, e.g. Ibn al-Salah's Muqaddimah and Ibn Hajar's Nukhbat al-Fikar), BOTH Sahih (sound/authentic) and Hasan (good/fair) Hadith are accepted as valid legal and theological evidence (maqbul) when they meet five core conditions: (1) Connected chain (ittisal al-sanad), (2) Moral uprightness of every narrator ('adalah), (3) Precision of memory (dabt), (4) Freedom from hidden anomaly (shudhudh), and (5) Freedom from subtle defect ('illah). The key difference is the DEGREE of precision (dabt): a Sahih narrator possesses COMPLETE precision (tamm al-dabt), whereas a Hasan li-dhatihi narrator possesses SLIGHTLY LESS precision (khafif al-dabt) while remaining trustworthy.",
+      "quranRefs": [
+        "49:6",
+        "15:9"
+      ],
+      "hadithRefs": [],
+      "tafsirNotes": "Imam al-Tirmidhi (d. 279 AH) popularised the formal term 'Hasan' in Jami' at-Tirmidhi. Scholars also distinguish: (a) Sahih li-dhatihi (sound by itself), (b) Sahih li-ghayrihi (Hasan elevated to Sahih via corroborating chains), (c) Hasan li-dhatihi (good by itself), and (d) Hasan li-ghayrihi (mildly weak narration raised to Hasan through independent supporting routes free of severe weakness or fabrication).",
+      "disputedPoints": [
+        "Individual Hadith gradings can differ between qualified critics (e.g. al-Hakim, al-Dhahabi, Ibn Hajar, al-Albani, Shu'ayb al-Arna'ut) based on differing assessments of a narrator's memory or subtle defects ('ilal).",
+        "Imam al-Tirmidhi's compound label 'Hasan Sahih' has multiple scholarly explanations documented by Ibn Hajar (e.g. two chains—one Hasan and one Sahih—or scholarly hesitation between the two grades)."
+      ],
+      "references": [
+        {
+          "title": "Nukhbat al-Fikar fi Mustalah Ahl al-Athar",
+          "author": "Hafiz Ibn Hajar al-Asqalani (d. 852 AH)",
+          "category": "Hadith Sciences",
+          "label": "ISLAMIC HISTORICAL SOURCE",
+          "url": ""
+        },
+        {
+          "title": "Muqaddimah Ibn al-Salah (Ma'rifat Anwa' 'Ulum al-Hadith)",
+          "author": "Imam Ibn al-Salah (d. 643 AH)",
+          "category": "Hadith Sciences",
+          "label": "ISLAMIC HISTORICAL SOURCE",
+          "url": ""
+        },
+        {
+          "title": "Qur'an 49:6 (Principle of verifying transmitted reports)",
+          "author": "Tanzil Uthmani v1.1",
+          "category": "Qur'an",
+          "label": "PRIMARY ISLAMIC SOURCE",
+          "url": "https://tanzil.net/#49:6"
+        }
+      ]
+    },
+    {
+      "id": "hanafi_vs_shafii_asr",
+      "title": "Differences Between Hanafi and Shafi'i Asr Prayer Time",
+      "titleAr": "الخلاف بين الحنفية والشافعية في وقت صلاة العصر",
+      "category": "Fiqh & Comparative Madhahib",
+      "aliases": [
+        "hanafi and shafii asr",
+        "hanafi vs shafii asr",
+        "asr prayer",
+        "hanafi asr",
+        "shafi asr",
+        "shafii asr",
+        "mithl",
+        "mithlayn",
+        "shadow length"
+      ],
+      "sourceLabel": "ISLAMIC HISTORICAL SOURCE",
+      "verificationStatus": "reviewed",
+      "summary": "All four Sunni schools agree that Dhuhr ends and Asr begins once an object's afternoon shadow reaches a specific multiple of its height beyond its solar-noon shadow (fay' al-zawal). Under the Shafi'i, Maliki, Hanbali schools — as well as the two major Hanafi disciples Imam Abu Yusuf and Imam Muhammad al-Shaybani — Asr begins at ONE shadow length (mithl). Under the relied-upon (mu'tamad) position of Imam Abu Hanifa, Asr begins at TWO shadow lengths (mithlayn), which is typically 35–50 minutes later (exact difference varies with latitude and season, e.g. ~40 min in Srinagar/Budgam/Kanipora on 25 December).",
+      "quranRefs": [
+        "17:78",
+        "2:238"
+      ],
+      "hadithRefs": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "reference": "Book 9, Hadith #544 & #547",
+          "narrator": "Aisha (RA) & Abu Barza al-Aslami (RA)",
+          "grade": "Sahih",
+          "authority": "Imam al-Bukhari",
+          "summary": "Documents the Prophet ﷺ offering Asr while sunlight remained bright inside Aisha's chamber and before shadows lengthened deeply."
+        }
+      ],
+      "tafsirNotes": "The difference arises from harmonising the Hadith of Angel Jibril leading the Prophet ﷺ on two consecutive days (on Day 1 leading Asr at 1× shadow; on Day 2 leading Asr at 2× shadow) together with the Hadith instructing to cool the midday heat for Dhuhr (al-ibrad). All four schools respect one another's positions; Muslims generally follow their local masjid / trusted scholar.",
+      "disputedPoints": [
+        "Imam Abu Hanifa (relied-upon Hanafi fatwa in South Asia & Kashmir): 2× shadow (mithlayn).",
+        "Imam Shafi'i, Imam Malik, Imam Ahmad, plus Abu Yusuf & Muhammad (Sahibayn): 1× shadow (mithl).",
+        "Note: Neither view invalidates the other school's prayer; this is a classic example of legitimate scholarly ijtihad (ikhtilaf)."
+      ],
+      "references": [
+        {
+          "title": "Qur'an 17:78 & 2:238",
+          "author": "Tanzil Uthmani v1.1",
+          "category": "Qur'an",
+          "label": "PRIMARY ISLAMIC SOURCE",
+          "url": "https://tanzil.net/#17:78"
+        },
+        {
+          "title": "Sahih al-Bukhari #544, #547",
+          "author": "Imam al-Bukhari",
+          "category": "Hadith",
+          "label": "HADITH REFERENCE",
+          "url": "https://sunnah.com/bukhari:547"
+        },
+        {
+          "title": "Bidayat al-Mujtahid (Book of Prayer — Times of Salah)",
+          "author": "Imam Ibn Rushd (d. 595 AH)",
+          "category": "Fiqh",
+          "label": "ISLAMIC HISTORICAL SOURCE",
+          "url": ""
+        }
+      ]
+    }
+  ]
+}

@@ -41,9 +41,12 @@ class BaytTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: BaytColors.warmIvory,
       fontFamily: 'Inter',
+      iconTheme: const IconThemeData(color: BaytColors.deepEmerald, size: 22),
       appBarTheme: const AppBarTheme(
         backgroundColor: BaytColors.deepEmerald,
         foregroundColor: BaytColors.warmIvory,
+        iconTheme: IconThemeData(color: BaytColors.warmIvory, size: 22),
+        actionsIconTheme: IconThemeData(color: BaytColors.warmIvory, size: 22),
         elevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
@@ -118,9 +121,12 @@ class BaytTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: BaytColors.darkForest,
       fontFamily: 'Inter',
+      iconTheme: const IconThemeData(color: BaytColors.warmIvory, size: 22),
       appBarTheme: const AppBarTheme(
         backgroundColor: BaytColors.darkForest,
         foregroundColor: BaytColors.warmIvory,
+        iconTheme: IconThemeData(color: BaytColors.warmIvory, size: 22),
+        actionsIconTheme: IconThemeData(color: BaytColors.warmIvory, size: 22),
         elevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(

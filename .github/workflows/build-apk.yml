@@ -43,7 +43,7 @@ jobs:
         run: |
           for attempt in 1 2 3; do
             echo "=== Build attempt $attempt ==="
-            if flutter build apk --release; then
+            if flutter build apk --release --no-tree-shake-icons; then
               break
             fi
             if [ "$attempt" -eq 3 ]; then

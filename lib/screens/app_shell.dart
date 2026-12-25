@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_languages.dart';
 import '../providers/app_state.dart';
 import '../theme/bayt_theme.dart';
+import '../widgets/bayt_icon.dart';
 import 'bayt_ai_screen.dart';
 import 'book_library_screen.dart';
 import 'hadith_hub_screen.dart';
@@ -86,7 +87,7 @@ class _AppShellState extends State<AppShell> {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(7),
-              child: Image.asset('assets/images/logo.png', width: 28, height: 28),
+              child: const BaytImageAsset('assets/images/logo.png', width: 28, height: 28),
             ),
             const SizedBox(width: 10),
             Flexible(
@@ -135,7 +136,7 @@ class _AppShellState extends State<AppShell> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: Image.asset('assets/images/logo.png', width: 48, height: 48),
+                    child: const BaytImageAsset('assets/images/logo.png', width: 48, height: 48),
                   ),
                   const SizedBox(height: 10),
                   const Text('BAYT AL-ILM • بيت العلم', style: TextStyle(color: BaytColors.lightGold, fontWeight: FontWeight.w700, fontSize: 16)),
@@ -185,6 +186,6 @@ class _AppShellState extends State<AppShell> {
   }
 
   Widget _drawerTile(BuildContext context, IconData icon, String title, VoidCallback onTap) {
-    return ListTile(leading: Icon(icon, color: BaytColors.antiqueGold), title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)), onTap: onTap);
+    return ListTile(leading: BaytIcon(icon, color: BaytColors.antiqueGold, size: 22), title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)), onTap: onTap);
   }
 }

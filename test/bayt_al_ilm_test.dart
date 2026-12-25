@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:bayt_al_ilm/l10n/app_languages.dart';
 import 'package:bayt_al_ilm/models/provenance.dart';
+import 'package:bayt_al_ilm/services/deep_research_service.dart';
 import 'package:bayt_al_ilm/services/hijri_service.dart';
 import 'package:bayt_al_ilm/services/prayer_qibla_service.dart';
 import 'package:bayt_al_ilm/services/search_service.dart';
@@ -187,6 +188,73 @@ void main() {
       expect(h.year, 1448);
       expect(h.month, inInclusiveRange(1, 12));
       expect(h.day, inInclusiveRange(1, 30));
+    });
+  });
+
+  group('v1.4.0 Critical Islamic Accuracy & Kashmir Prayer Validation', () {
+    test('islamic_qa_knowledge.json and prophet_adam cite only valid Tanzil Quran ayahs', () {
+      final raw = File('assets/data/quran_uthmani.txt').readAsStringSync();
+      final validKeys = raw
+          .split('\n')
+          .where((l) => l.isNotEmpty && !l.startsWith('#'))
+          .map((l) {
+            final p = l.split('|');
+            return '${int.parse(p[0])}:${int.parse(p[1])}';
+          })
+          .toSet();
+      final pers = (jsonDecode(File('assets/data/personalities.json').readAsStringSync())['personalities'] as List).cast<Map<String, dynamic>>();
+      expect(pers.any((p) => p['id'] == 'prophet_adam'), isTrue);
+      final qa = (jsonDecode(File('assets/data/islamic_qa_knowledge.json').readAsStringSync())['topics'] as List).cast<Map<String, dynamic>>();
+      expect(qa.length, greaterThanOrEqualTo(5));
+      for (final t in qa) {
+        for (final qr in ((t['quranRefs'] as List?) ?? [])) {
+          expect(validKeys.contains(qr), isTrue, reason: 'Invalid Quran ref $qr in ${t['id']}');
+        }
+      }
+    });
+
+    test('Wikipedia and Bible sources are strictly blocked for non-comparative Islamic queries', () {
+      expect(DeepResearchService.classifyQuery('Who was Prophet Adam (AS)?'), 'biographical');
+      expect(DeepResearchService.classifyQuery("Explain differences between Hanafi and Shafi'i Asr prayer"), 'religious');
+      expect(DeepResearchService.classifyQuery('Compare Adam in the Quran and the Bible'), 'comparative');
+
+      expect(DeepResearchService.isBlocked('Adam', 'https://en.wikipedia.org/wiki/Adam', 'Prophet Adam', 'biographical'), isTrue);
+      expect(DeepResearchService.isBlocked('Book of Genesis', 'https://example.org/genesis', 'Holy Bible creation', 'biographical'), isTrue);
+      expect(DeepResearchService.isBlocked('Quran 2:30', 'https://tanzil.net/#2:30', 'Vicegerent on earth', 'biographical'), isFalse);
+      expect(DeepResearchService.isBlocked('Book of Genesis', 'https://example.org/genesis', 'Bible comparison', 'comparative'), isFalse);
+      // Wikipedia remains blocked even in comparative mode as authority
+      expect(DeepResearchService.isBlocked('Adam', 'https://en.wikipedia.org/wiki/Adam', 'Wiki', 'comparative'), isTrue);
+    });
+
+    test('Srinagar, Budgam & Kanipora prayer times match AlAdhan reference within 2 minutes (2026-12-25 IST)', () {
+      final checks = [
+        ('Srinagar', 34.0837, 74.7973, 6 * 60 + 4, 7 * 60 + 34, 12 * 60 + 31, 15 * 60 + 49, 17 * 60 + 27, 18 * 60 + 57),
+        ('Budgam', 34.0167, 74.7167, 6 * 60 + 5, 7 * 60 + 34, 12 * 60 + 31, 15 * 60 + 50, 17 * 60 + 28, 18 * 60 + 57),
+        ('Kanipora', 33.9970, 74.7560, 6 * 60 + 5, 7 * 60 + 34, 12 * 60 + 31, 15 * 60 + 50, 17 * 60 + 28, 18 * 60 + 57),
+      ];
+      int mins(DateTime d) => d.hour * 60 + d.minute;
+      for (final c in checks) {
+        final t = PrayerQiblaService.calculate(
+          date: DateTime(2026, 12, 25),
+          lat: c.$2,
+          lng: c.$3,
+          tzOffsetHours: 5.5,
+          method: PrayerCalcMethod.karachi,
+          hanafiAsr: true,
+        );
+        expect((mins(t.fajr) - c.$4).abs(), lessThanOrEqualTo(2), reason: '${c.$1} Fajr');
+        expect((mins(t.sunrise) - c.$5).abs(), lessThanOrEqualTo(2), reason: '${c.$1} Sunrise');
+        expect((mins(t.dhuhr) - c.$6).abs(), lessThanOrEqualTo(2), reason: '${c.$1} Dhuhr');
+        expect((mins(t.asr) - c.$7).abs(), lessThanOrEqualTo(2), reason: '${c.$1} Hanafi Asr');
+        expect((mins(t.maghrib) - c.$8).abs(), lessThanOrEqualTo(2), reason: '${c.$1} Maghrib');
+        expect((mins(t.isha) - c.$9).abs(), lessThanOrEqualTo(2), reason: '${c.$1} Isha');
+      }
+
+      // Confirm manual minute offsets shift timings accurately
+      final base = PrayerQiblaService.calculate(date: DateTime(2026, 12, 25), lat: 33.9970, lng: 74.7560, tzOffsetHours: 5.5, hanafiAsr: true);
+      final shifted = PrayerQiblaService.calculate(date: DateTime(2026, 12, 25), lat: 33.9970, lng: 74.7560, tzOffsetHours: 5.5, hanafiAsr: true, offsets: const PrayerMinuteOffsets(fajr: 5, asr: -3));
+      expect(shifted.fajr.difference(base.fajr).inMinutes, 5);
+      expect(shifted.asr.difference(base.asr).inMinutes, -3);
     });
   });
 }

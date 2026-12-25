@@ -5,8 +5,8 @@ import '../models/provenance.dart';
 import '../providers/app_state.dart';
 import '../services/content_repository.dart';
 import '../services/hijri_service.dart';
-import '../services/prayer_qibla_service.dart';
 import '../theme/bayt_theme.dart';
+import '../widgets/bayt_icon.dart';
 import '../widgets/bayt_patterns.dart';
 import 'bayt_ai_screen.dart';
 import 'classic_mushaf_screen.dart';
@@ -28,14 +28,7 @@ class HomeScreen extends StatelessWidget {
     final repo = ContentRepository.instance;
     final lastSurah = repo.surahByNumber(state.lastSurah);
     final hijri = HijriService.fromGregorian(DateTime.now());
-    final prayers = PrayerQiblaService.calculate(
-      date: DateTime.now(),
-      lat: state.selectedCity.lat,
-      lng: state.selectedCity.lng,
-      tzOffsetHours: state.selectedCity.tzOffsetHours,
-      method: state.prayerMethod,
-      hanafiAsr: state.hanafiAsr,
-    );
+    final prayers = state.currentPrayerTimes();
     final goalPct = (state.todayQuranCount / state.dailyAyahGoal).clamp(0.0, 1.0);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -215,7 +208,13 @@ class HomeScreen extends StatelessWidget {
                           Text('Fajr ${fmtTime(prayers.fajr)} • Dhuhr ${fmtTime(prayers.dhuhr)}', style: const TextStyle(fontSize: 11.5)),
                           Text('Asr ${fmtTime(prayers.asr)} • Maghrib ${fmtTime(prayers.maghrib)}', style: const TextStyle(fontSize: 11.5)),
                           const SizedBox(height: 2),
-                          Text(state.prayerMethod.label.split(' ').first, style: const TextStyle(fontSize: 10, color: BaytColors.neutralGrey)),
+                          Text(
+                            state.locationConfigured
+                                ? '${state.selectedCity.name.split(",").first} • ${state.hanafiAsr ? "Hanafi" : "Std"}'
+                                : 'Tap to set your location',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 10, color: state.locationConfigured ? BaytColors.neutralGrey : BaytColors.pending, fontWeight: state.locationConfigured ? FontWeight.w400 : FontWeight.w600),
+                          ),
                         ],
                       ),
                     ),
@@ -359,7 +358,7 @@ class _QuickCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Icon(icon, color: isDark ? BaytColors.lightGold : BaytColors.deepEmerald, size: 24),
+              BaytIcon(icon, color: isDark ? BaytColors.lightGold : BaytColors.deepEmerald, size: 24),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
