@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "disclaimer": "Asbab al-Nuzul (contexts of revelation) distinguish canonical Quranic scripture from classical historical reports. Not every verse has a single unanimously authenticated occasion of revelation.",
+  "lastVerified": "2026-12-25",
+  "entries": {
+    "1:1": {"surah": 1, "context": "Surah al-Fatihah (Meccan): The Opening Prayer and essence of the Quran. Classical authorities agree it was revealed early in Mecca; some scholars note it was emphasized/revealed twice.", "source": "Tafsir Ibn Kathir; Sahih al-Bukhari #4474", "status": "verified"},
+    "2:255": {"surah": 2, "context": "Ayat al-Kursi (Medinan): Exaltation of divine unity, sovereignty, and knowledge. Authenticated in Sahih Muslim #810 as the greatest verse in the Quran.", "source": "Sahih Muslim #810; Tafsir Ibn Kathir", "status": "verified"},
+    "3:123": {"surah": 3, "context": "Revealed in connection with the Battle of Badr (2 AH) reminding believers of divine assistance despite being outnumbered.", "source": "Tafsir Ibn Kathir & al-Tabari (3:123)", "status": "verified"},
+    "8:1": {"surah": 8, "context": "Surah al-Anfal (Medinan): Revealed largely in the aftermath of the Battle of Badr (2 AH) addressing questions regarding spoils of war (anfal) and battlefield ethics.", "source": "Sahih Muslim #1749; Tafsir Ibn Kathir", "status": "verified"},
+    "18:1": {"surah": 18, "context": "Surah al-Kahf (Meccan): Classical seerah reports (Ibn Ishaq / Ibn Kathir) relate that Quraysh consulted Jewish rabbis in Yathrib to pose three test questions (Companions of the Cave, Dhul-Qarnayn, and the Soul/Ruh); Surah al-Kahf addressed the first two and moral protection from trials of faith, wealth, knowledge, and power.", "source": "Tafsir Ibn Kathir (intro to Surah 18); al-Wahidi (evaluate individual isnads)", "status": "reviewed"},
+    "48:1": {"surah": 48, "context": "Surah al-Fath (Medinan): Revealed upon the return journey from the Treaty of Hudaybiyyah (6 AH), declaring the peaceful truce a 'Manifest Victory.'", "source": "Sahih al-Bukhari #4177", "status": "verified"},
+    "96:1": {"surah": 96, "context": "Surah al-Alaq (Meccan): First five verses revealed to Prophet Muhammad ﷺ in the Cave of Hira (c. 610 CE).", "source": "Sahih al-Bukhari #3", "status": "verified"},
+    "112:1": {"surah": 112, "context": "Surah al-Ikhlas (Meccan): Revealed when polytheists asked the Prophet ﷺ to describe the lineage/nature of his Lord; defines pure Tawhid.", "source": "Jami' at-Tirmidhi #3364 (Hasan); Tafsir Ibn Kathir", "status": "verified"}
+  }
+}

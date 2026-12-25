@@ -60,6 +60,8 @@ class AppState extends ChangeNotifier {
   Map<int, MemorizationEntry> memorization = {};
   List<CorrectionReport> reports = [];
   List<AuditEntry> auditLog = [];
+  List<String> recentlyViewed = [];
+  List<String> savedResearchTitles = [];
 
   // Active Reading Session Timer (pauses when backgrounded or paused manually)
   bool _timerRunning = false;
@@ -115,12 +117,23 @@ class AppState extends ChangeNotifier {
     final mIdx = prefs.getInt('prayer_method') ?? 4;
     prayerMethod = PrayerCalcMethod.values[mIdx.clamp(0, PrayerCalcMethod.values.length - 1)];
     hanafiAsr = prefs.getBool('hanafi_asr') ?? false;
+    recentlyViewed = prefs.getStringList('recently_viewed') ?? [];
+    savedResearchTitles = prefs.getStringList('saved_research_titles') ?? [];
 
     await ContentRepository.instance.loadTranslation(quranTrans1);
     if (quranTrans2 != 'none') {
       await ContentRepository.instance.loadTranslation(quranTrans2);
     }
     await refreshPersonalData();
+  }
+
+  Future<void> recordRecentlyViewed(String entry) async {
+    recentlyViewed.remove(entry);
+    recentlyViewed.insert(0, entry);
+    if (recentlyViewed.length > 25) recentlyViewed = recentlyViewed.take(25).toList();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('recently_viewed', recentlyViewed);
+    notifyListeners();
   }
 
   Future<void> refreshPersonalData() async {

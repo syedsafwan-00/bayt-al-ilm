@@ -48,25 +48,148 @@ class SearchService {
         .trim();
   }
 
+  /// Expands common Roman Urdu / alternate spelling variants for stronger recall.
+  static List<String> _expandAliases(String raw) {
+    final l = raw.toLowerCase().trim();
+    final aliases = <String>{l};
+    const map = <String, List<String>>{
+      'namaz': ['prayer', 'salah', 'salat'],
+      'roza': ['fasting', 'sawm', 'ramadan'],
+      'zakaat': ['zakat', 'charity'],
+      'ghazwa': ['battle', 'ghazwat'],
+      'nabi': ['prophet', 'muhammad', 'rasulullah'],
+      'rasool': ['prophet', 'muhammad'],
+      'hazrat umar': ['umar ibn al-khattab', 'farooq'],
+      'hazrat ali': ['ali ibn abi talib'],
+      'hazrat abu bakr': ['abu bakr'],
+      'hazrat usman': ['uthman ibn affan'],
+      'khalid bin waleed': ['khalid ibn al-walid'],
+      'salahudin': ['salahuddin', 'saladin'],
+      'saladin': ['salahuddin'],
+      'ashra mubashra': ['ashara mubashara', 'ten promised paradise'],
+      'ten companions': ['ashara mubashara'],
+      'khulafa rashideen': ['rashidun', 'rightly guided caliphs'],
+      'surah kahf': ['al-kahf', '18:1'],
+      'surah al-kahf': ['al-kahf', '18:1'],
+      'madhahib': ['hanafi', 'maliki', 'shafi', 'hanbali', 'jurisprudence'],
+      'ghazali': ['al-ghazali'],
+      'bukhari': ['al-bukhari'],
+      'yarmuk': ['yarmouk'],
+      'hudaibiyah': ['hudaybiyyah'],
+      'hudaybiyah': ['hudaybiyyah'],
+      'qadisiya': ['qadisiyyah'],
+      'makkah': ['mecca', 'makkah'],
+    };
+    map.forEach((k, vals) {
+      if (l.contains(k)) aliases.addAll(vals);
+    });
+    return aliases.toList();
+  }
+
   static List<SearchHit> searchAll(
     String rawQuery, {
     String? domainFilter,
     String translationId = 'eng_pickthall',
-    int maxResults = 60,
+    int maxResults = 70,
   }) {
     final q = rawQuery.trim();
     if (q.isEmpty) return [];
+    final expanded = _expandAliases(q);
     final qLower = q.toLowerCase();
     final qAr = normalizeArabic(q);
     final repo = ContentRepository.instance;
     final hits = <SearchHit>[];
 
-    // 0. Research Topics (multilingual curated dossiers: Badr, Uhud, Hudaybiyyah, Seerah, etc.)
+    bool matchesAny(String text) {
+      final tl = text.toLowerCase();
+      return expanded.any((a) => a.length >= 2 && tl.contains(a));
+    }
+
+    // 0a. Personalities Encyclopedia
+    if (domainFilter == null || domainFilter == 'Personalities') {
+      for (final p in repo.personalities) {
+        if (matchesAny(p.name) ||
+            matchesAny(p.fullName) ||
+            matchesAny(p.titles.join(' ')) ||
+            matchesAny(p.category) ||
+            (qAr.length >= 2 && normalizeArabic(p.nameAr).contains(qAr))) {
+          hits.add(SearchHit(
+            domain: 'Personalities',
+            title: p.name,
+            originalText: p.nameAr,
+            translation: '${p.category} • ${p.birthDeath} • ${p.titles.take(2).join(", ")}',
+            sourceLabel: p.references.isNotEmpty ? p.references.first : 'Biographical Encyclopedia',
+            reference: 'personality:${p.id}',
+            status: ContentStatus.fromString(p.status),
+            scholarId: p.id,
+          ));
+        }
+      }
+    }
+
+    // 0b. Historical Events Database
+    if (domainFilter == null || domainFilter == 'Events') {
+      for (final e in repo.historicalEvents) {
+        if (matchesAny(e.title) ||
+            matchesAny(e.location) ||
+            matchesAny(e.causes) ||
+            (qAr.length >= 2 && normalizeArabic(e.titleAr).contains(qAr))) {
+          hits.add(SearchHit(
+            domain: 'Events',
+            title: e.title,
+            originalText: e.titleAr,
+            translation: '${e.date} • ${e.location} — ${e.background}',
+            sourceLabel: e.primarySources.isNotEmpty ? e.primarySources.first : 'Historical Events DB',
+            reference: 'event:${e.id}',
+            status: ContentStatus.fromString(e.status),
+          ));
+        }
+      }
+    }
+
+    // 0c. Islamic History Periods
+    if (domainFilter == null || domainFilter == 'History') {
+      for (final h in repo.historyPeriods) {
+        if (matchesAny(h.title) ||
+            matchesAny(h.region) ||
+            matchesAny(h.intro) ||
+            (qAr.length >= 2 && normalizeArabic(h.titleAr).contains(qAr))) {
+          hits.add(SearchHit(
+            domain: 'History',
+            title: h.title,
+            originalText: h.titleAr,
+            translation: '${h.span} • ${h.region} — ${h.intro}',
+            sourceLabel: h.references.isNotEmpty ? h.references.first : 'Islamic History Explorer',
+            reference: 'period:${h.id}',
+            status: ContentStatus.fromString(h.status),
+          ));
+        }
+      }
+    }
+
+    // 0d. Advanced Books Catalogue
+    if (domainFilter == null || domainFilter == 'Books') {
+      for (final b in repo.booksCatalog) {
+        if (matchesAny(b.title) || matchesAny(b.author) || matchesAny(b.subject) || matchesAny(b.background)) {
+          hits.add(SearchHit(
+            domain: 'Books',
+            title: b.title,
+            originalText: b.language,
+            translation: '${b.author} • ${b.subject} — ${b.background}',
+            sourceLabel: b.license,
+            reference: 'book:${b.id}',
+            status: ContentStatus.reviewed,
+          ));
+        }
+      }
+    }
+
+    // 0e. Research Topics (multilingual curated dossiers: Badr, Uhud, Hudaybiyyah, Seerah, etc.)
     if (domainFilter == null || domainFilter == 'Topics') {
       for (final t in repo.researchTopics) {
-        final match = t.title.toLowerCase().contains(qLower) ||
+        final match = matchesAny(t.title) ||
             (qAr.length >= 2 && SearchService.normalizeArabic(t.titleAr).contains(qAr)) ||
-            t.aliases.any((a) => a.toLowerCase().contains(qLower) || (qAr.length >= 2 && SearchService.normalizeArabic(a).contains(qAr)));
+            t.aliases.any((a) => matchesAny(a) || (qAr.length >= 2 && SearchService.normalizeArabic(a).contains(qAr)));
         if (match) {
           hits.add(SearchHit(
             domain: 'Topics',

@@ -2,8 +2,10 @@ import 'dart:convert';
 import 'package:archive/archive.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
+import '../models/encyclopedia_models.dart';
 import '../models/hadith_models.dart';
 import '../models/library_models.dart';
+import '../models/provenance.dart';
 import '../models/quran_models.dart';
 import '../models/research_models.dart';
 import 'db_service.dart';
@@ -36,6 +38,14 @@ class ContentRepository {
 
   // Curated Islamic Topic Research Dossiers
   List<ResearchTopic> researchTopics = [];
+
+  // v1.3.0 Islamic Encyclopedia Collections
+  List<PersonalityProfile> personalities = [];
+  List<HistoryPeriod> historyPeriods = [];
+  List<HistoricalEventItem> historicalEvents = [];
+  List<BookRecord> booksCatalog = [];
+  Map<String, AsbabNuzulEntry> asbabNuzul = {};
+  int failedSourceRetrievals = 0;
 
   List<TranslationEditionMeta> translationCatalog = [];
   final Map<String, LoadedTranslation> _loadedTranslations = {};
@@ -196,9 +206,99 @@ class ContentRepository {
         .map(ResearchTopic.fromJson)
         .toList();
 
+    // 6b. Load v1.3.0 Encyclopedia collections
+    final perJson = jsonDecode(await rootBundle.loadString('assets/data/personalities.json')) as Map<String, dynamic>;
+    personalities = ((perJson['personalities'] as List?) ?? [])
+        .whereType<Map<String, dynamic>>()
+        .map(PersonalityProfile.fromJson)
+        .toList();
+
+    final hpJson = jsonDecode(await rootBundle.loadString('assets/data/history_periods.json')) as Map<String, dynamic>;
+    historyPeriods = ((hpJson['periods'] as List?) ?? [])
+        .whereType<Map<String, dynamic>>()
+        .map(HistoryPeriod.fromJson)
+        .toList();
+
+    final evJson = jsonDecode(await rootBundle.loadString('assets/data/historical_events.json')) as Map<String, dynamic>;
+    historicalEvents = ((evJson['events'] as List?) ?? [])
+        .whereType<Map<String, dynamic>>()
+        .map(HistoricalEventItem.fromJson)
+        .toList();
+
+    final bkJson = jsonDecode(await rootBundle.loadString('assets/data/books_catalog.json')) as Map<String, dynamic>;
+    booksCatalog = ((bkJson['books'] as List?) ?? [])
+        .whereType<Map<String, dynamic>>()
+        .map(BookRecord.fromJson)
+        .toList();
+
+    final anJson = jsonDecode(await rootBundle.loadString('assets/data/asbab_nuzul.json')) as Map<String, dynamic>;
+    final anMap = (anJson['entries'] as Map<String, dynamic>?) ?? {};
+    asbabNuzul = {
+      for (final e in anMap.entries) e.key: AsbabNuzulEntry.fromJson(e.value as Map<String, dynamic>),
+    };
+
+    // Load any admin-added local verified records from SQLite kv_cache
+    final customBooks = await DbService.instance.getCache('admin_custom_books');
+    if (customBooks != null) {
+      booksCatalog.addAll((jsonDecode(customBooks) as List).whereType<Map<String, dynamic>>().map(BookRecord.fromJson));
+    }
+    final customPer = await DbService.instance.getCache('admin_custom_personalities');
+    if (customPer != null) {
+      personalities.addAll((jsonDecode(customPer) as List).whereType<Map<String, dynamic>>().map(PersonalityProfile.fromJson));
+    }
+    final customEv = await DbService.instance.getCache('admin_custom_events');
+    if (customEv != null) {
+      historicalEvents.addAll((jsonDecode(customEv) as List).whereType<Map<String, dynamic>>().map(HistoricalEventItem.fromJson));
+    }
+
     // 7. Preload default English translation for instant startup
     await loadTranslation('eng_pickthall');
     _initialized = true;
+  }
+
+  Future<void> addAdminBook(BookRecord book) async {
+    booksCatalog.add(book);
+    final raw = await DbService.instance.getCache('admin_custom_books');
+    final list = raw != null ? (jsonDecode(raw) as List) : [];
+    list.add(book.toJson());
+    await DbService.instance.setCache('admin_custom_books', jsonEncode(list));
+    await DbService.instance.addAudit(AuditEntry(
+      actor: 'Administrator',
+      action: 'ADD_BOOK',
+      targetRef: book.id,
+      details: 'Added book "${book.title}" by ${book.author}',
+      timestamp: DateTime.now().toUtc().toIso8601String(),
+    ));
+  }
+
+  Future<void> addAdminPersonality(PersonalityProfile p) async {
+    personalities.add(p);
+    final raw = await DbService.instance.getCache('admin_custom_personalities');
+    final list = raw != null ? (jsonDecode(raw) as List) : [];
+    list.add(p.toJson());
+    await DbService.instance.setCache('admin_custom_personalities', jsonEncode(list));
+    await DbService.instance.addAudit(AuditEntry(
+      actor: 'Administrator',
+      action: 'ADD_BIOGRAPHY',
+      targetRef: p.id,
+      details: 'Added biography "${p.name}" (${p.status})',
+      timestamp: DateTime.now().toUtc().toIso8601String(),
+    ));
+  }
+
+  Future<void> addAdminEvent(HistoricalEventItem ev) async {
+    historicalEvents.add(ev);
+    final raw = await DbService.instance.getCache('admin_custom_events');
+    final list = raw != null ? (jsonDecode(raw) as List) : [];
+    list.add(ev.toJson());
+    await DbService.instance.setCache('admin_custom_events', jsonEncode(list));
+    await DbService.instance.addAudit(AuditEntry(
+      actor: 'Administrator',
+      action: 'ADD_EVENT',
+      targetRef: ev.id,
+      details: 'Added historical event "${ev.title}" (${ev.date})',
+      timestamp: DateTime.now().toUtc().toIso8601String(),
+    ));
   }
 
   Ayah? ayahByKey(String key) => _ayahByKey[key];

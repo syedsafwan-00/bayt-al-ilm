@@ -23,6 +23,14 @@ class AppLanguages {
     AppLanguageInfo(code: 'ar', nameEn: 'Arabic', nativeName: 'العربية', isRtl: true, quranTransAvailable: true, defaultQuranEdition: 'ar_uthmani'),
     AppLanguageInfo(code: 'en', nameEn: 'English', nativeName: 'English', isRtl: false, quranTransAvailable: true, defaultQuranEdition: 'eng_pickthall'),
     AppLanguageInfo(code: 'ur', nameEn: 'Urdu', nativeName: 'اردو', isRtl: true, quranTransAvailable: true, defaultQuranEdition: 'urd_jalandhry'),
+    AppLanguageInfo(
+      code: 'ur_Latn',
+      nameEn: 'Roman Urdu',
+      nativeName: 'Roman Urdu',
+      isRtl: false,
+      quranTransAvailable: false,
+      availabilityNote: 'Roman Urdu UI and search aliases are supported; verified licensed sacred-text Roman Urdu editions are not yet bundled.',
+    ),
     AppLanguageInfo(code: 'hi', nameEn: 'Hindi', nativeName: 'हिन्दी', isRtl: false, quranTransAvailable: true, defaultQuranEdition: 'hin_farooq'),
     AppLanguageInfo(
       code: 'ks',

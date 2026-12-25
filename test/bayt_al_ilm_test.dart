@@ -70,6 +70,42 @@ void main() {
       }
     });
 
+    test('v1.3.0 Encyclopedia datasets parse cleanly and cite only valid Tanzil Quran ayahs', () {
+      final raw = File('assets/data/quran_uthmani.txt').readAsStringSync();
+      final validKeys = raw
+          .split('\n')
+          .where((l) => l.isNotEmpty && !l.startsWith('#'))
+          .map((l) {
+            final p = l.split('|');
+            return '${int.parse(p[0])}:${int.parse(p[1])}';
+          })
+          .toSet();
+      final pers = (jsonDecode(File('assets/data/personalities.json').readAsStringSync())['personalities'] as List).cast<Map<String, dynamic>>();
+      final periods = (jsonDecode(File('assets/data/history_periods.json').readAsStringSync())['periods'] as List).cast<Map<String, dynamic>>();
+      final events = (jsonDecode(File('assets/data/historical_events.json').readAsStringSync())['events'] as List).cast<Map<String, dynamic>>();
+      final books = (jsonDecode(File('assets/data/books_catalog.json').readAsStringSync())['books'] as List).cast<Map<String, dynamic>>();
+      final asbab = (jsonDecode(File('assets/data/asbab_nuzul.json').readAsStringSync())['entries'] as Map<String, dynamic>);
+
+      expect(pers.length, greaterThanOrEqualTo(25));
+      expect(periods.length, 17);
+      expect(events.length, greaterThanOrEqualTo(12));
+      expect(books.length, greaterThanOrEqualTo(15));
+      expect(asbab.length, greaterThanOrEqualTo(8));
+      for (final p in pers) {
+        for (final qr in ((p['quranRefs'] as List?) ?? [])) {
+          expect(validKeys.contains(qr), isTrue, reason: 'Invalid ref $qr in personality ${p['id']}');
+        }
+      }
+      for (final e in events) {
+        for (final qr in ((e['quranRefs'] as List?) ?? [])) {
+          expect(validKeys.contains(qr), isTrue, reason: 'Invalid ref $qr in event ${e['id']}');
+        }
+      }
+      for (final k in asbab.keys) {
+        expect(validKeys.contains(k), isTrue, reason: 'Invalid Asbab al-Nuzul key $k');
+      }
+    });
+
     test('Scholars, Schools, Comparative, and Arabic JSON datasets parse cleanly', () {
       final sch = jsonDecode(File('assets/data/scholars.json').readAsStringSync()) as Map<String, dynamic>;
       expect((sch['scholars'] as List).length, 16);
@@ -84,10 +120,11 @@ void main() {
   });
 
   group('Multilingual Engine', () {
-    test('Supports all 13 requested languages with accurate RTL flags', () {
-      expect(AppLanguages.all.length, 13);
+    test('Supports all 14 configured languages including Roman Urdu with accurate RTL flags', () {
+      expect(AppLanguages.all.length, 14);
       expect(AppLanguages.byCode('ar').isRtl, isTrue);
       expect(AppLanguages.byCode('ur').isRtl, isTrue);
+      expect(AppLanguages.byCode('ur_Latn').isRtl, isFalse);
       expect(AppLanguages.byCode('ks').isRtl, isTrue);
       expect(AppLanguages.byCode('fa').isRtl, isTrue);
       expect(AppLanguages.byCode('en').isRtl, isFalse);

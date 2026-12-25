@@ -22,6 +22,11 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -34,9 +39,18 @@ jobs:
           flutter analyze --no-fatal-infos
           flutter test
 
-      - name: Build release APK
+      - name: Build release APK (with retry on transient Maven 429)
         run: |
-          flutter build apk --release
+          for attempt in 1 2 3; do
+            echo "=== Build attempt $attempt ==="
+            if flutter build apk --release; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep 25
+          done
           TAG_NAME="${GITHUB_REF_NAME:-dev}"
           cp build/app/outputs/flutter-apk/app-release.apk "bayt-al-ilm-${TAG_NAME}.apk"
           sha256sum "bayt-al-ilm-${TAG_NAME}.apk"

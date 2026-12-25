@@ -1,6 +1,36 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme/bayt_theme.dart';
 
+/// Five-tier source transparency classification required across research outputs.
+enum SourceTier {
+  primary('A. Primary Source', Color(0xFF1E6F50)),
+  classical('B. Classical Scholarly', Color(0xFF2A5F7E)),
+  modernAcademic('C. Modern Academic', Color(0xFF4C5E8C)),
+  historicalReport('D. Historical Report', Color(0xFF8C6B32)),
+  disputedReport('E. Disputed / Weak Report', Color(0xFF9E4738));
+
+  final String label;
+  final Color color;
+  const SourceTier(this.label, this.color);
+
+  static SourceTier fromString(String? s) {
+    switch ((s ?? '').toLowerCase()) {
+      case 'primary':
+        return SourceTier.primary;
+      case 'classical':
+        return SourceTier.classical;
+      case 'modern_academic':
+      case 'academic':
+        return SourceTier.modernAcademic;
+      case 'disputed':
+      case 'weak':
+        return SourceTier.disputedReport;
+      default:
+        return SourceTier.historicalReport;
+    }
+  }
+}
+
 enum ContentStatus {
   verified,
   reviewed,

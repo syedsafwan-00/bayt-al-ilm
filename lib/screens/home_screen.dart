@@ -11,8 +11,9 @@ import '../widgets/bayt_patterns.dart';
 import 'bayt_ai_screen.dart';
 import 'classic_mushaf_screen.dart';
 import 'comparative_screen.dart';
+import 'knowledge_graph_screen.dart';
+import 'personalities_screen.dart';
 import 'quran_reader_screen.dart';
-import 'scholars_screen.dart';
 import 'search_screen.dart';
 import 'tools_screen.dart';
 import 'topic_research_screen.dart';
@@ -249,20 +250,52 @@ class HomeScreen extends StatelessWidget {
                 onTap: () => onNavigateTab(2),
               ),
               _QuickCard(
+                icon: Icons.people_alt_rounded,
+                title: 'Personalities',
+                subtitle: '${repo.personalities.length} biographies\nProphets, Sahabah & more',
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PersonalitiesScreen())),
+              ),
+              _QuickCard(
                 icon: Icons.history_edu_rounded,
-                title: 'Scholars',
-                subtitle: '${repo.scholars.length} classical profiles\nWorks & lineage',
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ScholarsScreen())),
+                title: 'Islamic History',
+                subtitle: '${repo.historyPeriods.length} eras & timeline\nIncl. Kashmir & Andalusia',
+                onTap: () => onNavigateTab(3),
+              ),
+              _QuickCard(
+                icon: Icons.hub_rounded,
+                title: 'Knowledge Graph',
+                subtitle: 'Connected people, eras,\nbattles, books & Quran',
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const KnowledgeGraphScreen())),
               ),
               _QuickCard(
                 icon: Icons.auto_awesome_rounded,
                 title: 'Bayt AI Research',
-                subtitle: 'Retrieval-only • Cited\nZero hallucination',
+                subtitle: 'Live multi-source RAG\nCited & grounded',
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BaytAiScreen())),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 10),
+          // Daily Knowledge Recommendation
+          Builder(
+            builder: (_) {
+              final dayIdx = DateTime.now().day % repo.personalities.length;
+              final daily = repo.personalities[dayIdx];
+              return Card(
+                child: ListTile(
+                  leading: const CircleAvatar(
+                    backgroundColor: BaytColors.deepEmerald,
+                    child: Icon(Icons.lightbulb_outline_rounded, color: BaytColors.lightGold, size: 20),
+                  ),
+                  title: const Text('Daily Knowledge Recommendation', style: TextStyle(fontSize: 11.5, color: BaytColors.antiqueGold, fontWeight: FontWeight.w700)),
+                  subtitle: Text('${daily.name} (${daily.birthDeath}) — ${daily.category}', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => PersonalityDetailScreen(profile: daily))),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 14),
 
           // Verified Library Coverage Summary
           Card(

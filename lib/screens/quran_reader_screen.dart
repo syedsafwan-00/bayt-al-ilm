@@ -10,6 +10,7 @@ import '../services/audio_service.dart';
 import '../services/content_repository.dart';
 import '../theme/bayt_theme.dart';
 import '../widgets/bayt_patterns.dart';
+import 'bayt_ai_screen.dart';
 import 'classic_mushaf_screen.dart';
 
 class QuranReaderScreen extends StatefulWidget {
@@ -551,6 +552,13 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> with WidgetsBindi
                                       Share.share(attr);
                                     } else if (act == 'note') {
                                       _openNoteDialog(context, ayah, surah);
+                                    } else if (act == 'ai') {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => BaytAiScreen(initialQuery: 'Surah ${surah.englishName} ${ayah.key}'),
+                                        ),
+                                      );
                                     } else if (act == 'report') {
                                       showCorrectionReportDialog(
                                         context,
@@ -566,6 +574,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> with WidgetsBindi
                                     }
                                   },
                                   itemBuilder: (_) => const [
+                                    PopupMenuItem(value: 'ai', child: Text('Ask Bayt AI about this Ayah')),
                                     PopupMenuItem(value: 'note', child: Text('Add Personal Note')),
                                     PopupMenuItem(value: 'copy', child: Text('Copy with Attribution')),
                                     PopupMenuItem(value: 'share', child: Text('Share with Reference')),
@@ -576,6 +585,20 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> with WidgetsBindi
                             ),
                           ],
                         ),
+                        if (repo.asbabNuzul[ayah.key] != null) ...[
+                          const SizedBox(height: 6),
+                          Container(
+                            padding: const EdgeInsets.all(9),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              color: BaytColors.reviewed.withValues(alpha: 0.09),
+                            ),
+                            child: Text(
+                              'Revelation Context (Asbab al-Nuzul): ${repo.asbabNuzul[ayah.key]!.context}\nSource: ${repo.asbabNuzul[ayah.key]!.source}',
+                              style: const TextStyle(fontSize: 11, height: 1.4),
+                            ),
+                          ),
+                        ],
                         if (state.showArabic) ...[
                           const SizedBox(height: 10),
                           SelectableText(
