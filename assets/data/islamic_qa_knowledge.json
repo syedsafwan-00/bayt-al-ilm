@@ -337,6 +337,64 @@
           "url": ""
         }
       ]
+    },
+    {
+      "id": "four_sunni_madhahib",
+      "title": "The Four Sunni Schools of Jurisprudence (Hanafi, Maliki, Shafi'i, Hanbali)",
+      "titleAr": "المذاهب الفقهية السنية الأربعة",
+      "category": "Fiqh & Comparative Madhahib",
+      "aliases": [
+        "four sunni schools",
+        "four madhahib",
+        "4 schools",
+        "hanafi maliki shafii hanbali",
+        "schools of jurisprudence",
+        "madhhab",
+        "madhahib",
+        "fiqh schools",
+        "char imam",
+        "chaharon mazahib",
+        "المذاهب الأربعة",
+        "فقہ کے چار مذاہب"
+      ],
+      "sourceLabel": "ISLAMIC HISTORICAL SOURCE",
+      "verificationStatus": "reviewed",
+      "summary": "The four enduring Sunni schools of Islamic jurisprudence (madhahib) — Hanafi (Imam Abu Hanifa, 80–150 AH), Maliki (Imam Malik ibn Anas, 93–179 AH), Shafi'i (Imam Muhammad ibn Idris al-Shafi'i, 150–204 AH), and Hanbali (Imam Ahmad ibn Hanbal, 164–241 AH) — are NOT separate sects or religions. All four agree on the foundational creed of Islam, the five pillars, the authority of the Qur'an, and the Sunnah of Prophet Muhammad ﷺ. Their differences arise from documented, principled differences in methodology (usul al-fiqh) when deriving practical legal rulings from primary texts.",
+      "quranRefs": [
+        "4:59",
+        "16:43",
+        "5:48",
+        "17:78"
+      ],
+      "hadithRefs": [],
+      "tafsirNotes": "Key methodological distinctions: (1) Hanafi (Kufa, Iraq): Emphasises systematic analogy (qiyas), juristic preference (istihsan), custom ('urf), and rigorous conditions for accepting solitary reports (khabar al-wahid) in matters of widespread necessity ('umum al-balwa). (2) Maliki (Madinah): Gives distinctive weight to the continuous lived practice of the people of Madinah ('amal ahl al-Madinah), public interest (maslahah mursalah), and blocking means to harm (sadd al-dhara'i'). (3) Shafi'i (Egypt/Baghdad): Codified classical usul al-fiqh in Al-Risala, prioritizing clear scriptural texts, authenticated solitary Hadith, scholarly consensus (ijma'), and disciplined qiyas. (4) Hanbali (Baghdad): Anchors rulings closely on Qur'an, authenticated Hadith, Companion opinions (aqwal al-sahabah), and allows broader recourse to weak-but-not-fabricated reports over pure speculative analogy when no stronger text exists. Historically, all four imams respected one another and warned against blind partisanship.",
+      "disputedPoints": [
+        "Examples of valid legal diversity (ikhtilaf): Asr start time (Hanafi relied-upon 2x shadow vs majority 1x shadow), reciting Basmalah aloud in Fajr/Maghrib/Isha (Shafi'i aloud vs Hanafi/Hanbali silent), hand placement in Salah, and whether minor bleeding or touching the opposite gender breaks wudu.",
+        "None of the four imams claimed infallibility; disagreement in derived fiqh (furu') is historically recognised as legitimate ijtihad, not division in core creed (usul)."
+      ],
+      "references": [
+        {
+          "title": "Al-Risala",
+          "author": "Imam Muhammad ibn Idris al-Shafi'i (d. 204 AH)",
+          "category": "Usul al-Fiqh",
+          "label": "ISLAMIC HISTORICAL SOURCE",
+          "url": ""
+        },
+        {
+          "title": "Bidayat al-Mujtahid wa Nihayat al-Muqtasid",
+          "author": "Imam Ibn Rushd (d. 595 AH)",
+          "category": "Comparative Fiqh",
+          "label": "ISLAMIC HISTORICAL SOURCE",
+          "url": ""
+        },
+        {
+          "title": "Qur'an 4:59 & 16:43",
+          "author": "Tanzil Uthmani v1.1",
+          "category": "Qur'an",
+          "label": "PRIMARY ISLAMIC SOURCE",
+          "url": "https://tanzil.net/#4:59"
+        }
+      ]
     }
   ]
 }

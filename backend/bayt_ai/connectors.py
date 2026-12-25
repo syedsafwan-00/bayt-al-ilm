@@ -64,9 +64,10 @@ _NON_ISLAMIC_BLOCKLIST = (
 _STOPWORDS = {
     "the", "and", "for", "with", "from", "that", "this", "what", "who", "was", "were",
     "are", "how", "why", "when", "where", "tell", "about", "explain", "give", "show",
-    "difference", "differences", "between", "prophet", "hazrat", "history", "life",
-    "story", "islam", "islamic", "muslim", "quran", "qur", "hadith", "tafsir", "surah",
-    "battle", "treaty", "prayer", "does", "say", "according", "into", "their", "its",
+    "difference", "differences", "between", "prophet", "hazrat", "history", "historical",
+    "event", "events", "life", "story", "islam", "islamic", "muslim", "quran", "qur",
+    "hadith", "tafsir", "surah", "battle", "treaty", "prayer", "does", "say",
+    "according", "into", "their", "its", "complete", "religious", "summary",
 }
 
 

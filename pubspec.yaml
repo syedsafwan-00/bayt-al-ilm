@@ -1,7 +1,7 @@
 name: bayt_al_ilm
 description: "BAYT AL-ILM (بيت العلم) — The Multilingual Religious Knowledge & Research Platform."
 publish_to: 'none'
-version: 1.4.0+5
+version: 1.5.0+6
 
 environment:
   sdk: ^3.14.0

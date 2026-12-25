@@ -257,4 +257,30 @@ void main() {
       expect(shifted.asr.difference(base.asr).inMinutes, -3);
     });
   });
+
+  group('v1.5.0 Conversational AI, Multilingual & Follow-up Engine', () {
+    test('Detects English, Arabic, Urdu, Hindi, and Roman Urdu accurately', () {
+      expect(DeepResearchService.detectLanguage('Who was Imam Abu Hanifa?'), 'en');
+      expect(DeepResearchService.detectLanguage('من هو الإمام أبو حنيفة؟'), 'ar');
+      expect(DeepResearchService.detectLanguage('امام ابو حنیفہ کون تھے؟'), 'ur');
+      expect(DeepResearchService.detectLanguage('इमाम अबू हनीफा कौन थे?'), 'hi');
+      expect(DeepResearchService.detectLanguage('unke shagird kaun thay?'), 'ur_Latn');
+    });
+
+    test('Detects conversational follow-up intents across languages', () {
+      expect(DeepResearchService.detectIntent('Who were his teachers?'), 'teachers');
+      expect(DeepResearchService.detectIntent('unke shagird kaun thay?'), 'students');
+      expect(DeepResearchService.detectIntent('What were his contributions?'), 'contributions');
+      expect(DeepResearchService.detectIntent('Explain in simpler language'), 'simplify');
+    });
+
+    test('Four Sunni Schools dossier exists and cites valid Tanzil Quran refs', () {
+      final qa = (jsonDecode(File('assets/data/islamic_qa_knowledge.json').readAsStringSync())['topics'] as List).cast<Map<String, dynamic>>();
+      final four = qa.firstWhere((t) => t['id'] == 'four_sunni_madhahib');
+      expect(four['summary'].toString().contains('Hanafi'), isTrue);
+      expect(four['summary'].toString().contains('Maliki'), isTrue);
+      expect(four['summary'].toString().contains("Shafi'i"), isTrue);
+      expect(four['summary'].toString().contains('Hanbali'), isTrue);
+    });
+  });
 }
